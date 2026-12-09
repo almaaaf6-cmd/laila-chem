@@ -173,7 +173,7 @@ function cn(i){return T(C[i].n,CNE[i])}function gn(i){return T(C[i].g,GNE[i])}
 function chT(ci,hi){var t=C[ci].chs[hi].t;return T(t,EN.ch[t])}
 function lsT(ci,hi,li){var t=C[ci].chs[hi].ls[li];return T(t,EN.ls[t])}
 function ttl(x){var i=TT.indexOf(x);return isEn()&&i>=0?TTE[i]:x}
-function save(){try{localStorage.setItem(K2,JSON.stringify(S))}catch(e){}try{if(S.cl)fbSyncSoon()}catch(e){}try{if(S.ac)rgSyncSoon()}catch(e){}}
+var LASTRAW="";function save(){try{LASTRAW=JSON.stringify(S);localStorage.setItem(K2,LASTRAW)}catch(e){}try{if(S.cl)fbSyncSoon()}catch(e){}try{if(S.ac)rgSyncSoon()}catch(e){}}
 function dq(){if(S.q.d!==day())S.q={d:day(),a:0,c:0,s:0,r:0,v:0,x:0,cl:[0,0,0,0,0]}}
 function lvl(){return Math.floor(Math.sqrt(S.xp/40))+1}
 /* ===== مولِّدات المهارات ===== */
@@ -390,6 +390,11 @@ function ac(L){var n=0,c=0;L.forEach(function(x){var r=S.it[x.k];if(r){n+=r.n;c+
 h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills")+'</h4>';
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
+/* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
+function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
+window.addEventListener("storage",function(e){if(e.key===K2||e.key===null)tabSync()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tabSync()});
+window.addEventListener("focus",tabSync);
 /* ===== المعادلات الكيميائية تُكتب دائمًا من اليسار إلى اليمين (المتفاعلات يسارًا) ===== */
 var EQA=/[→⇌⇄⟶↔]/,EQL=/[A-Za-z]/,EQT=/^(?:[A-Za-z0-9₀-₉⁰¹²³⁴-⁹⁺⁻\[\]·\s+→⇌⇄⟶↔=.,\-]|\([^()]*\))*$/,EQG=/(?:[A-Za-z0-9₀-₉⁰¹²³⁴-⁹⁺⁻\[\]·+→⇌⇄⟶↔=.,\-]|\([^()]*\)|[ \t])+/g;
 function eqBdi(){var b=document.createElement("bdi");b.setAttribute("dir","ltr");b.setAttribute("data-eq","1");b.style.unicodeBidi="isolate";return b}
