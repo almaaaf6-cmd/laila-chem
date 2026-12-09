@@ -163,7 +163,7 @@ out+=esc(s.slice(last,m.index));if(t)out+=ltSp(t);out+=esc(tail);last=m.index+m[
 return out+esc(s.slice(last))}
 function fresh(){return{v:2,xp:0,gems:0,streak:0,last:"",snd:1,ti:[],course:null,name:"",lang:"ar",role:"student",tc:"",ex:[],it:{},best:{},q:{d:"",a:0,c:0,s:0,r:0,v:0,x:0,cl:[0,0,0,0,0]}}}
 function load(){var s=fresh();try{var o=JSON.parse(localStorage.getItem(K2)||"null");if(o&&o.v===2)for(var k in o)s[k]=o[k]}catch(e){}return s}
-var S=load(),tab="home",P=null,AC=null,TM=null;
+var S=load(),tab="plan",P=null,AC=null,TM=null;
 var EN=JSON.parse(document.getElementById("en").textContent);
 function isEn(){return S.lang==="en"}
 function T(a,e){return isEn()?e:a}
@@ -339,10 +339,10 @@ function render(){dq();var el=document.documentElement;el.lang=S.lang;el.dir=isE
 var L=lvl(),b=40*(L-1)*(L-1),n=40*L*L,pc=Math.round((S.xp-b)/(n-b)*100),tc=S.role==="teacher";
 function sg(a,list,cur){return '<div class="sg" role="group">'+list.map(function(x){return '<button data-a="'+a+'" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'" aria-label="'+esc(x[2])+'">'+x[1]+'</button>'}).join("")+'</div>'}
 $("hud").innerHTML='<div class="hr"><div class="lv" aria-label="'+T("المستوى","Level")+'">'+L+'</div><div class="xpw"><b>'+(S.ti.length?ttl(S.ti[S.ti.length-1]):T("كيميائي مبتدئ","Novice Chemist"))+'</b><div class="bar"><i style="width:'+pc+'%"></i></div><small>'+(S.xp-b)+' / '+(n-b)+' '+T("نقطة للمستوى التالي","XP to next level")+'</small></div><span class="chip">🔥 '+S.streak+'</span><span class="chip">💎 '+S.gems+'</span><button class="ico" data-a="snd" aria-label="'+T("الصوت","Sound")+'">'+(S.snd?"🔊":"🔇")+'</button></div><div class="tools">'+sg("role",[["student","🎒 "+T("طالب","Student"),T("طالب","Student")],["teacher","👩‍🏫 "+T("معلم","Teacher"),T("معلم","Teacher")]],S.role)+sg("lang",[["ar","🇸🇦 ع",T("العربية","Arabic")],["en","🇬🇧 EN","English"]],S.lang)+'</div>';
-var tabs=tc?[["dash","📊",T("الصف","Class")],["how","ℹ️",T("إرشادات","Guide")]]:[["home","🗺️",T("الرحلة","Journey")],["lad","🪜",T("سلّم الفهم","Ladder")],["sk","🧪",T("مهارات","Skills")],["ex","🎯",T("تحصيلي","Exam")],["ls","📖",T("دروس","Lessons")],["lang","🔤",T("لغة الكيمياء","Chem Language")],["lab","🔬",T("مختبر","Lab")],["dict","📚",T("قاموس","Glossary")],["me","👤",T("ملفي","Me")],["pg","📈",T("تقدّمي","Progress")]];
+var tabs=tc?[["dash","📊",T("الصف","Class")],["how","ℹ️",T("إرشادات","Guide")]]:[["plan","🎯",T("خطتي","My plan")],["home","🗺️",T("الرحلة","Journey")],["lad","🪜",T("سلّم الفهم","Ladder")],["sk","🧪",T("مهارات","Skills")],["ex","🎯",T("تحصيلي","Exam")],["ls","📖",T("دروس","Lessons")],["lang","🔤",T("لغة الكيمياء","Chem Language")],["lab","🔬",T("مختبر","Lab")],["dict","📚",T("قاموس","Glossary")],["me","👤",T("ملفي","Me")],["pg","📈",T("تقدّمي","Progress")]];
 if(tabs.map(function(x){return x[0]}).indexOf(tab)<0)tab=tabs[0][0];
 $("nav").innerHTML=tabs.map(function(x){return '<button data-a="tab" data-v="'+x[0]+'" aria-current="'+(tab===x[0])+'">'+x[1]+" "+x[2]+'</button>'}).join("");
-$("app").innerHTML={home:home,pg:function(){return pgCard()},lad:lad,sk:skills,ex:exam,ls:lessons,dict:dict,lang:lang,lab:lab,me:me,dash:dash,how:how}[tab]();eqFix()}
+$("app").innerHTML={plan:plan,home:home,pg:function(){return pgCard()},lad:lad,sk:skills,ex:exam,ls:lessons,dict:dict,lang:lang,lab:lab,me:me,dash:dash,how:how}[tab]();eqFix()}
 /* ===== سلّم الفهم: اختبار تشخيصي من 7 درجات ===== */
 var LAD=[
 ["العدد الذري","Atomic number",[["كم عدد البروتونات في ذرة عددها الذري 17؟","How many protons are in an atom with atomic number 17?",["16","17","18","35"],1],["ذرة متعادلة عددها الذري 11؛ كم عدد إلكتروناتها؟","A neutral atom has atomic number 11. How many electrons does it have?",["10","12","11","23"],2]]],
@@ -363,6 +363,24 @@ return h+'<button class="cta" data-a="lad" data-v="go">'+(r?T("أعد/ي الا�
 function ladDo(v){if(v==="go"){LD.a=[];LD.sc=[];LD.on=1;render();return}
 var m=/^a(\d)$/.exec(v);if(!m||!LD.on)return;var n=LD.a.length,q=LAD[Math.floor(n/2)][2][n%2];LD.a.push(+m[1]);LD.sc.push(+m[1]===q[3]?1:0);
 if(LD.a.length===14){var r=[];for(var i=0;i<7;i++)r.push(LD.sc[2*i]+LD.sc[2*i+1]);var first=!S.ld;S.ld={d:day(),r:r,f:(S.ld&&S.ld.f)||r};if(first)S.xp+=20;LD.on=0;save()}render()}
+/* ===== خطتي: مسار يومي يوجّه الطالب بين الأقسام ===== */
+function plFlags(){if(!S.pl||S.pl.d!==day())S.pl={d:day(),k:{}};return S.pl.k}
+function plSteps(){var Q=S.q,ci=S.course,rc=recCh(ci),ad=allDue(),el=errList(),wk=weak(),k=plFlags(),st=[];
+if(!S.ld)st.push({i:"🪜",t:T("اختبر/ي نفسك في سلّم الفهم","Take the Understanding Ladder"),d:T("14 سؤالًا قصيرًا تكشف من أين تبدأ","14 short questions show where to start"),a:"pl",v:"tab|lad",ok:0});
+if(ad.length||Q.v)st.push({i:"🔁",t:T("مراجعة اليوم","Today's review"),d:ad.length?T(ad.length+" عنصرًا مستحقًا","Items due: "+ad.length):T("أنجزتَها ✓","Done"),a:"rev",v:"",ok:!ad.length&&Q.v>0||!ad.length});
+st.push({i:"📖",t:T("اقرأ/ي درس: ","Read the lesson: ")+chT(ci,rc),d:T("افهم الفكرة قبل التدريب","Understand the idea before practice"),a:"pl",v:"lsn|ls",ok:!!k.lsn});
+st.push({i:"🎯",t:T("تدرّب/ي على: ","Practice: ")+chT(ci,rc),d:T("جولة قصيرة من 8 أسئلة","A short round of 8 items"),a:"ch",v:ci+","+rc,ok:Q.a>=8});
+if(el.length)st.push({i:"🩹",t:T("صحّح/ي أخطاءك","Fix your mistakes"),d:T(el.length+" عنصرًا أخطأتَ فيه","Items you missed: "+el.length),a:"err",v:"",ok:0});
+if(wk.length)st.push({i:"💪",t:T("قوِّ/ي نقطة ضعفك: ","Strengthen: ")+wk[0].t,d:T("نسبة صحتك ","Your accuracy ")+Math.round(wk[0].a*100)+"%",a:wk[0].go,v:"",ok:0,raw:1});
+st.push({i:"🔬",t:T("جرّب/ي المختبر","Try the lab"),d:T("اربط/ي الفكرة بالتجربة","Connect the idea to an experiment"),a:"pl",v:"lab|lab",ok:!!k.lab});
+st.push({i:"⚡",t:T("تحدٍّ مختلط","Mixed challenge"),d:T("8 عناصر من فصول مختلفة","8 items from different chapters"),a:"mix",v:"",ok:Q.x>0});
+return st}
+function plan(){if(S.course===null)return home();var st=plSteps(),n=st.filter(function(x){return x.ok}).length,nx=st.filter(function(x){return!x.ok})[0],pc=Math.round(n/st.length*100);
+var h='<h2>🎯 '+T("خطتي اليوم","My plan today")+'</h2>'+segs()+'<section class="card hero"><h1>'+(nx?T("خطوتك التالية","Your next step"):T("أنجزتَ/ـتِ خطة اليوم 🎉","Today's plan is done 🎉"))+'</h1><p>'+(nx?esc(nx.t)+' — '+esc(nx.d):T("أحسنتِ/أحسنتَ! عُد/ودي غدًا لخطة جديدة، أو العب/ي ما تحب.","Great work! Come back tomorrow for a new plan, or play freely."))+'</p>'+(nx?'<button class="cta" '+plAttr(nx)+'>'+nx.i+' '+T("ابدأ/ي الآن","Start now")+'</button>':'')+'<div class="bar" style="margin-top:10px"><i style="width:'+pc+'%"></i></div><small>'+n+' / '+st.length+'</small></section><section class="card">';
+st.forEach(function(x,i){h+='<div class="q"><div class="t">'+(x.ok?'✅':(x===nx?'👉':'⬜'))+' '+x.i+' '+esc(x.t)+'<small>'+esc(x.d)+'</small></div><button class="mini" '+plAttr(x)+'>'+(x.ok?T("مرة أخرى","Again"):T("ابدأ","Start"))+'</button></div>'});
+return h+'</section>'}
+function plAttr(x){return x.raw?'data-a="'+x.a+'"':'data-a="'+x.a+'" data-v="'+x.v+'"'}
+function plDo(v){var q=v.split("|"),k=plFlags();if(q[0]==="lsn")k.lsn=1;if(q[0]==="lab")k.lab=1;save();tab=q[1];render();window.scrollTo(0,0)}
 /* ===== بطاقة نسبة التقدم للطالب ===== */
 function pgPct(L){var t=stat(L);return t.n?Math.round(t.m/t.n*100):0}
 function pgLbl(v){return v>=85?T("متقن/ـة 🏆","Mastered 🏆"):v>=65?T("مستوى جيد جدًا 🌟","Very good 🌟"):v>=35?T("في تقدّم 📈","Progressing 📈"):T("في البداية 🌱","Getting started 🌱")}
@@ -400,9 +418,6 @@ h+='<section class="card hero"><h1>'+(S.streak>1?T("سلسلتك "+S.streak+" أ
 h+='<section class="card"><div class="w"><div class="ring" style="--p:'+(ad.length?100:0)+'"><span>🔁</span></div><div class="t"><h3>'+T("مراجعة اليوم","Today's Review")+'</h3><small>'+(ad.length?T(ad.length+" عنصراً مستحقاً من كل المقررات والمهارات",ad.length+" items due across all courses and skills"):nextRev())+'</small></div><button class="mini" data-a="rev"'+(ad.length?"":" disabled")+'>'+T("ابدأ","Start")+'</button></div></section>';
 h+='<section class="card"><div class="w"><div class="ring" style="--p:0"><span>⚡</span></div><div class="t"><h3>'+T("التحدي المختلط","Mixed Challenge")+'</h3><small>'+T("8 عناصر من فصول ومهارات مختلفة، الأضعف أولاً","8 items from different chapters and skills, weakest first")+'</small></div><button class="mini" data-a="mix">'+T("العب","Play")+'</button></div></section>';
 var el_=errList();h+='<section class="card"><div class="w"><div class="ring" style="--p:0"><span>🩹</span></div><div class="t"><h3>'+T("جولة الأخطاء","Mistakes round")+'</h3><small>'+(el_.length?T(el_.length+" عنصرًا أخطأتَ فيه؛ ستظهر الأرقام بصيغة جديدة",el_.length+" items you missed; numbers will be new"):T("لا أخطاء معلّقة. أحسنتَ!","No open mistakes. Well done!"))+'</small></div><button class="mini" data-a="err"'+(el_.length?"":" disabled")+'>'+T("صحّح","Fix")+'</button></div></section>';
-var wk=weak();
-if(wk.length){h+='<section class="card"><h3>🎯 '+T("خطتي: نقاط تحتاج تقوية","My plan: areas to strengthen")+'</h3>';wk.forEach(function(w){h+='<div class="q"><div class="t">'+esc(w.t)+'<small>'+T("نسبة صحة إجاباتك ","Your accuracy: ")+Math.round(w.a*100)+'%</small></div><button class="mini" data-a="'+w.go+'">'+T("تقوية","Practice")+'</button></div>'});h+='</section>'}
-else h+='<section class="card"><h3>🎯 '+T("خطتي","My plan")+'</h3><p style="margin:4px 0;font-size:15px;color:var(--mu)">'+T("بعد بضع جولات سأعرض هنا أضعف فصولك ومهاراتك لتبدأ بها.","After a few rounds, your weakest chapters and skills will appear here.")+'</p></section>';
 var qs=[[T("أجب عن 10 عناصر","Answer 10 items"),Q.a,10,10],[T("3 إجابات صحيحة متتالية","3 correct answers in a row"),Q.c,1,10],[T("أنهِ جولة بنجمتين","Finish a round with 2 stars"),Q.s,1,15],[T("أنجز مراجعة اليوم","Complete today's review"),Q.v,1,10],[T("أنجز التحدي المختلط","Complete a mixed challenge"),Q.x,1,10]];
 h+='<h2>'+T("مهام اليوم","Today's Quests")+'</h2><section class="card">';
 qs.forEach(function(q,i){var d=q[1]>=q[2],c=Q.cl[i];h+='<div class="q"><div class="t">'+q[0]+'<small>'+Math.min(q[1],q[2])+' / '+q[2]+'</small></div><button class="mini" data-a="claim" data-v="'+i+'"'+(d&&!c?"":" disabled")+'>'+(c?T("تم ✓","Done ✓"):"💎 "+q[3])+'</button></div>'});
@@ -454,7 +469,7 @@ function me(){var T_=ITEMS.filter(function(x){return x.t==="t"}),n=T_.filter(isM
 try{if(S.ac&&!FB.p)fbLoad()}catch(e){errBar(e)}
 h+='<h2>'+T("بطاقات المصطلحات: ","Term cards: ")+n+T(" من "," of ")+T_.length+'</h2><p class="note" style="margin-top:0">'+T("تُفتح البطاقة عندما تُتقن المصطلح. اضغط عليها لتسمعه.","A card unlocks when you master the term. Tap it to hear it.")+'</p><div class="grid">';
 T_.forEach(function(x){var on=isMast(x),r=S.it[x.k];h+='<button class="tc'+(on?" on":"")+'" data-a="say2" data-v="'+esc(x.d.en)+'|'+esc(x.d.ar)+'"'+(on?"":" disabled")+'>'+(on?'<b>'+esc(x.d.en)+'</b><span class="ar">'+esc(x.d.ar)+'</span>'+(r&&r.fl?'<small>⚠️ '+T("تحتاج تثبيتاً","needs reinforcing")+'</small>':''):'🔒')+'</button>'});
-return h+'</div>'+mindMap()+(S.ti.length?'<h2>'+T("ألقابي","My titles")+'</h2><p>'+S.ti.map(ttl).join(" · ")+'</p>':'')+'<p class="note" dir="ltr" style="text-align:center;opacity:.6">build 2026-12-09 20:00</p>'}
+return h+'</div>'+mindMap()+(S.ti.length?'<h2>'+T("ألقابي","My titles")+'</h2><p>'+S.ti.map(ttl).join(" · ")+'</p>':'')+'<p class="note" dir="ltr" style="text-align:center;opacity:.6">build 2026-12-09 21:00</p>'}
 function dashFlt(){var u=FB.ok&&FB.auth&&FB.auth.currentUser;if(!u||u.isAnonymous)return"";if(!FB.reg&&!FB.autoTried&&!FB.busy)setTimeout(fbLoadAll,0);var g=FB.fg||"";return'<section class="card"><h3>👥 '+T("طلابي وطالباتي","My students")+'</h3>'+(FB.busy&&!FB.reg?'<p class="note">…</p>':FB.reg?'<div class="row" style="gap:8px;align-items:center"><select id="fbg" class="dsr" style="flex:1"><option value="">'+T("كل الصفوف","All grades")+'</option><option value="1"'+(g==="1"?" selected":"")+'>'+rgGrd("1")+'</option><option value="2"'+(g==="2"?" selected":"")+'>'+rgGrd("2")+'</option><option value="3"'+(g==="3"?" selected":"")+'>'+rgGrd("3")+'</option></select><input type="text" id="fbs" placeholder="'+T("الفصل، مثل 3-7","Section, e.g. 3-7")+'" maxlength="35" style="flex:1" value="'+esc(FB.fk||"")+'"><button class="mini" data-a="fb" data-v="flt">'+T("تصفية","Filter")+'</button><button class="mini" data-a="fb" data-v="all">'+T("تحديث","Refresh")+'</button></div>':'')+(FB.msg?'<p class="note" style="text-align:start">'+esc(FB.msg)+'</p>':'')+'</section>'}
 function dash(){var H='<h2>📊 '+T("لوحة الصف","Class Dashboard")+'</h2>'+fbTea()+dashFlt()+impHtml()+'<details class="card"><summary style="cursor:pointer;font-weight:700">'+T("طريقة يدوية قديمة: لصق رموز التقدم","Old manual way: paste progress codes")+'</summary><p style="font-size:14px;color:var(--mu);margin:4px 0">'+T("الصق رموز الطلاب، رمزاً في كل سطر. تُحفظ هنا في هذا المتصفح.","Paste student codes, one per line. They are saved in this browser.")+'</p><textarea id="tin" rows="4" placeholder="'+T("الصق الرموز هنا","Paste codes here")+'">'+esc(S.tc||"")+'</textarea><button class="mini" data-a="tv">'+T("عرض الجدول","Show table")+'</button></details><div id="tout" style="margin-top:10px"></div>';
 setTimeout(function(){if(S.tc&&$("tout"))tview(true)},0);return H}
@@ -3255,7 +3270,7 @@ else if(a==="again"){start(P.sp)}
 else if(a==="ans"){ans(+v)}
 else if(a==="next"){P.i++;P.i<P.n?ques():(P.ex?finishExam():end())}
 else if(a==="dcf"){dcv=+v;render()}
-else if(a==="dm"){dmode=v;render()}else if(a==="lad"){ladDo(v)}
+else if(a==="dm"){dmode=v;render()}else if(a==="pl"){plDo(v)}else if(a==="lad"){ladDo(v)}
 else if(a==="lg"){lgDo(v)}
 else if(a==="alr"){alz=1+Math.floor(Math.random()*36);render()}
 else if(a==="cmf"){cmf=+v;render();window.scrollTo(0,0)}
