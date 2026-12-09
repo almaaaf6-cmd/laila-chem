@@ -91,34 +91,52 @@ service cloud.firestore {
         || (signedIn()
             && exists(/databases/$(database)/documents/chemTeachers/$(request.auth.uid)));
     }
-
     function chemActive(id) {
       return owner(id)
         && exists(/databases/$(database)/documents/chemStudents/$(id))
         && get(/databases/$(database)/documents/chemStudents/$(id)).data.disabled == false;
     }
-
-    // معلمات اشتراكهن مفعّل: تُضاف يدويًا من لوحة Firebase فقط (لا كتابة من التطبيق)
-    match /chemTeachers/{id} {
-      allow get: if owner(id);
-      allow list, create, update, delete: if false;
+    // المعلم المفعّل يرى طلابه فقط (teacherId = رقم حسابه)، والمالكة ترى الجميع
+    function mine(data) {
+      return chemTeacher() && data.get('teacherId', '') == request.auth.uid;
     }
-
+    // معلمون مفعّلون: تكتبهم المالكة فقط
+    match /chemTeachers/{id} {
+      allow get: if owner(id) || teacher();
+      allow list: if teacher();
+      allow create, update, delete: if teacher();
+    }
+    // قائمة أسماء المعلمين تظهر للطلاب عند التسجيل (اسم فقط)
+    match /chemTeacherPub/{id} {
+      allow read: if true;
+      allow create, update, delete: if teacher();
+    }
+    // طلب معلم جديد: يكتبه صاحب الحساب وتوافق عليه المالكة
+    match /chemTeacherReq/{id} {
+      allow create: if owner(id)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40;
+      allow get: if owner(id) || teacher();
+      allow list, delete: if teacher();
+      allow update: if false;
+    }
     match /chemStudents/{id} {
-      allow get: if owner(id) || chemTeacher();
-      allow list: if chemTeacher();
-
+      allow get: if owner(id) || teacher() || mine(resource.data);
+      allow list: if teacher() || mine(resource.data);
       allow create: if owner(id)
         && request.resource.data.keys().hasOnly([
           'name', 'username', 'loginEmail', 'grade',
           'className', 'disabled', 'createdAt',
-          'updatedAt', 'registrationType'
+          'updatedAt', 'registrationType', 'teacherId'
         ])
         && request.resource.data.keys().hasAll([
           'name', 'username', 'loginEmail', 'grade',
           'className', 'disabled', 'createdAt',
           'updatedAt', 'registrationType'
         ])
+        && request.resource.data.get('teacherId', '') is string
+        && request.resource.data.get('teacherId', '').size() <= 40
         && request.resource.data.registrationType == 'self'
         && request.auth.token.email is string
         && request.resource.data.loginEmail == request.auth.token.email
@@ -132,13 +150,12 @@ service cloud.firestore {
         && request.resource.data.disabled == false
         && request.resource.data.updatedAt == null
         && request.resource.data.createdAt is string;
-
-      allow update, delete: if chemTeacher();
-
+      allow update, delete: if teacher() || mine(resource.data);
       match /progress/{itemId} {
-        // المعلمة ترى ملخص التقدم (current) فقط، والطالبة ترى الاثنين لحسابها
-        allow read: if (itemId == 'current' && chemTeacher()) || owner(id);
-
+        // المعلم يرى ملخص طلابه (current) فقط، والمالكة ترى الكل، والطالبة ترى الاثنين لحسابها
+        allow read: if owner(id) || teacher()
+          || (itemId == 'current' && chemTeacher()
+              && get(/databases/$(database)/documents/chemStudents/$(id)).data.get('teacherId', '') == request.auth.uid);
         allow create, update: if (itemId == 'current' || itemId == 'state')
           && chemActive(id)
           && request.resource.data.keys().hasOnly(['snapshot', 'updatedAt'])
