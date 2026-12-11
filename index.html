@@ -782,7 +782,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-11 20:30";
+var BLD="2026-12-11 21:10";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -1785,64 +1785,124 @@ if(!M3.raf)M3.raf=requestAnimationFrame(m3Draw)}
 Object.assign(window.__L,{MOLS:MOLS,bd:bd,D:D,m3Qn:m3Qn,M3:M3});
 
 /* ===== مختبر الذوبان + الروابط الكيميائية مقابل القوى الفيزيائية ===== */
-var DS={m:"NaCl",v:"sim",t:0,run:0,raf:0,q:null,W:null,PA:null,last:0};
+var DS={m:"NaCl",v:"sim",t:0,pw:0,run:0,raf:0,q:null,W:null,PA:null,last:0};
+function dsMk(a,b,pa){var xs=a.map(function(q){return q[1]}),ys=a.map(function(q){return q[2]});return{a:a,b:b,pa:pa,w:Math.max.apply(0,xs)-Math.min.apply(0,xs)+1.8,h:Math.max.apply(0,ys)-Math.min.apply(0,ys)+1.8}}
+function dsHex(){var a=[],b=[],i,n=6;for(i=0;i<n;i++)a.push(["C",-2.5+i,i%2===0?.35:-.35]);for(i=0;i<n-1;i++)b.push([i,i+1,1]);
+for(i=0;i<n;i++){var x=a[i][1],y=a[i][2],s=y>0?1:-1,hs=[[x-.35,y+s*.9],[x+.35,y+s*.9]];if(i===0)hs.push([x-1,y-s*.3]);if(i===n-1)hs.push([x+1,y-s*.3]);hs.forEach(function(h){a.push(["H",h[0],h[1]]);b.push([i,a.length-1,1])})}return dsMk(a,b,-1)}
+var DMOL={
+HCl:dsMk([["H",-.6,0],["Cl",.7,0]],[[0,1,1]],1),
+HF:dsMk([["H",-.55,0],["F",.6,0]],[[0,1,1]],1),
+H2:dsMk([["H",-.4,0],["H",.4,0]],[[0,1,1]],-1),
+O2:dsMk([["O",-.65,0],["O",.65,0]],[[0,1,2]],-1),
+N2:dsMk([["N",-.6,0],["N",.6,0]],[[0,1,3]],-1),
+F2:dsMk([["F",-.65,0],["F",.65,0]],[[0,1,1]],-1),
+CO2:dsMk([["O",-1.3,0],["C",0,0],["O",1.3,0]],[[0,1,2],[1,2,2]],-1),
+NH3:dsMk([["N",0,.1],["H",-.95,.8],["H",0,-1],["H",.95,.8]],[[0,1,1],[0,2,1],[0,3,1]],0),
+EtOH:dsMk([["C",-1.5,.45],["C",-.2,-.3],["O",1.1,.45],["H",1.85,0],["H",-2.35,.1],["H",-1.4,1.4],["H",-2,1.1],["H",-.8,-1.15],["H",.4,-1.05]],[[0,1,1],[1,2,1],[2,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1]],2),
+AcOH:dsMk([["C",-1.4,0],["C",0,0],["O",.7,-1.1],["O",.75,1.05],["H",1.65,1.25],["H",-2,.85],["H",-2.15,-.45],["H",-1.3,-1.1]],[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[0,5,1],[0,6,1],[0,7,1]],3),
+AcO:dsMk([["C",-1.4,0],["C",0,0],["O",.7,-1.1],["O",.75,1.05],["H",-2,.85],["H",-2.15,-.45],["H",-1.3,-1.1]],[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1]],3),
+Sug:dsMk([["C",0,-1],["C",.87,-.5],["C",.87,.5],["C",0,1],["O",-.87,.5],["C",-.87,-.5],["O",0,-2],["H",.6,-2.55],["O",1.75,-1],["H",2.45,-.7],["O",1.75,1],["H",2.45,.7],["O",0,2],["H",.6,2.55],["C",-1.75,-1],["O",-1.75,-2],["H",-1.2,-2.55]],[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[0,6,1],[6,7,1],[1,8,1],[8,9,1],[2,10,1],[10,11,1],[3,12,1],[12,13,1],[5,14,1],[14,15,1],[15,16,1]],6),
+Hex:dsHex()};
 var DSUB=[
-{k:"NaCl",f:"NaCl",ty:"ion",ar:"ملح الطعام",en:"Table salt",a:["Na","Cl"],ch:[1,-1],ra:[1,1],ds:1,cd:1,
- x:["الماء قطبي: طرف الأكسجين (δ−) يجذب Na⁺ وطرف الهيدروجين (δ+) يجذب Cl⁻. طاقة الإماهة فاقت طاقة الشبكة فانفصلت الأيونات ووُجدت أيونات حرة، فيوصل المحلول الكهرباء.","Water is polar: the oxygen end (δ−) attracts Na⁺ and the hydrogen end (δ+) attracts Cl⁻. Hydration energy beat lattice energy, so free ions formed and the solution conducts."]},
-{k:"CaCl2",f:"CaCl₂",ty:"ion",ar:"كلوريد الكالسيوم",en:"Calcium chloride",a:["Ca","Cl"],ch:[2,-1],ra:[1.25,1],ds:1,cd:1,
- x:["يذوب بسهولة وتنتج كل وحدة صيغة ثلاثة أيونات (Ca²⁺ و2Cl⁻) فيوصل الكهرباء جيدًا، ويطلق حرارة عند ذوبانه.","It dissolves readily; each formula unit gives three ions (Ca²⁺ and 2 Cl⁻) so it conducts well, and it releases heat when it dissolves."]},
-{k:"CaCO3",f:"CaCO₃",ty:"insol",ar:"كربونات الكالسيوم (الحجر الجيري)",en:"Calcium carbonate (limestone)",a:["Ca","CO₃"],ch:[2,-2],ra:[1.1,1.3],ds:0,cd:0,
- x:["مركب أيوني لكنه لا يذوب: التجاذب بين Ca²⁺ وCO₃²⁻ (طاقة الشبكة) كبير جدًا لشحنتيهما المضاعفتين فلا تعوّضه طاقة الإماهة. لذلك ليس كل مركب أيوني ذائبًا.","An ionic compound that does not dissolve: the attraction between Ca²⁺ and CO₃²⁻ (lattice energy) is very large because both are doubly charged, and hydration energy can't make up for it. So not every ionic compound is soluble."]},
-{k:"sugar",f:"C₁₂H₂₂O₁₁",ty:"pol",ar:"السكر",en:"Sugar (sucrose)",a:["C₁₂H₂₂O₁₁"],ch:[0],ra:[1.6],ds:1,cd:0,
- x:["جزيء السكر فيه مجموعات –OH كثيرة تكوّن روابط هيدروجينية مع الماء فيذوب، لكنه يبقى جزيئات كاملة دون أيونات، فلا يوصل المحلول الكهرباء.","Sugar has many –OH groups that hydrogen-bond with water so it dissolves, but it stays as whole molecules with no ions, so the solution does not conduct."]},
-{k:"EtOH",f:"C₂H₅OH",ty:"pol",ar:"الإيثانول",en:"Ethanol",a:["C₂H₅OH"],ch:[0],ra:[1.2],ds:1,cd:0,
- x:["مجموعة –OH القطبية تكوّن روابط هيدروجينية مع الماء فيمتزجان بأي نسبة، ولا تتكوّن أيونات فلا يوصل.","The polar –OH group hydrogen-bonds with water so they mix in any proportion; no ions form, so it doesn't conduct."]},
-{k:"HCl",f:"HCl",ty:"hcl",ar:"كلوريد الهيدروجين (حمض الهيدروكلوريك)",en:"Hydrogen chloride (hydrochloric acid)",a:["HCl"],ch:[0],ra:[1.1],ds:1,cd:1,
- x:["جزيء قطبي تساهمي، لكن الماء ينتزع منه بروتونًا فيتأين كليًا إلى H₃O⁺ وCl⁻، فيصبح المحلول موصلًا. مثال لجزيء قطبي يتأين.","A polar covalent molecule, yet water pulls a proton off it and it ionizes completely into H₃O⁺ and Cl⁻, so the solution conducts. A polar molecule that ionizes."]},
-{k:"hexane",f:"C₆H₁₄",ty:"non",ar:"الهكسان (زيت)",en:"Hexane (oil)",a:["C₆H₁₄"],ch:[0],ra:[1.5],ds:0,cd:0,
- x:["جزيء غير قطبي لا يقدر على التجاذب مع الماء القطبي، والماء يتجاذب مع نفسه بروابط هيدروجينية أقوى فيطرد الهكسان فيطفو فوقه. «المثل يذيب المثل»: غير القطبي لا يذوب في القطبي.","A nonpolar molecule can't attract polar water, and water prefers its own stronger hydrogen bonds, so hexane is squeezed out and floats on top. Like dissolves like: nonpolar does not dissolve in polar."]}];
+{k:"NaCl",f:"NaCl",ty:"ion",g:"i",ar:"ملح الطعام",en:"Table salt",a:["Na","Cl"],ch:[1,-1],ra:[1,1.18],ds:1,cd:1,
+ x:["في البلورة تتجاذب الأيونات المتعاكسة بروابط أيونية قوية في شبكة منتظمة. الماء قطبي: طرف الأكسجين (δ−) يجذب Na⁺ وطرف الهيدروجين (δ+) يجذب Cl⁻. طاقة الإماهة فاقت طاقة الشبكة فانكسرت الروابط الأيونية وانفصلت الأيونات، فيوصل المحلول الكهرباء.","In the crystal, oppositely charged ions attract in a regular lattice through strong ionic bonds. Water is polar: the oxygen end (δ−) attracts Na⁺ and the hydrogen end (δ+) attracts Cl⁻. Hydration energy beat lattice energy, so the ionic bonds broke and free ions formed, and the solution conducts."]},
+{k:"CaCl2",f:"CaCl₂",ty:"ion",g:"i",ar:"كلوريد الكالسيوم",en:"Calcium chloride",a:["Ca","Cl"],ch:[2,-1],ra:[1.15,1.18],ds:1,cd:1,
+ x:["يذوب بسهولة وتنتج كل وحدة صيغة ثلاثة أيونات (Ca²⁺ و2Cl⁻) فتنكسر الروابط الأيونية في الشبكة ويوصل المحلول الكهرباء جيدًا، ويطلق حرارة عند ذوبانه.","It dissolves readily; each formula unit gives three ions (Ca²⁺ and 2 Cl⁻), the ionic bonds in the lattice break, the solution conducts well, and heat is released."]},
+{k:"CaCO3",f:"CaCO₃",ty:"insol",g:"i",ar:"كربونات الكالسيوم (الحجر الجيري)",en:"Calcium carbonate (limestone)",a:["Ca","CO₃"],ch:[2,-2],ra:[1.05,1.3],ds:0,cd:0,
+ x:["مركب أيوني لكنه لا يذوب: التجاذب بين Ca²⁺ وCO₃²⁻ (طاقة الشبكة) كبير جدًا لشحنتيهما المضاعفتين فلا تعوّضه طاقة الإماهة، فتبقى الشبكة سليمة. لذلك ليس كل مركب أيوني ذائبًا.","An ionic compound that does not dissolve: the attraction between Ca²⁺ and CO₃²⁻ (lattice energy) is very large because both are doubly charged, and hydration energy can't make up for it, so the lattice stays intact. Not every ionic compound is soluble."]},
+{k:"sugar",f:"C₁₂H₂₂O₁₁",ty:"pol",g:"m",tpl:"Sug",sc:.72,ar:"السكر (مبسّط)",en:"Sugar (simplified)",ds:1,cd:0,
+ x:["الروابط التساهمية داخل جزيء السكر (الخطوط الصلبة) لا تنكسر. ما ينكسر هو التجاذب بين الجزيئات في البلورة، ثم تكوّن مجموعات –OH روابط هيدروجينية (الخطوط المتقطعة) مع الماء فيذوب. تبقى الجزيئات كاملة دون أيونات، فلا يوصل المحلول الكهرباء.","The covalent bonds inside the sugar molecule (solid lines) do not break. What breaks is the attraction between molecules in the crystal, then the –OH groups hydrogen-bond (dashed lines) with water so it dissolves. The molecules stay whole with no ions, so the solution does not conduct."]},
+{k:"EtOH",f:"C₂H₅OH",ty:"pol",g:"m",tpl:"EtOH",ar:"الإيثانول",en:"Ethanol",ds:1,cd:0,
+ x:["الروابط التساهمية داخل الجزيء لا تنكسر. مجموعة –OH القطبية تكوّن روابط هيدروجينية (الخطوط المتقطعة) مع الماء فيمتزجان بأي نسبة، ولا تتكوّن أيونات فلا يوصل.","The covalent bonds inside the molecule do not break. The polar –OH group hydrogen-bonds (dashed lines) with water so they mix in any proportion; no ions form, so it doesn't conduct."]},
+{k:"hexane",f:"C₆H₁₄",ty:"non",g:"m",tpl:"Hex",sc:.8,ar:"الهكسان (زيت)",en:"Hexane (oil)",ds:0,cd:0,
+ x:["جزيء غير قطبي لا يقدر على التجاذب مع الماء القطبي، والماء يتجاذب مع نفسه بروابط هيدروجينية أقوى فيطرد الهكسان إلى الأعلى فيطفو فوقه لأن كثافته أقل. «المثل يذيب المثل»: غير القطبي لا يذوب في القطبي.","A nonpolar molecule can't attract polar water, and water prefers its own stronger hydrogen bonds, so hexane is pushed up and floats because it is less dense. Like dissolves like: nonpolar does not dissolve in polar."]},
+{k:"HCl",f:"HCl",ty:"hcl",g:"a",tpl:"HCl",ar:"كلوريد الهيدروجين (حمض قوي)",en:"Hydrogen chloride (strong acid)",ds:1,cd:1,io:["H₃O⁺","Cl⁻"],
+ x:["جزيء قطبي تساهمي. عند ذوبانه ينتزع الماء منه بروتونًا فتنكسر الرابطة H–Cl (انظر الرابطة تمتد وتتقطع) ويتأين كليًا إلى H₃O⁺ وCl⁻، فالمحلول يوصل جيدًا. حمض قوي لأن تأينه تام.","A polar covalent molecule. When it dissolves, water pulls a proton off it so the H–Cl bond breaks (watch the bond stretch and snap) and it ionizes completely into H₃O⁺ and Cl⁻, so the solution conducts well. A strong acid because ionization is complete."]},
+{k:"CH3COOH",f:"CH₃COOH",ty:"weak",g:"a",tpl:"AcOH",ar:"حمض الإيثانويك (الخليك): حمض ضعيف",en:"Ethanoic (acetic) acid: weak acid",ds:1,cd:.35,io:["H₃O⁺","CH₃COO⁻"],ionN:2,
+ x:["يذوب بروابط هيدروجينية، لكن القليل فقط من الجزيئات يتأين: ينقل جزيء منها بروتونًا إلى الماء فيتكوّن CH₃COO⁻ وH₃O⁺ ثم يرجعان ويتحدان (⇌). معظم الجزيئات تبقى سليمة، فالتأين جزئي والإضاءة ضعيفة.","It dissolves through hydrogen bonds, but only a few molecules ionize: one passes a proton to water forming CH₃COO⁻ and H₃O⁺, then they recombine (⇌). Most molecules stay intact, so ionization is partial and the lamp glows weakly."]},
+{k:"NH3",f:"NH₃",ty:"gweak",g:"a",tpl:"NH3",ar:"الأمونيا: قاعدة ضعيفة",en:"Ammonia: weak base",ds:1,cd:.35,io:["NH₄⁺","OH⁻"],ionN:2,dn:10,
+ x:["غاز قطبي شديد الذوبان بالروابط الهيدروجينية. القليل فقط من جزيئاته ينتزع بروتونًا من الماء فيتكوّن NH₄⁺ وOH⁻ ثم يرجعان (⇌). معظم الجزيئات تبقى NH₃، فهي قاعدة ضعيفة والمحلول يوصل قليلًا.","A polar gas that is very soluble through hydrogen bonds. Only a few molecules take a proton from water to form NH₄⁺ and OH⁻, which then recombine (⇌). Most stay as NH₃, so it is a weak base and the solution conducts only slightly."]},
+{k:"H2",f:"H₂",ty:"gas",g:"g",tpl:"H2",ar:"الهيدروجين",en:"Hydrogen",ds:0,cd:0,dn:1,nq:1,dc:["⚠ ذائبيته ضعيفة جدًا","⚠ Very slightly soluble"],
+ x:["جزيء ثنائي الذرة غير قطبي يتجاذب مع الماء بقوى لندن الضعيفة جدًا، فيبقى معظمه فوق الماء أو يتصاعد ولا يذوب منه إلا القليل جدًا. لا أيونات فلا يوصل. الرابطة H–H التساهمية لا تنكسر.","A nonpolar diatomic molecule that attracts water only through very weak London forces, so most of it stays above the water or escapes and only a tiny amount dissolves. No ions, so it doesn't conduct. The covalent H–H bond does not break."]},
+{k:"O2",f:"O₂",ty:"gas",g:"g",tpl:"O2",ar:"الأكسجين",en:"Oxygen",ds:0,cd:0,dn:2,nq:1,dc:["⚠ ذائبيته ضعيفة (تكفي للأسماك)","⚠ Slightly soluble (enough for fish)"],
+ x:["جزيء غير قطبي، فذائبيته في الماء قليلة، لكنها تكفي لتنفس الأسماك. معظم الجزيئات تبقى في الهواء فوق الماء. لا أيونات فلا يوصل. الرابطة المزدوجة O=O لا تنكسر.","A nonpolar molecule, so it is only slightly soluble, yet enough for fish to breathe. Most molecules stay in the air above the water. No ions, so it doesn't conduct. The O=O double bond does not break."]},
+{k:"N2",f:"N₂",ty:"gas",g:"g",tpl:"N2",ar:"النيتروجين",en:"Nitrogen",ds:0,cd:0,dn:1,nq:1,dc:["⚠ ذائبيته ضعيفة جدًا","⚠ Very slightly soluble"],
+ x:["جزيء غير قطبي ورابطته الثلاثية N≡N قوية جدًا، فلا يتفاعل مع الماء ولا تكاد تذوب منه كمية تُذكر. لا أيونات فلا يوصل.","A nonpolar molecule with a very strong N≡N triple bond, so it does not react with water and hardly any dissolves. No ions, so it doesn't conduct."]},
+{k:"CO2",f:"CO₂",ty:"gweak",g:"g",tpl:"CO2",ar:"ثاني أكسيد الكربون",en:"Carbon dioxide",ds:1,cd:.35,io:["H₃O⁺","HCO₃⁻"],ionN:1,dn:5,
+ x:["جزيء غير قطبي لكنه يذوب بدرجة معتدلة، ويتفاعل قليلًا مع الماء فيعطي حمض الكربونيك H₂CO₃ الضعيف الذي يتأين جزئيًا إلى H₃O⁺ وHCO₃⁻ (⇌). لذلك المحلول حمضي ضعيف ويوصل قليلًا.","A nonpolar molecule that is moderately soluble and reacts slightly with water to give weak carbonic acid H₂CO₃, which ionizes partly into H₃O⁺ and HCO₃⁻ (⇌). So the solution is weakly acidic and conducts slightly."]},
+{k:"F2",f:"F₂",ty:"rx",g:"g",tpl:"F2",ar:"الفلور (يتفاعل مع الماء)",en:"Fluorine (reacts with water)",ds:1,cd:.35,nq:1,dc:["⚠ يتفاعل مع الماء بعنف","⚠ Reacts violently with water"],
+ x:["الفلور أشد العناصر نشاطًا: لا يذوب فقط بل يتفاعل مع الماء، فتنكسر الرابطة F–F والرابطة O–H وتتكوّن HF وO₂: 2F₂ + 2H₂O → 4HF + O₂. الأكسجين يتصاعد، وHF حمض ضعيف. تفاعل خطر لا يُجرى إلا في مختبرات متخصصة.","Fluorine is the most reactive element: it doesn't just dissolve, it reacts with water. The F–F and O–H bonds break and HF and O₂ form: 2F₂ + 2H₂O → 4HF + O₂. Oxygen bubbles out, and HF is a weak acid. A dangerous reaction done only in specialist labs."]}];
+var DSG=[["i",["مركبات أيونية","Ionic compounds"]],["m",["مركبات جزيئية","Molecular compounds"]],["a",["أحماض وقواعد","Acids & bases"]],["g",["غازات","Gases"]]];
 function dsSub(){return DSUB.filter(function(x){return x.k===DS.m})[0]}
-function dsInit(){var s=dsSub(),n=s.ty==="ion"||s.ty==="insol"?12:8,P=[],i,r=Math.random;
-DS.W=[];for(i=0;i<16;i++)DS.W.push({x:r(),y:r(),vx:(r()-.5)*.0016,vy:(r()-.5)*.0016,a:r()*6.28,va:(r()-.5)*.02});
-for(i=0;i<n;i++){var row=Math.floor(i/4),col=i%4,t=0;
- if(s.ty==="ion"||s.ty==="insol"){t=(row+col)%2;if(s.k==="CaCl2")t=(col%2===1)?0:1}
- P.push({i:i,t:t,hx:.34+col*.1+(s.ty==="ion"||s.ty==="insol"?0:.03),hy:.74-row*.1,x:0,y:0,wx:r(),wy:r()*.55+.2,vx:(r()-.5)*.0014,vy:(r()-.5)*.0014,ang:r()*6.28,at:i/n*.6})}
-DS.PA=P;DS.t=0;DS.run=0}
-function dsPos(p,s,t){var u=Math.max(0,Math.min(1,(t-p.at)/.35)),e=u*u*(3-2*u);
-if(s.ty==="non"){p.wx+=p.vx*.4;p.wy+=p.vy*.4;var hx=.25+(p.i%4)*.1,hy=.12+Math.floor(p.i/4)*.07;return[hx+Math.sin(DS.last*.002+p.i)*.006,hy,0]}
-if(s.ty==="insol"){return[p.hx+Math.sin(DS.last*.003+p.i)*.003,p.hy,0]}
-p.wx+=p.vx;p.wy+=p.vy;if(p.wx<.08||p.wx>.92)p.vx*=-1;if(p.wy<.12||p.wy>.82)p.vy*=-1;
-return[p.hx+(p.wx-p.hx)*e,p.hy+(p.wy-p.hy)*e,e]}
-function dsDrawW(g,x,y,a,sc,ink,rev){var h=[[Math.cos(a+.9)*sc*1.2,Math.sin(a+.9)*sc*1.2],[Math.cos(a-.9)*sc*1.2,Math.sin(a-.9)*sc*1.2]];
-g.strokeStyle=ink;g.globalAlpha=.35;g.lineWidth=1;h.forEach(function(q){g.beginPath();g.moveTo(x,y);g.lineTo(x+q[0],y+q[1]);g.stroke()});g.globalAlpha=1;
-g.fillStyle="#e5484d";g.beginPath();g.arc(x,y,sc*.55,0,7);g.fill();g.fillStyle="#f4f4f8";g.strokeStyle=ink;g.lineWidth=.8;h.forEach(function(q){g.beginPath();g.arc(x+q[0],y+q[1],sc*.32,0,7);g.fill();g.stroke()})}
+function dsSm(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
+function dsInit(){var s=dsSub(),r=Math.random,P=[],i,n,ty=s.ty;DS.W=[];for(i=0;i<74;i++)DS.W.push({nx:.06+r()*.88,ny:.31+r()*.65,vx:(r()-.5)*.0012,vy:(r()-.5)*.0012,a:r()*6.28,va:(r()-.5)*.02});
+var gasy=ty==="hcl"||ty==="gas"||ty==="gweak"||ty==="rx";
+if(ty==="ion"||ty==="insol"){var cols=6,rows=3;n=18;for(i=0;i<n;i++){var row=Math.floor(i/cols),col=i%cols,t=s.k==="CaCl2"?((col+row)%3===1?0:1):(row+col)%2;P.push({i:i,col:col,row:row,t:t,wx:.14+r()*.72,wy:.4+r()*.48,vx:(r()-.5)*.0016,vy:(r()-.5)*.0016,at:((rows-1-row)*cols+Math.abs(col-2.5)*1.2+r()*2.5)/(n+3)*.6,ph:r()})}}
+else{n=gasy?(ty==="rx"?8:10):(s.k==="sugar"||s.k==="hexane"?6:s.k==="EtOH"||s.k==="CH3COOH"?8:9);var dn=ty==="hcl"?n:ty==="rx"?n:(s.dn||(gasy?0:n));var ord=[];for(i=0;i<n;i++)ord.push(i);ord.sort(function(){return r()-.5});
+for(i=0;i<n;i++){var rk=ord.indexOf(i);P.push({i:i,col:0,row:0,wx:.1+r()*.8,wy:gasy?.12+r()*.7:.4+r()*.48,vx:(r()-.5)*(gasy?.0022:.0014),vy:(r()-.5)*(gasy?.0022:.0014),ang:r()*6.28,at:i/n*.6,ph:r(),dis:rk<dn,ionz:rk<(s.ionN||0)})}}
+DS.PA=P;DS.t=0;DS.pw=0;DS.run=0}
+function dsStep(p,dt,lo,hi){var k=dt/16;p.wx+=p.vx*k;p.wy+=p.vy*k;if(p.wx<.08){p.wx=.08;p.vx=Math.abs(p.vx)}if(p.wx>.92){p.wx=.92;p.vx=-Math.abs(p.vx)}if(p.wy<lo){p.wy+=Math.min(.012*k,lo-p.wy);p.vy=Math.abs(p.vy)}if(p.wy>hi){p.wy-=Math.min(.012*k,p.wy-hi);p.vy=-Math.abs(p.vy)}}
+function dsDrawW(g,x,y,a,sc,ink,al){var h=[[Math.cos(a+.9)*sc*1.2,Math.sin(a+.9)*sc*1.2],[Math.cos(a-.9)*sc*1.2,Math.sin(a-.9)*sc*1.2]];g.globalAlpha=.35*(al==null?1:al);g.strokeStyle=ink;g.lineWidth=1;h.forEach(function(q){g.beginPath();g.moveTo(x,y);g.lineTo(x+q[0],y+q[1]);g.stroke()});g.globalAlpha=al==null?1:al;
+g.fillStyle="#e5484d";g.beginPath();g.arc(x,y,sc*.55,0,7);g.fill();g.fillStyle="#f4f4f8";g.strokeStyle=ink;g.lineWidth=.8;h.forEach(function(q){g.beginPath();g.arc(x+q[0],y+q[1],sc*.32,0,7);g.fill();g.stroke()});g.globalAlpha=1}
+function dsAtom(g,el,x,y,R,ink,al){var c=AC[el]||["#aaa",.3],gr=g.createRadialGradient(x-R*.35,y-R*.35,R*.1,x,y,R);gr.addColorStop(0,"#ffffffcc");gr.addColorStop(.3,c[0]);gr.addColorStop(1,c[0]);g.globalAlpha=al;g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle=ink;g.globalAlpha=al*.45;g.lineWidth=1;g.stroke();g.globalAlpha=al;if(el!=="H"&&R>6){g.fillStyle=el==="S"?"#222":"#fff";g.font="700 "+Math.round(R*.95)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(el,x,y+1)}g.globalAlpha=1}
+function dsMol(g,tp,x,y,L,rot,ink,o){o=o||{};var al=o.al==null?1:o.al,cs=Math.cos(rot),sn=Math.sin(rot),P=tp.a.map(function(q,i){var qx=q[1],qy=q[2];if(o.mv&&o.mv[i]){qx+=o.mv[i][0];qy+=o.mv[i][1]}return[x+(qx*cs-qy*sn)*L,y+(qx*sn+qy*cs)*L]});g.lineCap="round";
+tp.b.forEach(function(b,bi){var A=P[b[0]],B=P[b[1]],dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,br=o.brk===bi,a2=br?al*(1-o.s*.9):al;g.strokeStyle=ink;g.globalAlpha=a2*.85;g.lineWidth=2.2;if(br&&o.s>.05)g.setLineDash([3,3]);for(var k=0;k<b[2];k++){var sh=(k-(b[2]-1)/2)*3.4;g.beginPath();g.moveTo(A[0]+nx*sh,A[1]+ny*sh);g.lineTo(B[0]+nx*sh,B[1]+ny*sh);g.stroke()}g.setLineDash([])});g.globalAlpha=1;
+tp.a.forEach(function(q,i){dsAtom(g,q[0],P[i][0],P[i][1],(AC[q[0]]||[0,.3])[1]*L*2,ink,al)});return P}
+function dsIon(g,x,y,R,col,txt,ink){g.fillStyle=col;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle=ink;g.globalAlpha=.5;g.lineWidth=1;g.stroke();g.globalAlpha=1;g.fillStyle="#fff";g.font="700 "+Math.max(8,Math.round(R*(txt.length>2?.62:.9)))+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(txt,x,y+1)}
+function dsLamp(g,cx,cy,k,ink){var on=k>.02;if(on){g.shadowColor="rgba(255,200,40,"+Math.min(1,k)+")";g.shadowBlur=10+26*k}
+g.fillStyle=on?"rgba(255,214,70,"+(.35+.65*k)+")":"rgba(190,200,215,.35)";g.beginPath();g.arc(cx,cy,17,0,7);g.fill();g.shadowBlur=0;g.strokeStyle=ink;g.lineWidth=2;g.stroke();
+g.strokeStyle=on?"#d9480f":ink;g.lineWidth=1.8;g.beginPath();g.moveTo(cx-6,cy+15);g.lineTo(cx-5,cy+3);g.lineTo(cx-2,cy-3);g.lineTo(cx,cy+2);g.lineTo(cx+2,cy-3);g.lineTo(cx+5,cy+3);g.lineTo(cx+6,cy+15);g.stroke();
+g.fillStyle="#8a8fa3";g.strokeStyle=ink;g.lineWidth=1.5;g.beginPath();g.rect(cx-9,cy+16,18,12);g.fill();g.stroke();g.beginPath();g.moveTo(cx-9,cy+20);g.lineTo(cx+9,cy+20);g.moveTo(cx-9,cy+24);g.lineTo(cx+9,cy+24);g.stroke();
+if(k>.5){g.strokeStyle="rgba(255,190,40,.85)";g.lineWidth=2;for(var i=0;i<8;i++){var an=i/8*6.283,c=Math.cos(an),s=Math.sin(an);g.beginPath();g.moveTo(cx+c*23,cy+s*23);g.lineTo(cx+c*31,cy+s*31);g.stroke()}}}
 function dsDraw(ts){var cv=document.getElementById("dsc");if(!cv){DS.raf=0;return}
 var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
 var g=cv.getContext("2d"),dt=DS.last?Math.min(50,ts-DS.last):16;DS.last=ts;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-var ink=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#241F44",s=dsSub();
-if(DS.run&&DS.t<1)DS.t=Math.min(1,DS.t+dt/9000);
-var X=function(v){return v*w},Y=function(v){return v*h},u=Math.min(w,h)/26;
-g.fillStyle="rgba(80,160,230,.18)";g.strokeStyle=ink;g.globalAlpha=1;g.lineWidth=2;g.beginPath();g.rect(2,Y(.06),w-4,h-Y(.06)-2);g.fill();g.stroke();
-if(s.ty==="non"){g.fillStyle="rgba(235,200,80,.35)";g.fillRect(3,Y(.07),w-6,Y(.17))}
-var near=s.ty==="non"?.7:1;
-DS.W.forEach(function(q,i){q.x+=q.vx*dt*.4;q.y+=q.vy*dt*.4;q.a+=q.va;if(q.x<.04||q.x>.96)q.vx*=-1;if(q.y<(s.ty==="non"?.3:.1)||q.y>.94)q.vy*=-1;dsDrawW(g,X(q.x),Y(q.y),q.a,u*.55,ink)});
-var cat=[],hc=s.ty==="hcl";
-DS.PA.forEach(function(p){var o=dsPos(p,s,DS.t),px=X(o[0]),py=Y(o[1]),e=o[2];p.x=px;p.y=py;
- if(s.ty==="ion"||s.ty==="insol"){var c=s.ch[p.t],r=u*s.ra[p.t]*.9,col=c>0?"#3e63dd":"#2eb872";
-  if(e>.6&&s.ty==="ion"){var N=Math.abs(c)>1?5:4;for(var k=0;k<N;k++){var an=k/N*6.28+DS.last*.0007+p.i,rr=r+u*1.05;dsDrawW(g,px+Math.cos(an)*rr,py+Math.sin(an)*rr,an+(c>0?3.14:0),u*.6,ink)}}
-  g.fillStyle=col;g.beginPath();g.arc(px,py,r,0,7);g.fill();g.strokeStyle=ink;g.globalAlpha=.5;g.lineWidth=1;g.stroke();g.globalAlpha=1;g.fillStyle="#fff";g.font="700 "+Math.round(r*.9)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(c>0?(c>1?"2+":"+"):(c<-1?"2−":"−"),px,py+1)}
- else{var rw=u*s.ra[0]*1.6,rh=u*.9,wx=0;
-  if(hc&&e>.5){var sp=(e-.5)*2*u*1.2;[["H₃O⁺","#3e63dd",-1],["Cl⁻","#2eb872",1]].forEach(function(z){g.fillStyle=z[1];g.beginPath();g.arc(px+z[2]*sp,py,u*.95,0,7);g.fill();g.fillStyle="#fff";g.font="700 "+Math.round(u*.85)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(z[0],px+z[2]*sp,py+1)})}
-  else{g.save();g.translate(px,py);g.rotate(s.ty==="non"?0:Math.sin(DS.last*.001+p.i)*.4);g.fillStyle=s.ty==="non"?"#b9a15c":"#f0a14a";g.strokeStyle=ink;g.globalAlpha=.9;g.lineWidth=1;g.beginPath();if(g.roundRect)g.roundRect(-rw,-rh,rw*2,rh*2,rh);else g.rect(-rw,-rh,rw*2,rh*2);g.fill();g.stroke();g.globalAlpha=1;g.fillStyle="#222";g.font="700 "+Math.round(u*.8)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";if(s.ty!=="non"&&s.k!=="HCl")g.fillText("OH",rw*.55,0);g.restore();
-   if(s.ty==="pol"&&e>.5){for(var k2=0;k2<2;k2++){var q2=DS.W[(p.i*3+k2)%DS.W.length],qx=X(q2.x),qy=Y(q2.y);g.strokeStyle="#c2255c";g.setLineDash([3,3]);g.lineWidth=1.4;g.beginPath();g.moveTo(px+rw*.55,py);g.lineTo(qx,qy);g.stroke();g.setLineDash([])}}}}
-});
-// bulb
-var lit=s.cd&&DS.t>.7,bx=w-34,by=Y(.0)+20;g.fillStyle=lit?"#ffd23f":"rgba(140,140,160,.35)";if(lit){g.shadowColor="#ffd23f";g.shadowBlur=18}g.beginPath();g.arc(bx,by-2,11,0,7);g.fill();g.shadowBlur=0;g.strokeStyle=ink;g.lineWidth=1.5;g.stroke();g.fillStyle=ink;g.fillRect(bx-5,by+8,10,5);
+var ink=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#241F44",s=dsSub(),ty=s.ty;
+if(DS.run){if(DS.pw<1)DS.pw=Math.min(1,DS.pw+dt/1700);else if(DS.t<1)DS.t=Math.min(1,DS.t+dt/9000)}
+var u0=Math.max(8,Math.min(12,w/36)),bw=Math.min(w-16,Math.max(250,Math.min(400,w*.8))),bx=(w-bw)/2,by=92,bb=h-6,bh=bb-by,sy=by+bh*(1-.72*DS.pw),cx=w/2,L=u0*.78*(s.sc||1),syN=(sy-by)/bh;
+var X=function(v){return bx+v*bw},Y=function(v){return by+v*bh},tp=DMOL[s.tpl],gasy=ty==="hcl"||ty==="gas"||ty==="gweak"||ty==="rx",ion=ty==="ion"||ty==="insol";
+/* beaker + water */
+if(DS.pw>0){g.fillStyle="rgba(80,160,230,.24)";g.beginPath();g.moveTo(bx,sy);for(var xx=0;xx<=bw;xx+=8)g.lineTo(bx+xx,sy+Math.sin(xx*.05+DS.last*.003)*(DS.pw<1?2.4:1.1));g.lineTo(bx+bw,bb);g.lineTo(bx,bb);g.closePath();g.fill()}
+g.strokeStyle=ink;g.lineWidth=2.5;g.lineJoin="round";g.beginPath();g.moveTo(bx,by-6);g.lineTo(bx,bb);g.lineTo(bx+bw,bb);g.lineTo(bx+bw,by-6);g.stroke();g.lineWidth=1.2;g.globalAlpha=.4;for(var m=1;m<5;m++){var my=by+bh*m/5;g.beginPath();g.moveTo(bx+bw-9,my);g.lineTo(bx+bw,my);g.stroke()}g.globalAlpha=1;
+var e1=bx+bw*.2,e2=bx+bw*.8;g.fillStyle=ink;g.globalAlpha=.55;g.fillRect(e1-2.5,58,5,by+bh*.62-58);g.fillRect(e2-2.5,58,5,by+bh*.62-58);g.globalAlpha=1;
+/* positions */
+var cols=6,d=0;if(ion){var rmax=u0*.82*Math.max(s.ra[0],s.ra[1]);d=rmax*2.7}
+var cw=0,chh=0,ccols=1;if(tp&&!gasy){cw=tp.w*L+10;chh=tp.h*L+6;ccols=Math.max(1,Math.min(5,Math.floor(bw*.84/cw)))}
+DS.PA.forEach(function(p){var e=0,x,y,hx,hy;
+ if(ion){hx=cx+(p.col-2.5)*d;hy=bb-d*.5-4-p.row*d;var ri=u0*.82*s.ra[p.t];p.r=ri;if(ty==="ion"&&DS.pw>=1)e=dsSm((DS.t-p.at)/.35);
+  if(e>0){dsStep(p,dt,.4,.9);x=hx+(X(p.wx)-hx)*e;y=hy+(Y(p.wy)-hy)*e}else{x=hx;y=hy;if(ty==="insol"&&DS.pw>=1){x+=Math.sin(DS.last*.004+p.i)*1.2;y+=Math.cos(DS.last*.005+p.i*2)*1.2}}p.rad=ri*1.5}
+ else if(gasy){var dissolving=p.dis&&DS.pw>=1&&DS.t>p.at;if(dissolving)e=dsSm((DS.t-p.at)/.35);var lo=dissolving?syN+.07:.07,hi=dissolving?.92:Math.max(.12,syN-.06);if(DS.pw<=0)hi=.92;dsStep(p,dt*(dissolving?.55:1),lo,hi);x=X(p.wx);y=Y(p.wy);p.rad=tp?tp.w*L*.5:0}
+ else{var row=Math.floor(p.i/ccols),col=p.i%ccols,nr=Math.ceil(DS.PA.length/ccols),inRow=Math.min(ccols,DS.PA.length-row*ccols);hx=cx+(col-(inRow-1)/2)*cw;hy=ty==="non"?Math.max(by+chh/2,sy-3-chh/2-row*chh):bb-2-chh/2-row*chh;
+  if(ty!=="non"&&DS.pw>=1)e=dsSm((DS.t-p.at)/.35);if(e>0){dsStep(p,dt,.4,.88);x=hx+(X(p.wx)-hx)*e;y=hy+(Y(p.wy)-hy)*e}else{x=hx+(ty==="non"?Math.sin(DS.last*.002+p.i)*1.5:0);y=hy}p.rad=tp.w*L*.55}
+ p.x=x;p.y=y;p.e=e});
+/* lattice ionic bonds */
+if(ion){g.lineWidth=2;DS.PA.forEach(function(p){[[p.col<cols-1?p.i+1:-1],[p.row<2?p.i+cols:-1]].forEach(function(z){var q=DS.PA[z[0]];if(!q||s.ch[q.t]*s.ch[p.t]>0)return;var a=(1-Math.max(p.e,q.e))*.7;if(a<.04)return;g.strokeStyle="#8e6bd8";g.globalAlpha=a;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();g.globalAlpha=1})})}
+/* water molecules */
+if(DS.pw>0){var wal=Math.min(1,DS.pw*3);DS.W.forEach(function(q){q.nx+=q.vx*dt*.4;q.ny+=q.vy*dt*.4;q.a+=q.va;if(q.nx<.04||q.nx>.96)q.vx*=-1;if(q.ny<.3||q.ny>.97)q.vy*=-1;var px=X(q.nx),py=Y(q.ny);if(py<sy+7)return;for(var k=0;k<DS.PA.length;k++){var p=DS.PA[k];if(p.rad&&Math.abs(p.x-px)<p.rad&&Math.abs(p.y-py)<p.rad&&(ion||p.e>.15||!gasy))return}dsDrawW(g,px,py,q.a,u0*.5,ink,wal*Math.min(1,(py-sy)/14))})}
+/* solute */
+DS.PA.forEach(function(p){var e=p.e,x=p.x,y=p.y;
+ if(ion){var c=s.ch[p.t],r=p.r,col=c>0?"#3e63dd":"#2eb872";
+  if(e>.6&&ty==="ion"){var N=Math.abs(c)>1?5:4;for(var k=0;k<N;k++){var an=k/N*6.28+DS.last*.0007+p.i,rr=r+u0*.95;dsDrawW(g,x+Math.cos(an)*rr,y+Math.sin(an)*rr,an+(c>0?3.14:0),u0*.55,ink)}}
+  if(s.k==="CaCO3"&&c<0){g.fillStyle=col;g.beginPath();if(g.roundRect)g.roundRect(x-r,y-r,r*2,r*2,r*.5);else g.rect(x-r,y-r,r*2,r*2);g.fill();g.strokeStyle=ink;g.globalAlpha=.5;g.lineWidth=1;g.stroke();g.globalAlpha=1;g.fillStyle="#fff";g.font="700 "+Math.round(r*.62)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("CO₃²⁻",x,y+1)}
+  else dsIon(g,x,y,r,col,c>0?(c>1?"2+":"+"):(c<-1?"2−":"−"),ink);return}
+ var wob=ty==="non"?0:Math.sin(DS.last*.001+p.i)*.35,rot=gasy?p.ang+DS.last*.0004*(p.i%2?1:-1):wob;
+ if(ty==="hcl"){var sb=dsSm((e-.15)/.45);if(e>.6||sb>=1&&e>.45){var sp=u0*1.5*Math.min(1,(e-.45)*3);dsIon(g,x-sp*1.25,y,u0*1.25,"#3e63dd","H₃O⁺",ink);dsIon(g,x+sp*1.25,y,u0*1.25,"#2eb872","Cl⁻",ink)}else dsMol(g,tp,x,y,L,rot*.2,ink,{brk:0,s:sb,mv:{0:[-sb*.55,0],1:[sb*.55,0]}});return}
+ if(ty==="rx"){if(e<.5){dsMol(g,tp,x,y,L,rot*.3,ink,{brk:0,s:Math.min(1,e*2.2),mv:{0:[-e*1.2,0],1:[e*1.2,0]}})}else{var sep=L*1.6,yy=y;dsMol(g,DMOL.HF,x-sep,yy,L,0,ink);dsMol(g,DMOL.HF,x+sep,yy,L,Math.PI,ink);if(p.i%2===0){var up=dsSm((e-.7)/.3),oy=yy-(yy-(sy-14))*up;if(e>.7)dsMol(g,DMOL.O2,x,oy,L,DS.last*.001,ink)}}return}
+ var ionz=false;if(s.io&&ty!=="hcl"&&p.ionz&&e>.6)ionz=((DS.last/2600+p.ph)%1)<.4;
+ if(ionz){if(ty==="weak"){dsMol(g,DMOL.AcO,x-L*.8,y,L,rot*.3,ink);dsIon(g,x+L*2.6,y-L*.6,u0*1.2,"#3e63dd","H₃O⁺",ink)}else{dsIon(g,x-L*1.9,y,u0*1.2,"#3e63dd",s.io[0],ink);dsIon(g,x+L*1.9,y,u0*1.2,"#2eb872",s.io[1],ink)}return}
+ var Pm=dsMol(g,tp,x,y,L,rot*(gasy?1:.4),ink);
+ if((ty==="pol"||ty==="weak"||ty==="gweak"&&s.k==="NH3")&&e>.5&&tp.pa>=0&&DS.pw>=1){var pp=Pm[tp.pa],cand=DS.W.map(function(q){var qx=X(q.nx),qy=Y(q.ny);return[qx,qy,Math.hypot(qx-pp[0],qy-pp[1])]}).filter(function(z){return z[1]>sy+8}).sort(function(a,b){return a[2]-b[2]}).slice(0,2);g.strokeStyle="#c2255c";g.lineWidth=1.6;g.setLineDash([3,3]);cand.forEach(function(z){g.beginPath();g.moveTo(pp[0],pp[1]);g.lineTo(z[0],z[1]);g.stroke()});g.setLineDash([])}});
+/* wires + lamp */
+var k=(s.cd||0)*dsSm((DS.t-.55)/.2);g.strokeStyle=ink;g.globalAlpha=.7;g.lineWidth=2;g.beginPath();g.moveTo(cx-9,54);g.lineTo(cx-9,66);g.lineTo(e1,66);g.lineTo(e1,58);g.moveTo(cx+9,54);g.lineTo(cx+9,66);g.lineTo(e2,66);g.lineTo(e2,58);g.stroke();g.globalAlpha=1;
+dsLamp(g,cx,26,k,ink);
+if(k>.02&&k<.9){g.fillStyle=ink;g.font="600 11px sans-serif";g.textAlign="left";g.textBaseline="middle";g.fillText(s.cd<1?T("ضعيف","weak"):"",cx+36,28)}
 DS.raf=requestAnimationFrame(dsDraw)}
 function dsStart(){var cv=document.getElementById("dsc");if(!cv)return;if(!DS.PA)dsInit();DS.last=0;if(!DS.raf)DS.raf=requestAnimationFrame(dsDraw)}
-function dsSimV(){var s=dsSub(),fin=DS.t>=1,ty={ion:T("مركب أيوني","Ionic compound"),insol:T("مركب أيوني","Ionic compound"),pol:T("مركب جزيئي قطبي","Polar molecular"),hcl:T("جزيء قطبي يتأين","Polar, ionizes"),non:T("مركب جزيئي غير قطبي","Nonpolar molecular")}[s.ty];
-return'<section class="card"><div class="chr" style="margin:0 0 6px">'+DSUB.map(function(y){return'<button class="chp" data-a="lg" data-v="dvs|'+y.k+'" aria-pressed="'+(y.k===DS.m)+'" dir="ltr">'+y.f+'</button>'}).join("")+'</div><canvas id="dsc" class="m3c" style="height:270px;touch-action:auto;cursor:default" aria-label="'+esc(T("محاكاة الذوبان","Dissolving simulation"))+'"></canvas><div class="row" style="justify-content:center;margin-top:8px"><button class="cta" style="width:auto;padding:10px 20px;font-size:17px" data-a="lg" data-v="dvp">'+(DS.run&&!fin?"⏸ "+T("إيقاف مؤقت","Pause"):fin?"↺ "+T("أعيد","Replay"):"▶ "+T("أضيف إلى الماء","Add to water"))+'</button></div><p class="note" style="margin:6px 0">'+T("💡 المصباح في الزاوية يضيء إذا وُجدت أيونات حرة تنقل الكهرباء.","💡 The bulb lights up when free ions can carry current.")+'</p></section>'+
-(fin||s.ty==="insol"&&DS.t>.5?'<section class="card"><h3 dir="ltr" style="margin:0">'+s.f+' <small style="font-weight:400">'+esc(T(s.ar,s.en))+' · '+ty+'</small></h3><div class="row" style="margin:8px 0"><span class="chip">'+(s.ds?"✅ "+T("يذوب في الماء","Dissolves"):"❌ "+T("لا يذوب","Does not dissolve"))+'</span><span class="chip">'+(s.cd?"💡 "+T("المحلول يوصل","Conducts"):"🚫 "+T("لا يوصل","Doesn't conduct"))+'</span></div><p style="margin:4px 0">'+esc(T(s.x[0],s.x[1]))+'</p><div class="chr"><button class="chp" data-a="lib" data-v="sk|s8">📚 '+esc(skT("s8"))+'</button></div></section>':'<p class="note">'+T("اضغط «أضيف إلى الماء» وراقب ما يحدث للجسيمات.","Press “Add to water” and watch the particles.")+'</p>')+
+function dsSimV(){var s=dsSub(),fin=DS.t>=1,tyl={ion:T("مركب أيوني","Ionic compound"),insol:T("مركب أيوني","Ionic compound"),pol:T("مركب جزيئي قطبي","Polar molecular"),hcl:T("جزيء قطبي يتأين كليًا (حمض قوي)","Polar, fully ionizes (strong acid)"),non:T("مركب جزيئي غير قطبي","Nonpolar molecular"),weak:T("جزيء يتأين جزئيًا","Partly ionizes"),gweak:T("غاز يتأين جزئيًا","Gas, partly ionizes"),gas:T("غاز غير قطبي","Nonpolar gas"),rx:T("غاز يتفاعل مع الماء","Gas that reacts with water")}[s.ty];
+var groups=DSG.map(function(G){return'<div class="chr" style="margin:4px 0;align-items:center"><small style="color:var(--mu);min-width:96px">'+esc(T(G[1][0],G[1][1]))+'</small>'+DSUB.filter(function(y){return y.g===G[0]}).map(function(y){return'<button class="chp" data-a="lg" data-v="dvs|'+y.k+'" aria-pressed="'+(y.k===DS.m)+'" dir="ltr">'+y.f+'</button>'}).join("")+'</div>'}).join("");
+var btn=DS.run&&!fin?"⏸ "+T("إيقاف مؤقت","Pause"):fin?"↺ "+T("أعيد","Replay"):DS.pw>0?"▶ "+T("أكمل","Resume"):"▶ "+T("أضيف الماء","Add water");
+return'<section class="card">'+groups+'<canvas id="dsc" class="m3c" style="height:262px;touch-action:auto;cursor:default" aria-label="'+esc(T("محاكاة الذوبان","Dissolving simulation"))+'"></canvas><div class="row" style="justify-content:center;margin-top:8px"><button class="cta" style="width:auto;padding:10px 20px;font-size:17px" data-a="lg" data-v="dvp">'+btn+'</button></div><p class="note" style="margin:6px 0">'+T("💡 المصباح يضيء إذا وُجدت أيونات حرة تنقل الكهرباء، ويضيء بخفوت إذا كانت قليلة.","💡 The lamp lights when free ions can carry current, and glows dimly when there are few.")+'</p><p class="note" style="margin:2px 0;text-align:start"><b style="color:#8e6bd8">▬</b> '+T("رابطة أيونية","ionic bond")+' · <b>▬</b> '+T("رابطة تساهمية","covalent bond")+' · <b style="color:#c2255c">┄</b> '+T("رابطة هيدروجينية","hydrogen bond")+'</p></section>'+
+(fin||s.ty==="insol"&&DS.t>.5?'<section class="card"><h3 dir="ltr" style="margin:0">'+s.f+' <small style="font-weight:400">'+esc(T(s.ar,s.en))+' · '+tyl+'</small></h3><div class="row" style="margin:8px 0"><span class="chip">'+(s.dc?esc(T(s.dc[0],s.dc[1])):s.ds?"✅ "+T("يذوب في الماء","Dissolves"):"❌ "+T("لا يذوب","Does not dissolve"))+'</span><span class="chip">'+(s.cd>=1?"💡 "+T("المحلول يوصل جيدًا","Conducts well"):s.cd>0?"💡 "+T("يوصل بضعف","Conducts weakly"):"🚫 "+T("لا يوصل","Doesn't conduct"))+'</span></div><p style="margin:4px 0">'+esc(T(s.x[0],s.x[1]))+'</p><div class="chr"><button class="chp" data-a="lib" data-v="sk|s8">📚 '+esc(skT("s8"))+'</button></div></section>':'<p class="note">'+T("اضغط «أضيف الماء» وراقب ما يحدث للجسيمات.","Press “Add water” and watch the particles.")+'</p>')+
 (DS.q?"":'<button class="cta" data-a="lg" data-v="dvq">'+T("🎯 تحدّي الذوبان (8 أسئلة)","🎯 Dissolving challenge (8 questions)")+'</button>')}
 var DFR=[["O–H",463,"c",["رابطة تساهمية داخل جزيء الماء","Covalent bond inside a water molecule"]],["C–C",347,"c",["رابطة تساهمية","Covalent bond"]],["NaCl",787,"c",["طاقة الشبكة الأيونية (لكل مول)","Ionic lattice energy (per mole)"]],["H…O",20,"p",["رابطة هيدروجينية بين جزيئات الماء","Hydrogen bond between water molecules"]],["δ+…δ−",15,"p",["تجاذب ثنائي القطب","Dipole–dipole attraction"]],["London",5,"p",["قوى لندن (تزداد بكبر الكتلة)","London dispersion (grows with mass)"]]];
 var DEV=[
@@ -1858,7 +1918,7 @@ DFR.map(function(r){return'<div class="dfr"><span class="dfn" dir="ltr">'+r[0]+'
 (DS.q?"":'<button class="cta" data-a="lg" data-v="dvq">'+T("🎯 ماذا ينكسر؟ (6 أسئلة)","🎯 What breaks? (6 questions)")+'</button>')}
 function dsQn(){if(DS.v==="fr"){var e=DEV[Math.floor(Math.random()*DEV.length)],pool=DEV.map(function(x){return[x[4],x[5]]}),o=[[e[4],e[5]]];shuf(pool.filter(function(z){return z[0]!==e[4]})).slice(0,3).forEach(function(z){o.push(z)});
  return{kind:"fr",e:e,o:shuf(o).map(function(z){return{t:z,ok:z[0]===e[4]}}),done:0,pick:null}}
-var s=DSUB[Math.floor(Math.random()*DSUB.length)],ty=Math.random()<.5?"ds":"cd",yes=[T("نعم","Yes"),"Yes"],no=[T("لا","No"),"No"];
+var QP=DSUB.filter(function(x){return !x.nq}),s=QP[Math.floor(Math.random()*QP.length)],ty=Math.random()<.5?"ds":"cd",yes=[T("نعم","Yes"),"Yes"],no=[T("لا","No"),"No"];
 return{kind:"sol",s:s,ty:ty,o:[{t:yes,ok:!!s[ty]},{t:no,ok:!s[ty]}],done:0,pick:null}}
 function dsQV(){var Z=DS.q,n=DS.v==="fr"?6:8;if(Z.fin)return'<section class="card"><h3>🏁 '+Z.ok+' / '+n+'</h3><button class="cta" data-a="lg" data-v="dvq">'+T("مرة أخرى","Again")+'</button><button class="ghost" style="margin-top:8px" data-a="lg" data-v="dvx">'+T("إغلاق","Close")+'</button></section>';
 var q=Z.cur,h='<section class="card"><small>'+(Z.n+1)+' / '+n+'</small>';
