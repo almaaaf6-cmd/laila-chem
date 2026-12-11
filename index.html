@@ -137,6 +137,7 @@ h2{font-size:19px;margin:20px 2px 10px}
 @media(min-width:760px){.app,.hud,.pw{max-width:880px}}
 @media(min-width:1100px){.app,.hud,.pw{max-width:1120px}}
 .ptt{font-size:14px;line-height:1.7;margin:6px 0;padding:8px 10px;border-radius:12px;background:var(--bg2,rgba(127,127,160,.12))}.ptt div{margin:2px 0}.ptim{margin-top:10px;text-align:center}.ptim img{max-width:100%;max-height:240px;border-radius:14px;object-fit:contain;background:#fff}.ptim .note{display:block;margin-top:4px}
+body.fsm .hud,body.fsm #nav{display:none!important}body.fsm .app{padding-top:calc(46px + env(safe-area-inset-top,0px));padding-bottom:24px}.fsx{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:30;border:0;border-radius:20px;padding:7px 14px;font-weight:700;font-size:13px;background:var(--ind);color:#fff;opacity:.88;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 </style>
 <header class="hud" id="hud"></header>
 <main class="app" id="app"></main>
@@ -657,6 +658,10 @@ function skIdx(id){for(var i=0;i<SKL.length;i++)if(SKL[i][0]===id)return i}
 /* ===== theme + watermark ===== */
 var THMD="auto";try{THMD=localStorage.getItem("lcw_theme")||"auto"}catch(e){}
 function thApply(){var el=document.documentElement;if(THMD==="light"||THMD==="dark")el.setAttribute("data-theme",THMD);else el.removeAttribute("data-theme")}
+var FSM=0;
+function fsBtn(){return'<button class="ico" data-a="fsm" aria-label="'+T("ملء الشاشة","Full screen")+'" title="'+T("ملء الشاشة","Full screen")+'">⛶</button>'}
+function fsToggle(on){FSM=on==null?!FSM:on;document.body.classList.toggle("fsm",!!FSM);var d=document.documentElement;try{if(FSM&&d.requestFullscreen)d.requestFullscreen().catch(function(){});else if(FSM&&d.webkitRequestFullscreen)d.webkitRequestFullscreen();else if(!FSM&&(document.fullscreenElement||document.webkitFullscreenElement)){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}var b=document.getElementById("fsx");if(FSM&&!b){b=document.createElement("button");b.id="fsx";b.className="fsx";b.setAttribute("data-a","fsm");b.textContent="✕ "+T("خروج من ملء الشاشة","Exit full screen");document.body.appendChild(b)}else if(!FSM&&b)b.remove()}
+document.addEventListener("fullscreenchange",function(){if(FSM&&!document.fullscreenElement)fsToggle(0)});
 function thBtn(){var ic=THMD==="light"?"☀️":THMD==="dark"?"🌙":"🌓",nm=THMD==="light"?T("فاتح","Light"):THMD==="dark"?T("داكن","Dark"):T("تلقائي","Auto");return'<button class="ico" data-a="thm" aria-label="'+T("النمط: ","Theme: ")+nm+'" title="'+T("النمط: ","Theme: ")+nm+'">'+ic+'</button>'}
 function thCycle(){THMD=THMD==="auto"?"light":THMD==="light"?"dark":"auto";try{localStorage.setItem("lcw_theme",THMD)}catch(e){}thApply();toast(T("النمط: ","Theme: ")+(THMD==="light"?T("فاتح","Light"):THMD==="dark"?T("داكن","Dark"):T("تلقائي (حسب جهازك)","Auto (follows your device)")));render()}
 thApply();
@@ -685,8 +690,8 @@ var k=LB.m==="m3"?"lw":LB.m;if(!on||!WM[k]){w.style.display="none";document.body
 function render(){dq();wmSet(0);var el=document.documentElement;el.lang=S.lang;el.dir=isEn()?"ltr":"rtl";document.title=T("عالم ليلى للكيمياء | تدرّب وراجع","Laila Chemistry World | Practice & Review");
 var L=lvl(),b=40*(L-1)*(L-1),n=40*L*L,pc=Math.round((S.xp-b)/(n-b)*100),tc=S.role==="teacher";
 function sg(a,list,cur){return '<div class="sg" role="group">'+list.map(function(x){return '<button data-a="'+a+'" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'" aria-label="'+esc(x[2])+'">'+x[1]+'</button>'}).join("")+'</div>'}
-$("hud").innerHTML='<div class="hr"><div class="lv" aria-label="'+T("المستوى","Level")+'">'+L+'</div><div class="xpw"><b>'+(S.ti.length?ttl(S.ti[S.ti.length-1]):T("كيميائي مبتدئ","Novice Chemist"))+'</b><div class="bar"><i style="width:'+pc+'%"></i></div><small>'+(S.xp-b)+' / '+(n-b)+' '+T("نقطة للمستوى التالي","XP to next level")+'</small></div><span class="chip">🔥 '+S.streak+'</span><span class="chip">💎 '+S.gems+'</span><button class="ico" data-a="snd" aria-label="'+T("الصوت","Sound")+'">'+(S.snd?"🔊":"🔇")+'</button></div><div class="tools">'+sg("role",[["student","🎒 "+T("طالب","Student"),T("طالب","Student")],["teacher","👩‍🏫 "+T("معلم","Teacher"),T("معلم","Teacher")]],S.role)+sg("lang",[["ar","🇸🇦 ع",T("العربية","Arabic")],["en","🇬🇧 EN","English"]],S.lang)+thBtn()+'</div>';
-if(!tc&&!S.ac){$("hud").innerHTML='<div class="tools">'+sg("role",[["student","🎒 "+T("طالب","Student"),T("طالب","Student")],["teacher","👩‍🏫 "+T("معلم","Teacher"),T("معلم","Teacher")]],S.role)+sg("lang",[["ar","🇸🇦 ع",T("العربية","Arabic")],["en","🇬🇧 EN","English"]],S.lang)+thBtn()+'</div>';$("nav").innerHTML="";$("nav").style.display="none";if(!FB.p)try{fbLoad()}catch(e){}$("app").innerHTML=gate();eqFix();return}
+$("hud").innerHTML='<div class="hr"><div class="lv" aria-label="'+T("المستوى","Level")+'">'+L+'</div><div class="xpw"><b>'+(S.ti.length?ttl(S.ti[S.ti.length-1]):T("كيميائي مبتدئ","Novice Chemist"))+'</b><div class="bar"><i style="width:'+pc+'%"></i></div><small>'+(S.xp-b)+' / '+(n-b)+' '+T("نقطة للمستوى التالي","XP to next level")+'</small></div><span class="chip">🔥 '+S.streak+'</span><span class="chip">💎 '+S.gems+'</span><button class="ico" data-a="snd" aria-label="'+T("الصوت","Sound")+'">'+(S.snd?"🔊":"🔇")+'</button></div><div class="tools">'+sg("role",[["student","🎒 "+T("طالب","Student"),T("طالب","Student")],["teacher","👩‍🏫 "+T("معلم","Teacher"),T("معلم","Teacher")]],S.role)+sg("lang",[["ar","🇸🇦 ع",T("العربية","Arabic")],["en","🇬🇧 EN","English"]],S.lang)+thBtn()+fsBtn()+'</div>';
+if(!tc&&!S.ac){$("hud").innerHTML='<div class="tools">'+sg("role",[["student","🎒 "+T("طالب","Student"),T("طالب","Student")],["teacher","👩‍🏫 "+T("معلم","Teacher"),T("معلم","Teacher")]],S.role)+sg("lang",[["ar","🇸🇦 ع",T("العربية","Arabic")],["en","🇬🇧 EN","English"]],S.lang)+thBtn()+fsBtn()+'</div>';$("nav").innerHTML="";$("nav").style.display="none";if(!FB.p)try{fbLoad()}catch(e){}$("app").innerHTML=gate();eqFix();return}
 $("nav").style.display="";
 var tabs=tc?[["dash","📊",T("الصف","Class")],["how","ℹ️",T("إرشادات","Guide")]]:[["plan","🎯",T("خطتي","My plan")],["home","🗺️",T("الرحلة","Journey")],["lad","🪜",T("سلّم الفهم","Ladder")],["sk","🧪",T("مهارات","Skills")],["ex","🎯",T("تحصيلي","Exam")],["ls","📖",T("دروس","Lessons")],["lang","🔤",T("لغة الكيمياء","Chem Language")],["lab","🔬",T("مختبر","Lab")],["dict","📚",T("قاموس","Glossary")],["me","👤",T("ملفي","Me")],["pg","📈",T("تقدّمي","Progress")]];
 if(tabs.map(function(x){return x[0]}).indexOf(tab)<0)tab=tabs[0][0];
@@ -783,7 +788,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-11 21:55";
+var BLD="2026-12-11 22:15";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -2155,15 +2160,15 @@ else{if(v<=0)return 14+Math.log10(Math.sqrt(S.K*Ca));if(nb<na-1e-9){var pKa=-Mat
 function ttCol(ph){var I=TIN[TTR.ind],t=Math.max(0,Math.min(1,(ph-I.lo)/(I.hi-I.lo)));function hx(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}var a=hx(I.c0),b=hx(I.c1);return"rgb("+a.map(function(x,i){return Math.round(x+(b[i]-x)*t)}).join(",")+")"}
 function ttDraw(){var cv=document.getElementById("ttc");if(!cv)return;var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);var g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.direction="ltr";
 var ink=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#241F44",S=ttSy(),ph=ttPh(S,TTR.v);
-var fx=8,fy=10,fw=96,fh=h-20;
+var LW=TTR.unk?w:Math.max(150,w*.34),fx=Math.round((LW-96)/2),fy=10,fw=96,fh=h-20;
 // burette
 g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(fx+40,fy,16,fh*.5);g.fillStyle="rgba(120,170,230,.5)";var lv=1-TTR.v/50;g.fillRect(fx+41,fy+fh*.5*(1-lv)+1,14,fh*.5*lv-2);g.fillStyle=ink;g.fillRect(fx+44,fy+fh*.5,8,10);
 // flask
 var cx=fx+48,top=fy+fh*.5+20;g.beginPath();g.moveTo(cx-10,top);g.lineTo(cx-10,top+22);g.lineTo(cx-40,top+fh*.42);g.lineTo(cx+40,top+fh*.42);g.lineTo(cx+10,top+22);g.lineTo(cx+10,top);g.closePath();g.fillStyle=ttCol(ph);g.globalAlpha=.9;g.fill();g.globalAlpha=1;g.stroke();
 g.fillStyle=ink;g.font="600 12px sans-serif";g.textAlign="center";g.fillText(TTR.v.toFixed(1)+" mL",cx,fy+fh*.5-6+0);
 // graph
-if(TTR.unk){g.fillStyle=ink;g.globalAlpha=.75;g.font="700 13px sans-serif";g.textAlign="center";g.fillText(T("المنحنى مخفي","Curve hidden"),(fx+112+w)/2,h/2-8);g.font="12px sans-serif";g.fillText(T("أضف حتى يتغير لون الكاشف","Add until the indicator changes colour"),(fx+112+w)/2,h/2+12);g.globalAlpha=1;return}
-var gx=fx+112,gy=10,gw=w-gx-8,gh=h-34;g.strokeStyle=ink;g.globalAlpha=.4;g.lineWidth=1;g.strokeRect(gx,gy,gw,gh);g.globalAlpha=1;
+if(TTR.unk){g.fillStyle=ink;g.globalAlpha=.75;g.font="700 13px sans-serif";g.textAlign="center";g.textAlign="start";g.fillText(T("المنحنى مخفي","Curve hidden"),Math.min(w-120,w/2+70),h/2-8);g.font="12px sans-serif";g.fillText(T("أضف حتى يتغير الكاشف","Add until it changes"),Math.min(w-120,w/2+70),h/2+12);g.globalAlpha=1;return}
+var gx=LW+8,gy=10,gw=w-gx-8,gh=h-34;g.strokeStyle=ink;g.globalAlpha=.4;g.lineWidth=1;g.strokeRect(gx,gy,gw,gh);g.globalAlpha=1;
 var X=function(v){return gx+v/50*gw},Y=function(p){return gy+gh-(Math.max(0,Math.min(14,p))/14)*gh};
 var I=TIN[TTR.ind];g.fillStyle=I.c1;g.globalAlpha=.16;g.fillRect(gx,Y(I.hi),gw,Y(I.lo)-Y(I.hi));g.globalAlpha=1;
 g.setLineDash([4,4]);g.strokeStyle=ink;g.globalAlpha=.5;g.beginPath();g.moveTo(X(25),gy);g.lineTo(X(25),gy+gh);g.moveTo(gx,Y(7));g.lineTo(gx+gw,Y(7));g.stroke();g.setLineDash([]);g.globalAlpha=1;
@@ -3827,7 +3832,7 @@ else if(a==="cmf"){cmf=+v;render();window.scrollTo(0,0)}
 else if(a==="spk"){sayT(P.cur)}
 else if(a==="qtog"){qTog(v,b)}else if(a==="say"){say(v,b.dataset.l||"en-US")}else if(a==="qsay"){qaSay(v)}else if(a==="qslow"){QA.slow=QA.slow?0:1;b.setAttribute("aria-pressed",!!QA.slow)}else if(a==="qdnew"){qaDict();}else if(a==="qdsay"){qaDictSay()}else if(a==="qdchk"){qaDictChk()}
 else if(a==="say2"){p=v.split("|");isEn()?say(p[1],"ar-SA"):say(p[0],"en-US")}
-else if(a==="snd"){S.snd=S.snd?0:1;save();render()}else if(a==="thm"){thCycle()}
+else if(a==="snd"){S.snd=S.snd?0:1;save();render()}else if(a==="thm"){thCycle()}else if(a==="fsm"){fsToggle()}
 else if(a==="chest"){chest()}
 else if(a==="quit"){clearInterval(TM);$("play").hidden=true;P=null;save();render()}
 else if(a==="claim"){dq();var G=[10,10,15,10,10];S.q.cl[+v]=1;S.gems+=G[+v];save();snd(784,.15);render()}
