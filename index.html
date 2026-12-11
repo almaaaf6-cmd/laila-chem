@@ -138,6 +138,7 @@ h2{font-size:19px;margin:20px 2px 10px}
 @media(min-width:1100px){.app,.hud,.pw{max-width:1120px}}
 .ptt{font-size:14px;line-height:1.7;margin:6px 0;padding:8px 10px;border-radius:12px;background:var(--bg2,rgba(127,127,160,.12))}.ptt div{margin:2px 0}.ptim{margin-top:10px;text-align:center}.ptim img{max-width:100%;max-height:240px;border-radius:14px;object-fit:contain;background:#fff}.ptim .note{display:block;margin-top:4px}
 body.fsm .hud,body.fsm #nav{display:none!important}body.fsm .app{padding-top:calc(46px + env(safe-area-inset-top,0px));padding-bottom:24px}.fsx{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:30;border:0;border-radius:20px;padding:7px 14px;font-weight:700;font-size:13px;background:var(--ind);color:#fff;opacity:.88;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.qeh{text-align:center;margin:0 0 6px}.qeq{font-size:22px}.qes{font-size:13px;color:var(--mu)}.qegs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:8px 0}.qeg{border:2px solid var(--ln);border-radius:14px;padding:8px 10px}
 </style>
 <header class="hud" id="hud"></header>
 <main class="app" id="app"></main>
@@ -788,7 +789,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-12 00:45";
+var BLD="2026-12-12 01:15";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -2032,11 +2033,12 @@ else if(c==="dvn"){var Z=DS.q,n=DS.v==="fr"?6:8;Z.n++;if(Z.n>=n){Z.fin=1;if(Z.ok
 Object.assign(window.__L,{DSUB:DSUB,DEV:DEV,dsQn:dsQn,DS:DS});
 
 /* ===== مختبر الاتزان: N₂O₄ ⇌ 2NO₂ (لوشاتلييه) ===== */
-var QE={a:12,b:0,V:1,T:1,cat:0,N:12,H:[],P:[],raf:0,last:0,msg:null,q:null,ph:0,acc:0};
+var QE={a:12,b:0,V:1,T:1,cat:0,N:12,H:[],P:[],raf:0,last:0,msg:null,q:null,ph:0,acc:0,tk:0,ev:[],cw:.5,dir:0};
 var QK=[.4,1.2,4];/* Keq عند: بارد، عادي، ساخن (تقريبي توضيحي) */
 function qeEq(){var K=QK[QE.T],c=K*QE.V/2,N=2*QE.a+QE.b;var b=(-c+Math.sqrt(c*c+4*c*N))/2;return b}
-function qeReset(){QE.a=12;QE.b=0;QE.V=1;QE.T=1;QE.cat=0;QE.N=12;QE.H=[];QE.P=[];QE.msg=null;QE.last=0;var e=qeEq();QE.a=(24-e)/2;QE.b=e}
-function qeAct(k){var b0=QE.b,m;
+function qeReset(){QE.a=12;QE.b=0;QE.V=1;QE.T=1;QE.cat=0;QE.N=12;QE.H=[];QE.P=[];QE.msg=null;QE.last=0;QE.ev=[];QE.tk=0;QE.dir=0;var e=qeEq();QE.a=(24-e)/2;QE.b=e}
+function qeEv(k){var L={aN:"+N₂O₄",aB:"+NO₂",rB:"−NO₂",vC:T("ضغط","Compress"),vE:T("تمديد","Expand"),tH:T("تسخين","Heat"),tC:T("تبريد","Cool"),cat:T("محفز","Catalyst")};if(L[k]){QE.ev.push({tk:QE.tk,l:L[k]});if(QE.ev.length>6)QE.ev.shift()}}
+function qeAct(k){qeEv(k);var b0=QE.b,m;
 if(k==="aN"){QE.a+=4}else if(k==="aB"){QE.b+=4}else if(k==="rB"){QE.b=Math.max(0,QE.b-4)}
 else if(k==="vC"){QE.V=Math.max(.5,QE.V/2)}else if(k==="vE"){QE.V=Math.min(2,QE.V*2)}
 else if(k==="tH"){QE.T=Math.min(2,QE.T+1)}else if(k==="tC"){QE.T=Math.max(0,QE.T-1)}
@@ -2045,28 +2047,53 @@ else if(k==="rs"){qeReset();return}
 var be=qeEq(),d=be-b0;
 QE.msg=Math.abs(d)<.05?T("لا انزياح ملحوظ.","No noticeable shift."):d>0?T("ينزاح الاتزان نحو النواتج (NO₂ البني): يزداد اللون غمقًا.","The equilibrium shifts toward products (brown NO₂): the colour deepens."):T("ينزاح الاتزان نحو المتفاعلات (N₂O₄ عديم اللون): يخفّ اللون.","The equilibrium shifts toward reactants (colourless N₂O₄): the colour fades.");QE.H=QE.H.slice(-120)}
 function qeStep(dt){var kr=.12*(QE.cat?4:1),kf=QK[QE.T]*.12*(QE.cat?4:1),h=dt/1000*2.2,i;for(i=0;i<3;i++){var fa=kf*QE.a,rb=kr*QE.b*QE.b/QE.V,d=(fa-rb)*h/3;if(d>QE.a)d=QE.a;if(2*d<-QE.b)d=-QE.b/2;QE.a-=d;QE.b+=2*d}
-QE.acc+=dt;if(QE.acc>180){QE.acc=0;QE.H.push([QE.a/QE.V,QE.b/QE.V]);if(QE.H.length>130)QE.H.shift()}}
+QE.acc+=dt;if(QE.acc>180){QE.acc=0;QE.H.push([QE.a/QE.V,QE.b/QE.V]);if(QE.H.length>130)QE.H.shift();QE.tk++}}
 function qeSync(wd,ht){var na=Math.round(QE.a),nb=Math.round(QE.b),A=0,B=0,r=Math.random;QE.P.forEach(function(p){if(p.t)B++;else A++});
 while(A<na&&B>=2){var k=0,c=0;for(k=QE.P.length-1;k>=0&&c<2;k--)if(QE.P[k].t){QE.P.splice(k,1);c++;B--}QE.P.push({t:0,x:r(),y:r(),vx:(r()-.5)*.006,vy:(r()-.5)*.006});A++}
 while(A>na){for(var k2=0;k2<QE.P.length;k2++)if(!QE.P[k2].t){var q=QE.P[k2];QE.P.splice(k2,1);QE.P.push({t:1,x:q.x,y:q.y,vx:(r()-.5)*.009,vy:(r()-.5)*.009},{t:1,x:q.x+.02,y:q.y,vx:(r()-.5)*.009,vy:(r()-.5)*.009});A--;B+=2;break}}
 while(B<nb){QE.P.push({t:1,x:r(),y:r(),vx:(r()-.5)*.009,vy:(r()-.5)*.009});B++}while(A<na){QE.P.push({t:0,x:r(),y:r(),vx:(r()-.5)*.006,vy:(r()-.5)*.006});A++}
 while(B>nb){for(var k3=0;k3<QE.P.length;k3++)if(QE.P[k3].t){QE.P.splice(k3,1);B--;break}}}
+function qeMolA(g,x,y,k,ink){g.globalAlpha=.95;g.fillStyle="#9aa4c8";g.strokeStyle=ink;g.lineWidth=1;g.beginPath();g.arc(x-5,y,5.2,0,7);g.arc(x+5,y,5.2,0,7);g.fill();g.stroke();g.globalAlpha=1;g.fillStyle="#fff";g.fillRect(x-1.5,y-1,3,2)}
+function qeMolB(g,x,y,k,ink){g.fillStyle="#a8561a";g.strokeStyle="#fff";g.lineWidth=.9;g.beginPath();g.arc(x,y,4.4,0,7);g.fill();g.stroke();g.fillStyle="#e5484d";[-1,1].forEach(function(sg){g.beginPath();g.arc(x+sg*4.6,y+3.2,2.6,0,7);g.fill()})}
 function qeDraw(ts){var cv=document.getElementById("qec");if(!cv){QE.raf=0;return}
 var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-var g=cv.getContext("2d"),dt=QE.last?Math.min(60,ts-QE.last):16;QE.last=ts;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+var g=cv.getContext("2d"),dt=QE.last?Math.min(60,ts-QE.last):16;QE.last=ts;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.direction="ltr";g.lineCap="round";
 var ink=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#241F44";
 qeStep(dt);qeSync();
-var bx=6,by=6,bw=(w-12)*.62*(QE.V/1)/1.0,mw=w-12,cw=Math.min(mw*.62,Math.max(mw*.34,mw*.62*(QE.V*.5+.5)*.9)),ch=h*.56,frac=QE.b/(QE.a*2+QE.b||1)*1;
-var brown=Math.min(.75,QE.b/24*.8);
-g.fillStyle="rgba(150,80,20,"+brown.toFixed(2)+")";g.fillRect(bx,by,cw,ch);g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(bx,by,cw,ch);
-g.fillStyle=ink;g.globalAlpha=.7;g.fillRect(bx+cw,by,8,ch);g.fillRect(bx+cw+8,by+ch/2-3,Math.max(10,mw-cw-8),6);g.globalAlpha=1;
-QE.P.forEach(function(p){p.x+=p.vx*(1+QE.T*.6)*dt*.07;p.y+=p.vy*(1+QE.T*.6)*dt*.07;if(p.x<.03||p.x>.97)p.vx*=-1;if(p.y<.04||p.y>.96)p.vy*=-1;var x=bx+4+p.x*(cw-8),y=by+4+p.y*(ch-8);
- if(p.t){g.fillStyle="#8a4b14";g.beginPath();g.arc(x,y,4.5,0,7);g.fill();g.strokeStyle="#fff";g.lineWidth=.8;g.stroke()}else{g.fillStyle="#9aa4c8";g.strokeStyle=ink;g.globalAlpha=.9;g.lineWidth=.8;g.beginPath();g.arc(x-3.5,y,4,0,7);g.arc(x+3.5,y,4,0,7);g.fill();g.stroke();g.globalAlpha=1}});
-g.fillStyle=ink;g.font="600 12px sans-serif";g.textAlign="start";g.textBaseline="top";g.fillText(["❄ 0°","🌡 25°","🔥 100°"][QE.T]+(QE.cat?"  ⚗":""),bx+4,by+ch+4);
-var gy=by+ch+26,gh=h-gy-8,H=QE.H;g.strokeStyle=ink;g.globalAlpha=.4;g.lineWidth=1;g.strokeRect(bx,gy,mw,gh);g.globalAlpha=1;
-var mx=0;H.forEach(function(p){mx=Math.max(mx,p[0],p[1])});mx=Math.max(mx,8);
-[[0,"#9aa4c8"],[1,"#8a4b14"]].forEach(function(s){g.strokeStyle=s[1];g.lineWidth=2.2;g.beginPath();H.forEach(function(p,i){var x=bx+i/130*mw,y=gy+gh-(p[s[0]]/mx)*gh*.92;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});
-g.fillStyle="#9aa4c8";g.fillText("[N₂O₄]",bx+4,gy+2);g.fillStyle="#8a4b14";g.fillText("[NO₂]",bx+60,gy+2);
+var narrow=w<560,bx=8,by=14,mw=w-16,contMax=narrow?mw*.5:Math.min(mw*.56,500),ch=Math.min(250,Math.max(190,h*.5)),tcw=.3+.7*(QE.V-.5)/1.5;QE.cw+=(tcw-QE.cw)*Math.min(1,dt*.006);var cw=contMax*QE.cw;
+var nA=0,nB=0;QE.P.forEach(function(p){if(p.t)nB++;else nA++});
+var V=QE.V,cA=QE.a/V,cB=QE.b/V,K=QK[QE.T],Q=cA>0?cB*cB/cA:99,ratio=Q/K,state=Math.abs(ratio-1)<.04?0:ratio<1?1:2;
+/* heater / cooler under the vessel */
+var T0=QE.T;if(T0!==1){g.font="20px sans-serif";g.textAlign="center";g.textBaseline="middle";for(var i=0;i<4;i++){var fx=bx+14+i*(contMax-20)/3;g.globalAlpha=T0===2?.75+.25*Math.sin(ts*.008+i):.9;g.fillText(T0===2?"🔥":"❄️",fx,by+ch+18)}g.globalAlpha=1}
+/* vessel */
+var brown=Math.min(.8,cB/16*.8);g.fillStyle="rgba(160,85,20,"+brown.toFixed(2)+")";g.fillRect(bx,by,cw,ch);
+g.fillStyle="rgba(120,160,220,.10)";g.fillRect(bx,by,cw,ch);
+g.strokeStyle=ink;g.lineWidth=3;g.lineJoin="round";g.beginPath();g.moveTo(bx+cw,by);g.lineTo(bx,by);g.lineTo(bx,by+ch);g.lineTo(bx+cw,by+ch);g.stroke();
+for(var m=1;m<5;m++){g.lineWidth=1.2;g.globalAlpha=.35;g.beginPath();g.moveTo(bx,by+ch*m/5);g.lineTo(bx+9,by+ch*m/5);g.stroke();g.globalAlpha=1}
+/* piston + rod + handle */
+g.fillStyle="#7a7f94";g.strokeStyle=ink;g.lineWidth=2;g.fillRect(bx+cw,by-4,10,ch+8);g.strokeRect(bx+cw,by-4,10,ch+8);
+var hx=bx+contMax+26;g.fillStyle="#7a7f94";g.fillRect(bx+cw+10,by+ch/2-3,hx-(bx+cw+10),6);g.fillStyle="#5c6075";g.fillRect(hx,by+ch/2-18,12,36);g.strokeRect(hx,by+ch/2-18,12,36);
+/* catalyst */
+if(QE.cat){g.fillStyle="#f2c94c";for(var q=0;q<9;q++){g.beginPath();g.arc(bx+10+q*(cw-20)/8,by+ch-5,3.5,0,7);g.fill()}}
+/* molecules */
+QE.P.forEach(function(p){p.x+=p.vx*(1+QE.T*.6)*dt*.07;p.y+=p.vy*(1+QE.T*.6)*dt*.07;if(p.x<.05||p.x>.95)p.vx*=-1;if(p.y<.06||p.y>.94)p.vy*=-1;var x=bx+10+Math.max(0,Math.min(1,p.x))*(cw-20),y=by+10+Math.max(0,Math.min(1,p.y))*(ch-20);if(p.t)qeMolB(g,x,y,0,ink);else qeMolA(g,x,y,0,ink)});
+/* labels under vessel */
+g.fillStyle=ink;g.font="600 12px sans-serif";g.textAlign="left";g.textBaseline="alphabetic";g.fillText("V = "+V.toFixed(1)+" L",bx,by+ch+44);g.fillText(["0 °C","25 °C","100 °C"][QE.T]+(QE.cat?"  ·  "+T("محفز","catalyst"):""),bx+84,by+ch+44);
+/* dashboard */
+var dx=hx+30,dw=w-8-dx;if(dw>110){var y=by,fs=narrow?11:12;g.textAlign="left";g.textBaseline="alphabetic";g.font="700 "+fs+"px sans-serif";g.fillStyle=ink;
+ g.fillText(T("جسيمات الوعاء","Particles"),dx,y+12);qeMolB(g,dx+8,y+30,0,ink);g.font="600 "+fs+"px sans-serif";g.fillStyle=ink;g.fillText("NO₂ × "+nB,dx+26,y+34);qeMolA(g,dx+10,y+54,0,ink);g.fillStyle=ink;g.fillText("N₂O₄ × "+nA,dx+26,y+58);
+ y+=76;g.font="700 "+fs+"px sans-serif";g.fillText(T("التركيز","Concentration"),dx,y+12);var bwm=dw-8,mx=Math.max(24,cB,cA);
+ [[cB,"#a8561a","[NO₂]"],[cA,"#9aa4c8","[N₂O₄]"]].forEach(function(r,i){var yy=y+20+i*26;g.globalAlpha=.18;g.fillStyle=ink;g.fillRect(dx,yy,bwm,12);g.globalAlpha=1;g.fillStyle=r[1];g.fillRect(dx,yy,bwm*Math.min(1,r[0]/mx),12);g.fillStyle=ink;g.font="600 "+fs+"px sans-serif";g.fillText(r[2]+" = "+r[0].toFixed(1),dx,yy+25)});
+ y+=84;g.font="700 "+fs+"px sans-serif";g.fillText("Q  vs  K",dx,y+12);g.font="600 "+fs+"px sans-serif";g.fillText("Q = "+Q.toFixed(2)+"   K = "+K,dx,y+30);
+ var col=state===0?"#2eb872":state===1?"#e8832a":"#3e63dd",msg=state===0?"⚖ "+T("اتزان: Q = K","Equilibrium: Q = K"):state===1?"→ "+T("Q < K: يتجه نحو النواتج","Q < K: shifts to products"):"← "+T("Q > K: يتجه نحو المتفاعلات","Q > K: shifts to reactants");g.fillStyle=col;g.font="700 "+fs+"px sans-serif";g.fillText(msg,dx,y+50)}
+/* graph */
+var gy=by+ch+66,gh=h-gy-26,H=QE.H,gx=bx+44,gw=mw-48;if(gh>60){g.strokeStyle=ink;g.globalAlpha=.45;g.lineWidth=1.2;g.strokeRect(gx,gy,gw,gh);g.globalAlpha=.12;for(var k=1;k<4;k++){g.beginPath();g.moveTo(gx,gy+gh*k/4);g.lineTo(gx+gw,gy+gh*k/4);g.stroke()}g.globalAlpha=1;
+ var mx2=0;H.forEach(function(p){mx2=Math.max(mx2,p[0],p[1])});mx2=Math.max(mx2,10);
+ var N=H.length;QE.ev.forEach(function(e,ei){var idx=N-1-(QE.tk-e.tk);if(idx<0)return;var x=gx+idx/129*gw;g.setLineDash([4,4]);g.strokeStyle=ink;g.globalAlpha=.55;g.beginPath();g.moveTo(x,gy);g.lineTo(x,gy+gh);g.stroke();g.setLineDash([]);g.globalAlpha=1;g.fillStyle=ink;g.font="600 11px sans-serif";g.textAlign=x>gx+gw-50?"right":"left";g.fillText(e.l,x+(x>gx+gw-50?-3:3),gy+12+(ei%2)*14)});
+ [[0,"#7f8bc0","N₂O₄"],[1,"#a8561a","NO₂"]].forEach(function(S){g.strokeStyle=S[1];g.lineWidth=3;g.beginPath();H.forEach(function(p,i){var x=gx+i/129*gw,y=gy+gh-(p[S[0]]/mx2)*gh*.9-4;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();var lp=H[N-1];if(lp){var ly=gy+gh-(lp[S[0]]/mx2)*gh*.9-4;g.fillStyle=S[1];g.beginPath();g.arc(gx+(N-1)/129*gw,ly,4,0,7);g.fill()}});
+ g.font="700 12px sans-serif";g.textAlign="left";g.fillStyle="#7f8bc0";g.fillRect(gx+8,gy+gh-18,14,4);g.fillText("[N₂O₄]",gx+26,gy+gh-12);g.fillStyle="#a8561a";g.fillRect(gx+86,gy+gh-18,14,4);g.fillText("[NO₂]",gx+104,gy+gh-12);
+ g.fillStyle=ink;g.font="600 11px sans-serif";g.textAlign="right";g.fillText(T("التركيز","conc."),gx-6,gy+12);g.textAlign="right";g.fillText(T("الزمن ←","time →"),gx+gw,gy+gh+16);
+ if(state===0){g.fillStyle="#2eb872";g.font="700 12px sans-serif";g.textAlign="right";g.fillText("⚖ "+T("اتزان","Equilibrium"),gx+gw-6,gy+gh-8)}}
 QE.raf=requestAnimationFrame(qeDraw)}
 function qeStart(){if(!document.getElementById("qec"))return;if(!QE.H.length&&!QE.P.length){qeReset();for(var i=0;i<120;i++)QE.H.push([QE.a/QE.V,QE.b/QE.V])}QE.last=0;if(!QE.raf)QE.raf=requestAnimationFrame(qeDraw)}
 var QEQ=[
@@ -2080,11 +2107,10 @@ var QEQ=[
 ["أضفنا عاملًا محفزًا","We add a catalyst",2,"العامل المحفز يسرّع الاتجاهين بالقدر نفسه فلا ينزاح الاتزان، يصل أسرع فقط.","A catalyst speeds both directions equally, so the equilibrium doesn't shift; it is reached sooner."],
 ["أضفنا غازًا خاملًا (الهيليوم) مع بقاء الحجم ثابتًا","We add an inert gas (helium) at constant volume",2,"الغاز الخامل لا يغيّر تراكيز المواد المتفاعلة عند ثبوت الحجم، فلا ينزاح الاتزان.","An inert gas doesn't change the reactants' concentrations at constant volume, so no shift."]];
 function qeQn(){var e=QEQ[Math.floor(Math.random()*QEQ.length)];return{e:e,o:[{t:[T("نحو النواتج (يمينًا)","Toward products (right)"),"Toward products"],ok:e[2]===1,k:1},{t:[T("نحو المتفاعلات (يسارًا)","Toward reactants (left)"),"Toward reactants"],ok:e[2]===0,k:0},{t:[T("لا ينزاح","No shift"),"No shift"],ok:e[2]===2,k:2}],done:0,pick:null}}
-function qeV(){var btn=function(k,l,e){return'<button class="chp" data-a="lg" data-v="qea|'+k+'" style="height:auto;padding:6px 10px">'+l+'</button>'};
-var K=QK[QE.T];
-var h='<section class="card"><p class="note" style="margin:0 0 6px;text-align:start">'+T("التفاعل: N₂O₄ (عديم اللون) ⇌ 2NO₂ (بني)، والاتجاه الأمامي ماص للحرارة. غيّر الظروف وراقب اللون والمنحنى.","Reaction: N₂O₄ (colourless) ⇌ 2NO₂ (brown); the forward direction is endothermic. Change the conditions and watch the colour and the graph.")+'</p><canvas id="qec" class="m3c" style="height:300px;touch-action:auto;cursor:default;background:none" aria-label="'+esc(T("محاكاة الاتزان","Equilibrium simulation"))+'"></canvas>'+
-'<div class="chr" style="margin-top:8px">'+btn("aN","➕ N₂O₄")+btn("aB","➕ NO₂")+btn("rB","➖ NO₂")+btn("vC","⬇ "+T("ضغط (حجم أقل)","Compress"))+btn("vE","⬆ "+T("تمديد (حجم أكبر)","Expand"))+btn("tH","🔥 "+T("سخّن","Heat"))+btn("tC","❄ "+T("برّد","Cool"))+'<button class="chp" data-a="lg" data-v="qea|cat" style="height:auto;padding:6px 10px" aria-pressed="'+!!QE.cat+'">⚗ '+T("عامل محفز","Catalyst")+'</button>'+btn("rs","↺ "+T("إعادة","Reset"))+'</div>'+
-'<div class="fb ok" style="min-height:44px" id="qem">'+(QE.msg?esc(QE.msg):T("اضغط أحد الأزرار لتغيّر الظروف.","Press a button to change the conditions."))+'</div><div class="chr"><button class="chp" data-a="lib" data-v="sk|t11">📚 '+esc(skT("t11"))+'</button><button class="chp" data-a="lib" data-v="sk|t10">📚 '+esc(skT("t10"))+'</button></div></section>';
+function qeV(){var btn=function(k,l,c){return'<button class="chp" data-a="lg" data-v="qea|'+k+'" style="height:auto;padding:8px 12px'+(c?";border-color:"+c:"")+'">'+l+'</button>'},grp=function(t,col,body){return'<div class="qeg" style="border-color:'+col+'"><small style="color:'+col+'"><b>'+t+'</b></small><div class="chr" style="margin-top:4px">'+body+'</div></div>'};
+var h='<section class="card"><div class="qeh"><div class="qeq"><span dir="ltr"><b>N₂O₄</b> ⇌ <b>2NO₂</b></span></div><div class="qes">'+T("عديم اللون ⇌ بني · الاتجاه الأمامي ماص للحرارة <bdi dir=\"ltr\">(ΔH &gt; 0)</bdi>","colourless ⇌ brown · forward direction is endothermic <bdi dir=\"ltr\">(ΔH &gt; 0)</bdi>")+'</div></div><canvas id="qec" class="m3c" style="height:500px;touch-action:auto;cursor:default;background:none" aria-label="'+esc(T("محاكاة الاتزان","Equilibrium simulation"))+'"></canvas>'+
+'<div class="qegs">'+grp("🧪 "+T("غيّر التركيز","Concentration"),"#3e63dd",btn("aN","➕ N₂O₄")+btn("aB","➕ NO₂")+btn("rB","➖ NO₂"))+grp("🗜 "+T("غيّر الضغط (الحجم)","Pressure (volume)"),"#8e6bd8",btn("vC","⬇ "+T("ضغط (حجم أقل)","Compress"))+btn("vE","⬆ "+T("تمديد (حجم أكبر)","Expand")))+grp("🌡 "+T("غيّر الحرارة","Temperature"),"#e8832a",btn("tC","❄ "+T("برّد","Cool"))+btn("tH","🔥 "+T("سخّن","Heat")))+grp("⚗ "+T("أخرى","Other"),"#2eb872",'<button class="chp" data-a="lg" data-v="qea|cat" style="height:auto;padding:8px 12px" aria-pressed="'+!!QE.cat+'">⚗ '+T("عامل محفز","Catalyst")+'</button>'+btn("rs","↺ "+T("إعادة","Reset")))+'</div>'+
+'<div class="fb ok" style="min-height:44px" id="qem">'+(QE.msg?esc(QE.msg):T("اضغط أحد الأزرار لتغيّر الظروف وراقب اللون والمنحنى و Q مقابل K.","Press a button to change the conditions and watch the colour, the graph and Q vs K."))+'</div><div class="chr"><button class="chp" data-a="lib" data-v="sk|t11">📚 '+esc(skT("t11"))+'</button><button class="chp" data-a="lib" data-v="sk|t10">📚 '+esc(skT("t10"))+'</button></div></section>';
 return h+(QE.q?qeQV():'<button class="cta" data-a="lg" data-v="qeq">'+T("🎯 تحدّي لوشاتلييه (8 أسئلة)","🎯 Le Chatelier challenge (8 questions)")+'</button>')}
 function qeQV(){var Z=QE.q;if(Z.fin)return'<section class="card"><h3>🏁 '+Z.ok+' / 8</h3><button class="cta" data-a="lg" data-v="qeq">'+T("مرة أخرى","Again")+'</button><button class="ghost" style="margin-top:8px" data-a="lg" data-v="qex">'+T("إغلاق","Close")+'</button></section>';
 var q=Z.cur;return'<section class="card"><small>'+(Z.n+1)+' / 8</small><h3 style="margin:2px 0 8px">'+esc(T(q.e[0],q.e[1]))+'</h3><p class="lzs" style="margin:0 0 8px">'+T("إلى أين ينزاح الاتزان؟","Which way does the equilibrium shift?")+'</p>'+q.o.map(function(o,i){return'<button class="opt'+(q.done?(o.ok?" ok":q.pick===i?" no":""):"")+'" data-a="lg" data-v="qeo|'+i+'"'+(q.done?" disabled":"")+'>'+esc(o.t[0])+'</button>'}).join("")+(q.done?'<p class="fb '+(q.o[q.pick].ok?"ok":"no")+'">'+esc(T(q.e[3],q.e[4]))+'</p><button class="cta" data-a="lg" data-v="qen">'+(Z.n+1>=8?T("النتيجة","Result"):T("التالي ←","Next →"))+'</button>':"")+'</section>'}
