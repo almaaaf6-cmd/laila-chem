@@ -218,6 +218,43 @@ service cloud.firestore {
       }
     }
 
+    // ===== رسائل الطالب إلى معلمه (المعلم يرد) =====
+    match /chemTMsg/{uid} {
+      allow get: if owner(uid) || teacher()
+        || (chemTeacher() && resource.data.get('to', '') == request.auth.uid);
+      allow list: if teacher()
+        || (chemTeacher() && resource.data.get('to', '') == request.auth.uid);
+      allow create, update: if
+        (owner(uid)
+          && request.resource.data.keys().hasOnly(['name', 'to', 'last', 'lastAt', 'ur', 'ua'])
+          && (!('to' in request.resource.data)
+              || (request.resource.data.to is string
+                  && exists(/databases/$(database)/documents/chemStudents/$(uid))
+                  && request.resource.data.to == get(/databases/$(database)/documents/chemStudents/$(uid)).data.get('teacherId', ''))))
+        || (chemTeacher() && resource.data.get('to', '') == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ua', 'ur', 'lastAt']));
+      allow delete: if teacher();
+      match /m/{mid} {
+        allow read: if owner(uid) || teacher()
+          || (chemTeacher()
+              && get(/databases/$(database)/documents/chemTMsg/$(uid)).data.get('to', '') == request.auth.uid);
+        allow create: if
+          (owner(uid)
+            && request.resource.data.keys().hasOnly(['from', 'text', 'at'])
+            && request.resource.data.from == 'u'
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 500)
+          || (chemTeacher()
+            && get(/databases/$(database)/documents/chemTMsg/$(uid)).data.get('to', '') == request.auth.uid
+            && request.resource.data.keys().hasOnly(['from', 'text', 'at'])
+            && request.resource.data.from == 'a'
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 1000);
+        allow update: if false;
+        allow delete: if teacher();
+      }
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
