@@ -792,7 +792,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-12 19:00";
+var BLD="2026-12-12 20:00";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -1432,8 +1432,9 @@ function xAnItem(x){var f=x.f,h='<div class="card" style="margin:0"><h3 style="m
  if(x.a===1&&f){an=xBond(f);film=xFilm(x,f)}
  else if(x.a===2&&f){an=xBond(f,1)+'<div class="fb ok" style="text-align:start">'+x.g+'</div>';film=xFilm(x,f)}
  else{an='<div class="fb ok" style="text-align:start"><b>الرابطة:</b> '+x.b+'<br>'+x.g+'</div>';film=xFilm(x,f)}
- return h+film+'<h4 style="margin:10px 0 2px;text-align:start">🔬 التحليل خطوة بخطوة</h4>'+an+'</div>'}
-function xAnCustom(f){XG=null;var an=xBond(f),film="";try{film=xFilm(null,f)}catch(e){}return'<div class="card" style="margin:0"><h3 style="margin:0" dir="ltr">'+esc(f)+'</h3>'+film+'<h4 style="margin:10px 0 2px;text-align:start">🔬 التحليل خطوة بخطوة</h4>'+an+'</div>'}
+ var sol='';try{sol=xSolBlock(x,f)}catch(er){sol=''}
+ return h+film+sol+'<h4 style="margin:10px 0 2px;text-align:start">🔬 التحليل خطوة بخطوة</h4>'+an+'</div>'}
+function xAnCustom(f){XG=null;var an=xBond(f),film="";var sol='';try{film=xFilm(null,f);var E0=xParse(nz(f)),k0=Object.keys(E0);if(k0.length&&k0.every(function(e){return XEN[e]!==undefined||EMET[e]}))sol=xSolBlock(null,f)}catch(e){}return'<div class="card" style="margin:0"><h3 style="margin:0" dir="ltr">'+esc(f)+'</h3>'+film+sol+'<h4 style="margin:10px 0 2px;text-align:start">🔬 التحليل خطوة بخطوة</h4>'+an+'</div>'}
 /* ===== الشبكات التساهمية العملاقة ===== */
 var NETV={dia:{n:"الماس",els:["C"],c:{C:"#b8c4d8"},bp:"ينصهر نحو 3550 °C",nb:4,w:"كل ذرة C ترتبط بأربع ذرات C في رباعي أوجه (sp³، زاوية 109.5°). لا إلكترونات حرة ⇐ لا يوصل الكهرباء، وهو أصلب مادة طبيعية."},
  si:{n:"السيليكون",els:["Si"],c:{Si:"#d4a373"},bp:"ينصهر 1414 °C",nb:4,w:"بنية الماس نفسها بذرات Si. روابط Si–Si أضعف من C–C فانصهاره أقل، وهو شبه موصل (أساس الرقائق الإلكترونية)."},
@@ -1467,6 +1468,92 @@ function ltDrawNet(g,w,h,t,sc){var S=LCX.spec;if(!S)return;g.direction="ltr";var
  Q.sort(function(a,b){return a.z-b.z});Q.forEach(function(x){x.f()});
  if(sc===3&&S.v!=="gra"){g.save();g.direction="rtl";g.fillStyle="#fff";g.font="700 "+Math.round(h*.045)+"px sans-serif";g.textAlign="center";g.globalAlpha=ltEase((t-22)/2);g.fillText("كل ذرة مرتبطة بأربع ذرات بزاوية 109.5°",w/2,h*.9);g.restore()}
  g.save();g.direction="rtl";g.fillStyle="#ffffffcc";g.font="700 "+Math.round(h*.05)+"px sans-serif";g.textAlign="center";g.fillText(["الذرات المنفصلة","تجمّع الذرات","تكوّن الروابط","الشبكة العملاقة","الخواص"][sc],w/2,h*.14);g.restore()}
+/* ===== الذوبان في الماء والتوصيل الكهربائي (للمعلم) ===== */
+var SOLK=["s8","s6","r5","b2","b6","b12","s1"],XSTR=["HCl","HBr","HI","HNO3","H2SO4","HClO4"];
+function nz(f){return(f||"").replace(/\s+/g,"").replace(/[₀-₉]/g,function(c){return c.charCodeAt(0)-8320})}
+function ionParse(fn){var m=/^\(?(NH4|Li|Na|K|Cs|Ag|Mg|Ca|Ba|Zn|Al|Fe|Cu|Pb)\)?(\d*)\(?(HCO3|NO3|CO3|SO4|PO4|MnO4|OH|Br|Cl|F|I|O|S)\)?(\d*)$/.exec(fn);return m?{c:m[1],a:m[3],n1:+m[2]||1,n2:+m[4]||1}:null}
+var G1={Li:1,Na:1,K:1,Cs:1,NH4:1},CZ={NH4:1,Li:1,Na:1,K:1,Cs:1,Ag:1,Mg:2,Ca:2,Ba:2,Zn:2,Al:3,Fe:3,Cu:2,Pb:2},AZ={F:1,Cl:1,Br:1,I:1,OH:1,NO3:1,HCO3:1,MnO4:1,O:2,S:2,CO3:2,SO4:2,PO4:3};
+function solIon(c,a){
+ if(G1[c])return[1,"قاعدة: <b>كل أملاح فلزات المجموعة 1 وأملاح الأمونيوم NH₄⁺ تذوب</b>."];
+ if(a==="NO3"||a==="MnO4")return[1,"قاعدة: <b>جميع النترات تذوب</b>."];
+ if(a==="Cl"||a==="Br"||a==="I")return(c==="Ag"||c==="Pb")?[0,"قاعدة: الهاليدات (Cl⁻ وBr⁻ وI⁻) تذوب <b>إلا</b> مع Ag⁺ وPb²⁺ فهذا استثناء."]:[1,"قاعدة: <b>الكلوريدات والبروميدات واليوديدات تذوب</b> عدا أملاح Ag⁺ وPb²⁺."];
+ if(a==="F")return[0,"فلوريدات فلزات المجموعة 2 (مثل CaF₂ وMgF₂) لا تذوب؛ الأيونان صغيران ومتقابلان في الشحنة فطاقة الشبكة كبيرة."];
+ if(a==="SO4")return(c==="Ba"||c==="Pb")?[0,"قاعدة: الكبريتات تذوب <b>عدا BaSO₄ وPbSO₄</b> (وCaSO₄ شحيح)."]:c==="Ca"?[.5,"CaSO₄ شحيح الذوبان (استثناء من قاعدة الكبريتات)."]:[1,"قاعدة: <b>معظم الكبريتات تذوب</b> عدا BaSO₄ وPbSO₄ وCaSO₄."];
+ if(a==="OH")return c==="Ba"?[1,"Ba(OH)₂ من الهيدروكسيدات القليلة الذائبة (مع المجموعة 1)."]:c==="Ca"?[.5,"Ca(OH)₂ قليل الذوبان (ماء الجير)، وما يذوب منه يتفكك كليًا."]:[0,"قاعدة: <b>الهيدروكسيدات لا تذوب</b> إلا هيدروكسيدات المجموعة 1 وBa(OH)₂ (وCa(OH)₂ قليلًا)."];
+ if(a==="CO3"||a==="PO4")return[0,"قاعدة: <b>الكربونات والفوسفات لا تذوب</b> إلا مع فلزات المجموعة 1 والأمونيوم."];
+ if(a==="HCO3")return[.5,"بيكربونات الصوديوم ذائبة بدرجة متوسطة."];
+ if(a==="S")return[0,"قاعدة: <b>الكبريتيدات لا تذوب</b> إلا مع المجموعة 1 والأمونيوم (وبعض المجموعة 2 تتحلل مائيًا)."];
+ if(a==="O")return[0,"الأكاسيد الفلزية الثقيلة (MgO وAl₂O₃ وFe₂O₃) شديدة الارتباط (شحنات 2+/2− أو 3+) فلا تذوب؛ أما أكاسيد المجموعة 1 والكالسيوم فتتفاعل مع الماء فتعطي هيدروكسيدات."];
+ return[0,""]}
+function xFixSup(t){return t.replace(/([A-Za-z₀-₉]+)<sup>([^<]*)<\/sup>/g,'<span dir="ltr">$1<sup>$2</sup></span>')}
+function xSolRows(items){return items.map(function(s,i){return'<div style="margin:6px 0;padding:8px 10px;border:2px solid var(--ln);border-radius:12px"><b>'+(i+1)+'. '+s[0]+'</b><div style="font-size:14px;margin-top:3px;line-height:1.9">'+xFixSup(s[1])+'</div></div>'}).join("")}
+function dsAuto(x,fn,ip){var k=DSUB.filter(function(y){return nz(y.f)===fn})[0];if(k)return k.k;if(!ip)return null;
+ var zc=CZ[ip.c],za=AZ[ip.a];if(!zc||!za||ip.n1*zc!==ip.n2*za||!LI[ip.c]||!LI[ip.a])return null;var g=ltGcd(ip.n1,ip.n2),nc=ip.n1/g,na=ip.n2/g;if(!((nc===1&&na===1)||(nc===1&&na===2)||(nc===2&&na===1)))return null;
+ var so=solIon(ip.c,ip.a),sg=function(z){return z===1?"⁻":"²⁻"},pl=function(i,pos){var q=LI[i];return q.p?q.p+(pos?"⁺":sg(AZ[i]||1)):0};
+ var ky="auto_"+fn;if(!DSUB.filter(function(y){return y.k===ky})[0])DSUB.push({k:ky,f:(x&&x.d)||fn,ty:so[0]>=.5?"ion":"insol",g:"i",ar:x&&x.n||fn,en:fn,a:[ip.c,ip.a],ch:[zc,-za],ra:[.72+LI[ip.c].r*.0026+(LI[ip.c].p?.12:0),.84+LI[ip.a].r*.0018+(LI[ip.a].p?.1:0)],ds:so[0]?1:0,cd:so[0]===1?1:so[0]?.35:0,r21:nc===1&&na===2?1:0,r12:nc===2&&na===1?1:0,poly:[LI[ip.c].p?pl(ip.c,1):0,LI[ip.a].p?pl(ip.a,0):0],x:["",""]});return ky}
+function xDsHtml(key){if(!key)return"";if(XS.dsk!==key){XS.dsk=key;DS.m=key;DS.PA=null;DS.q=null;dsInit()}
+ return'<div class="card" style="margin:8px 0"><h4 style="margin:0 0 4px;text-align:start">🧪 محاكاة الذوبان نفسها التي يراها الطالب في المختبر</h4><canvas id="dsc" class="m3c" style="height:262px;touch-action:auto;cursor:default" aria-label="محاكاة الذوبان"></canvas><div class="row" style="justify-content:center;margin-top:8px"><button class="cta" id="dsp" style="width:auto;padding:10px 20px;font-size:17px" data-a="xp" data-v="dsp">▶ أضيف الماء</button></div><p class="note" style="text-align:start;margin:6px 0 0">💡 المصباح يضيء إذا وُجدت أيونات حرة تنقل الكهرباء، ويضيء بخفوت إذا كانت قليلة. <b style="color:#8e6bd8">▬</b> رابطة أيونية · <b>▬</b> رابطة تساهمية · <b style="color:#e03131">┅</b> رابطة هيدروجينية مع الماء.</p></div>'}
+function dsBtnLbl(){var b=$("dsp");if(!b)return;b.textContent=DS.run&&DS.t<1?"⏸ إيقاف مؤقت":DS.t>=1?"↺ أعيد":DS.pw>0?"▶ أكمل":"▶ أضيف الماء"}
+function dsTick(){if(!$("dsc")){clearInterval(XS.dtm);XS.dtm=0;return}dsBtnLbl()}
+function xDsGo(){if(!$("dsc"))return;DS.last=0;if(!DS.PA)dsInit();if(!DS.raf)DS.raf=requestAnimationFrame(dsDraw);if(!XS.dtm)XS.dtm=setInterval(dsTick,350);dsBtnLbl()}
+function xSolBlock(x,f){var fn=nz(f||(x&&x.f)||""),s=x?x.s:"",ip=fn?ionParse(fn):null,cls,so=null,E,spec=null;
+ try{E=fn?xParse(fn):{}}catch(e){E={}}var ks=Object.keys(E);
+ if(!fn&&s==="net")cls="net";else if(!fn&&s==="metal")cls="alloy";else if(!fn)cls=s==="noble"?"noble":s==="org"?"org":s||"mol";
+ else if(ip)cls="ion";else if(s==="acid")cls="acid";else if(s==="metal"||(ks.length===1&&EMET[ks[0]]))cls="metal";else if(s==="noble")cls="noble";else if(s==="gas")cls="gas";else if(s==="org")cls="org";else if(s==="base")cls="wbase";else cls="mol";
+ var T0=x&&x.o?x.o:"",T1=x&&x.c?x.c:"",ch=function(ok,t){return'<span class="chip">'+(ok===1?"✅ ":ok===.5?"🟡 ":"❌ ")+t+'</span>'},st=[],chips="",key=null,ttl=x?x.d:fn;
+ if(cls==="ion"){var sr=solIon(ip.c,ip.a),zc=CZ[ip.c],za=AZ[ip.a],cn=ip.c==="NH4"?"NH₄":ip.c,an=LI[ip.a]&&LI[ip.a].p?LI[ip.a].p:ip.a,nt=ip.n1+ip.n2,zcS=zc>1?zc+"+":"+",zaS=za>1?za+"−":"−",
+   molten=x&&x.c?(/منصهر/.test(x.c)&&!/يتفكك/.test(x.c)):true,dissolve=sr[0];
+  if(x&&/يتفاعل/.test(x.o))dissolve=.5;
+  st.push(["صنّف المادة (مهارة: نوع الرابطة والجسيمات)","مركب أيوني: <b>"+(ip.n1>1?ip.n1+" ":"")+cn+"<sup>"+zcS+"</sup></b> و<b>"+(ip.n2>1?ip.n2+" ":"")+an+"<sup>"+zaS+"</sup></b>. في الصلب أيونات مرتبطة بروابط أيونية قوية في <b>شبكة بلورية</b>، فلا توجد جسيمات حرة الحركة."+(LI[ip.a]&&LI[ip.a].p||ip.c==="NH4"?" الأيون متعدد الذرات يبقى مجموعة واحدة (روابطه الداخلية تساهمية ولا تنكسر في الماء).":"")]);
+  st.push(["هل يذوب؟ (مهارة: قواعد الذوبان وطاقة الشبكة)",sr[1]+"<br>السبب العام: الذوبان <b>منافسة</b> بين <u>طاقة الشبكة</u> (تجاذب الأيونات فيما بينها، وتكبر بزيادة الشحنة وصغر نصف القطر) و<u>طاقة الإماهة</u> (تجاذب الماء القطبي مع الأيونات: طرف O (δ−) نحو الكاتيونات وطرف H (δ+) نحو الأنيونات). إن غلبت الإماهة ذاب المركب، وإلا بقيت الشبكة سليمة."+(sr[0]===0&&(zc>1||za>1)?"<br>هنا الشحنة المضاعفة ("+zcS+" و"+zaS+") ترفع طاقة الشبكة كثيرًا.":"")+(x&&/يتفاعل/.test(x.o)?"<br><b>تنبيه:</b> "+x.o+" ⇐ لا «يذوب» فقط بل يتفاعل مع الماء.":"")+(T0?"<br><small>المرجع في المكتبة: "+T0+"</small>":"")]);
+  st.push(["ماذا يوجد في المحلول؟ (مهارة: التفكك والإماهة)",dissolve?"تنفصل الأيونات وتحيط بها جزيئات الماء (مماهاة). كل وحدة صيغة تعطي <b>"+nt+" أيونات</b>: "+ip.n1+" "+cn+"<sup>"+zcS+"</sup> + "+ip.n2+" "+an+"<sup>"+zaS+"</sup>. الروابط الأيونية <u>تنكسر</u> أما الروابط التساهمية داخل الأيونات متعددة الذرات فلا."+(dissolve===.5?" (ذوبانه قليل فعدد الأيونات في المحلول قليل.)":""):"لا تنفصل الأيونات: تبقى الشبكة سليمة وتترسب (راسب). ما يذوب منه ضئيل جدًا ويُعبَّر عنه بثابت حاصل الإذابة Ksp."]);
+  st.push(["هل يوصل الكهرباء؟ (مهارة: الجسيمات المشحونة الحرة)","التوصيل يحتاج <b>جسيمات مشحونة حرة الحركة</b>:<br>• <b>صلبًا: لا</b> ⇐ الأيونات مثبتة في الشبكة.<br>• <b>منصهرًا: "+(molten?"نعم":"لا يُعتمد (يتفكك أو يتحلل قبل أن ينصهر عمليًا)")+"</b> ⇐ "+(molten?"تتحرر الأيونات بالحرارة.":"")+"<br>• <b>محلوله: "+(dissolve===1?"نعم وبقوة":dissolve?"ضعيف جدًا":"لا يكاد يوصل")+"</b> ⇐ "+(dissolve===1?"أيونات حرة مماهاة ("+nt+" أيونات لكل وحدة صيغة). تزداد القدرة بزيادة تركيز الأيونات وشحنتها، فمحلول CaCl₂ يوصل أكثر من NaCl بالتركيز نفسه.":dissolve?"أيونات قليلة فقط.":"لا أيونات حرة تقريبًا فالمصباح لا يضيء.")+(T1?"<br><small>المرجع: "+T1+"</small>":"")]);
+  var ex=[];if(s==="base")ex.push("<b>القاعدة القوية</b> (هيدروكسيد فلز المجموعة 1 أو Ba(OH)₂): ما يذوب منها يتفكك <u>كليًا</u> فتعطي أيونات OH⁻ كثيرة ⇐ pH مرتفع وتوصيل قوي. الضعيفة (NH₃) تتأين جزئيًا.");if(ip.c==="NH4")ex.push("<b>NH₄⁺</b> يسلك سلوك الفلز في التصنيف أيونيًا (انظري بطاقة كلوريد الأمونيوم).");
+  st.push(["أخطاء الطلاب وصيغ الأسئلة","• «كل مركب أيوني يذوب ويوصل» ✗ (راجعي قواعد الذوبان وCaCO₃ وAgCl).<br>• «المركب الأيوني يوصل الكهرباء» ناقصة ✗ ⇐ يوصل <u>منصهرًا أو مذابًا فقط</u>.<br>• «يوصل المحلول لأن الماء موصل» ✗ ⇐ الماء النقي لا يوصل؛ الأيونات هي التي توصل.<br>• أسئلة التحصيلي المعتادة: «أي المركبات يوصل محلوله؟»، «لماذا لا يوصل الصلب؟»، «عدد الأيونات الناتجة من الصيغة»، «أي الأملاح راسب عند خلط المحلولين؟»."+(ex.length?"<br>"+ex.join("<br>"):"")]);
+  chips=ch(dissolve,dissolve===1?"يذوب في الماء":dissolve?"قليل الذوبان / يتفاعل":"لا يذوب")+ch(0,"صلبًا لا يوصل")+ch(molten?1:.5,molten?"منصهرًا يوصل":"يتفكك قبل الانصهار")+ch(dissolve===1?1:dissolve?.5:0,dissolve===1?"محلوله يوصل جيدًا":dissolve?"محلوله يوصل بضعف":"لا يوصل (لا يذوب)");
+  key=dsAuto(x,fn,ip)}
+ else if(cls==="acid"){var strong=XSTR.indexOf(fn)>=0;
+  st.push(["صنّف المادة","الحمض مركب <b>جزيئي تساهمي</b> (روابط H–X قطبية) لا أيونات فيه وهو نقي: لذلك الحمض النقي (غاز أو سائل) <b>لا يوصل</b> الكهرباء."]);
+  st.push(["هل يذوب؟ (مهارة: المثل يذيب المثل)","جزيء قطبي يتجاذب مع الماء القطبي (وغالبًا بروابط هيدروجينية) ⇐ يذوب بسهولة"+(T0?" ("+T0+")":"")+". والأهم أنه <b>يتفاعل</b> مع الماء: HA + H₂O → H₃O⁺ + A⁻."]);
+  st.push(["ماذا يوجد في المحلول؟ (مهارة: الأحماض القوية والضعيفة)",strong?"<b>حمض قوي: يتأين كليًا</b> (سهم واحد →): لا جزيئات HA تقريبًا، بل H₃O⁺ وA⁻ بتركيز يساوي تركيز الحمض. يمكن رؤيته في المحاكاة: الرابطة H–A تمتد وتنقطع.":"<b>حمض ضعيف: يتأين جزئيًا</b> (⇌): تبقى معظم الجزيئات كاملة وقليل منها يعطي H₃O⁺ وA⁻، ثم يتحد بعضها من جديد ("+(x&&x.c?x.c:"")+")."]);
+  st.push(["هل يوصل الكهرباء؟","• <b>نقيًا: لا</b> (جزيئات متعادلة).<br>• <b>محلوله: "+(strong?"نعم وبقوة":"بضعف")+"</b> ⇐ التوصيل يتبع <u>تركيز الأيونات الحرة</u> الناتجة لا تركيز الحمض الكلي. "+(strong?"التأين التام يعطي أيونات كثيرة فيضيء المصباح بقوة.":"التأين الجزئي يعطي أيونات قليلة فيضيء بخفوت.")]);
+  st.push(["أخطاء الطلاب","• قوة الحمض ≠ تركيزه ولا ≠ مدى ذوبانه: HF ذائب جدًا لكنه <b>ضعيف</b> (رابطة H–F قوية)، وحمض الإيثانويك ضعيف مهما ركّزتِه.<br>• الأحماض القوية للحفظ: HCl وHBr وHI وHNO₃ وH₂SO₄ وHClO₄.<br>• «الحمض يوصل نقيًا» ✗."]);
+  chips=ch(1,"يذوب (قطبي ويتفاعل مع الماء)")+ch(0,"النقي لا يوصل")+ch(strong?1:.5,strong?"محلوله يوصل بقوة (تأين تام)":"محلوله يوصل بضعف (تأين جزئي)");key=dsAuto(x,fn,null)}
+ else if(cls==="wbase"){
+  st.push(["صنّف المادة","جزيء تساهمي قطبي فيه <b>زوج إلكترونات حر</b> على النيتروجين يقبل بروتونًا."]);
+  st.push(["هل يذوب؟","نعم بسهولة: روابط هيدروجينية بين N وH وبين الماء (المثل يذيب المثل)."+(T0?" ("+T0+")":"")]);
+  st.push(["ماذا يوجد في المحلول؟","يأخذ جزء قليل من الجزيئات بروتونًا من الماء: B + H₂O ⇌ BH⁺ + OH⁻. معظم الجزيئات تبقى سليمة ⇐ <b>قاعدة ضعيفة</b> (تأين جزئي)."]);
+  st.push(["هل يوصل الكهرباء؟","نقيًا لا (جزيئات)، ومحلوله يوصل <b>بضعف</b> لقلة الأيونات. المحلول <u>مركز</u> لا يعني موصلًا قويًا."]);
+  st.push(["أخطاء الطلاب","• «كل قاعدة تحتوي OH⁻ في صيغتها»: NH₃ قاعدة بلا OH في الصيغة.<br>• خلط قوة القاعدة بتركيزها."]);
+  chips=ch(1,"يذوب جدًا")+ch(0,"النقي لا يوصل")+ch(.5,"محلوله يوصل بضعف");key=dsAuto(x,fn,null)}
+ else if(cls==="metal"||cls==="alloy"){
+  st.push(["صنّف المادة","<b>"+(cls==="alloy"?"سبيكة: مخلوط فلزي":"فلز")+"</b>: رابطة فلزية = أيونات موجبة ثابتة في <b>بحر من الإلكترونات الحرة</b>."]);
+  st.push(["هل يذوب؟","<b>لا يذوب في الماء</b> (لا جسيمات مشابهة للماء القطبي ولا طاقة إماهة تكسر الرابطة الفلزية). بعض الفلزات النشطة (Li وNa وK وCa) <u>تتفاعل</u> مع الماء وتطلق H₂ وتعطي هيدروكسيدًا؛ وهذا تفاعل كيميائي لا ذوبان."+(T0?" ("+T0+")":"")]);
+  st.push(["هل يوصل الكهرباء؟ (مهارة: الإلكترونات الحرة)","<b>صلبًا: نعم</b> وكذلك <b>منصهرًا</b> ⇐ ناقل الشحنة هو الإلكترونات الحرة لا الأيونات. لا فائدة من «محلول الفلز». قدرة التوصيل تزداد بزيادة الإلكترونات الحرة وانتظام الشبكة؛ والسبائك أقل توصيلًا قليلًا من الفلز النقي لأن الذرات الغريبة تعيق حركة الإلكترونات."]);
+  st.push(["أخطاء الطلاب","• «الفلزات توصل لأن أيوناتها تتحرك» ✗ ⇐ الإلكترونات هي التي تتحرك.<br>• الفرق بين الفلز (يوصل صلبًا) والمركب الأيوني (لا يوصل صلبًا) سؤال متكرر.<br>• الزئبق فلز سائل يوصل."]);
+  chips=ch(0,"لا يذوب (بعضها يتفاعل)")+ch(1,"صلبًا يوصل")+ch(1,"منصهرًا يوصل")}
+ else if(cls==="net"){
+  st.push(["صنّف المادة","شبكة تساهمية عملاقة: ذرات مرتبطة بروابط تساهمية في بنية واحدة ممتدة."]);
+  st.push(["هل يذوب؟","<b>لا</b>: لكسر الشبكة يلزم كسر روابط تساهمية قوية، وطاقة إماهة الماء لا تكفي."+(T0?" ("+T0+")":"")]);
+  st.push(["هل يوصل الكهرباء؟","كل الإلكترونات مقيدة في روابط تساهمية فلا ناقل شحنة ⇐ <b>لا يوصل</b> (الماس، SiO₂، SiC). الاستثناءان: <b>الجرافيت</b> فيه إلكترون حر لكل ذرة (يتنقل بين الذرات) فيوصل، و<b>السيليكون</b> شبه موصل."]);
+  st.push(["أخطاء الطلاب","• كتابة SiO₂ على أنه جزيء مثل CO₂ ✗.<br>• «الماس والجرافيت مختلفان لأن ذراتهما مختلفة» ✗: كلاهما كربون، والاختلاف في ترتيب الروابط."]);
+  chips=ch(0,"لا يذوب")+ch(/الجرافيت/.test(x.d)?1:0,/الجرافيت/.test(x.d)?"يوصل (إلكترونات حرة)":"لا يوصل")}
+ else if(cls==="noble"){
+  st.push(["صنّف المادة","ذرات منفردة مكتملة المستوى الأخير فلا ترتبط. القوة الوحيدة بين الذرات: لندن."]);
+  st.push(["هل يذوب؟","قليل الذوبان جدًا: غير قطبي فلا يجذبه الماء القطبي (الماء يجذب نفسه بروابط هيدروجينية)."]);
+  st.push(["هل يوصل الكهرباء؟","لا: ذرات متعادلة ولا أيونات ولا إلكترونات حرة. (في أنابيب التفريغ يتأين بالجهد العالي فيضيء، وهذا ليس توصيلًا عاديًا.)"]);
+  chips=ch(0,"لا يذوب تقريبًا")+ch(0,"لا يوصل")}
+ else{ /* mol, gas, org */
+  var pol=null,keepG=XG;try{XG=null;xBond(fn,0);spec=covSpec(fn);if(spec)pol=spec.polar}catch(e){}XG=keepG;var isG=cls==="gas";
+  var wr=/يتفاعل|ويتفاعل|يتحلل/.test(T0);
+  st.push(["صنّف المادة","جزيء "+(isG?"عنصر":"تساهمي")+" "+(pol===null?"":pol?"<b>قطبي</b> (روابط قطبية وشكل غير متماثل)":"<b>غير قطبي</b> (روابط غير قطبية أو شكل متماثل يلغي العزوم)")+": الروابط التساهمية بين الذرات <u>داخل</u> الجزيء قوية، والقوة <u>بين</u> الجزيئات ضعيفة."]);
+  st.push(["هل يذوب؟ (مهارة: المثل يذيب المثل)",(pol===1||pol===true?"القطبي يتجاذب مع الماء القطبي (ثنائي قطب–ثنائي قطب، وروابط هيدروجينية إن وُجدت H مرتبطة بـ N أو O أو F) ⇐ يذوب غالبًا.":pol===false?"غير القطبي لا يتجاذب مع الماء إلا بقوى لندن الضعيفة بينما الماء يتجاذب مع نفسه بروابط هيدروجينية أقوى ⇐ <b>قليل الذوبان أو لا يذوب</b>.":"قارني قطبية الجزيء بقطبية الماء: القطبي يذوب فيه وغير القطبي لا يذوب.")+(T0?"<br><small>المرجع: "+T0+"</small>":"")+(wr?"<br><b>تنبيه:</b> هذه المادة <u>تتفاعل</u> مع الماء (تحلّل مائي) فلا يقتصر الأمر على الذوبان.":"")]);
+  st.push(["ماذا يوجد في المحلول؟","تبقى الجزيئات <b>كاملة</b> تحيط بها جزيئات الماء؛ <u>لا تنكسر الروابط التساهمية</u> وإنما تتغلب الجزيئات على التجاذب بينها."+(wr?" أما إذا تفاعلت مع الماء (مثل SO₂ وSO₃ وCO₂) فيتكوّن حمض وتظهر أيونات H₃O⁺."+(T1?" ("+T1+")":""):"")]);
+  st.push(["هل يوصل الكهرباء؟ (مهارة: وجود أيونات حرة)","الجزيئات متعادلة ولا أيونات ⇐ <b>لا يوصل في أي حالة</b> (صلبًا أو سائلًا أو مذابًا)"+(wr?"، إلا إذا تفاعل مع الماء فأعطى أيونات (حمض ضعيف أو قوي) فيوصل محلوله بقدر تأينه.":".")+(T1?"<br><small>المرجع: "+T1+"</small>":"")]);
+  st.push(["أخطاء الطلاب","• «ذائب في الماء ⇐ يوصل» ✗ (السكر والإيثانول يذوبان ولا يوصلان).<br>• خلط الروابط داخل الجزيء (لا تنكسر) بالقوى بين الجزيئات (هي التي تُتغلب).<br>• «غير قطبي يذوب في الماء» ✗."]);
+  chips=ch(/غير ذائب|لا يذوب|قليل|ضعيف/.test(T0)?0:1,T0||"—")+ch(0,"لا يوصل نقيًا")+ch(/ضعيف|يتأين|محلوله/.test(T1)?.5:0,T1||"لا يوصل");key=dsAuto(x,fn,null)}
+ var skl=SOLK.map(function(i){return SKB[i]?'<button class="chp" style="height:auto;padding:4px 10px" data-a="lib" data-v="sk|'+i+'">📚 '+esc(skT(i))+'</button>':""}).join("");
+ return'<div class="card" style="margin:8px 0"><h4 style="margin:0 0 6px;text-align:start">💧 '+T("الذوبان في الماء والتوصيل الكهربائي","Dissolving in water and electrical conductivity")+'</h4><div class="row" style="margin:4px 0;flex-wrap:wrap;gap:6px">'+chips+'</div>'+xDsHtml(key)+'<div style="text-align:start"><b>🎓 '+T("المهارات المطلوبة خطوة بخطوة","Skills, step by step")+'</b></div>'+xSolRows(st)+'<div class="chr" style="margin-top:6px"><small style="color:var(--mu)">'+T("مهارات الطالب المرتبطة:","Related student skills:")+'</small>'+skl+'</div></div>'}
 /* ===== مكتبة المواد بأقسامها ===== */
 var LCAT=[["salt","🧂","أملاح ومركبات أيونية","مركبات أيونية من كاتيون (فلز أو NH₄⁺) وأنيون (لافلز أو أيون متعدد الذرات). الفكرة التي يجب أن يخرج بها الطالب: الرابطة الأيونية تجاذب كهروستاتيكي بين أيونات في <b>شبكة بلورية</b> لا في جزيئات منفصلة، ولذلك الصيغة تعبّر عن <b>نسبة</b> الأيونات (وحدة صيغة) لا عن جزيء. خواصها: صلبة هشة، انصهار وغليان مرتفعان، لا توصل صلبة وتوصل منصهرة أو مذابة. الخطأ الشائع: أن «كل الأملاح تذوب» (راجعي قواعد الذوبان)، وأن المركب الأيوني «جزيء»."],
 ["acid","🍋","أحماض","مواد تعطي H⁺ (أو H₃O⁺) في الماء. <b>جزيئية تساهمية</b> لكنها تتأين في الماء فتتحول إلى أيونات (فتوصل محاليلها الكهرباء). القوة = درجة التأين لا التركيز. الأحماض القوية الستة: HCl وHBr وHI وHNO₃ وH₂SO₄ وHClO₄. أخطاء شائعة: اعتبار HCl أيونيًا، وخلط القوة بالتركيز."],
@@ -1689,10 +1776,11 @@ function xBpHtml(){var opt=xOpt;return '<section class="card"><h3>🌡 '+T("مق
 function xMemHtml(){return '<section class="card"><h3>📚 '+T("ماذا يحفظ الطالب وماذا يفهم؟","What students memorise vs understand")+'</h3>'+xTopHtml()+'</section>' }
 function xSecHtml(){var h='<div class="chr" style="margin:0 0 10px">'+XSEC.map(function(c){return'<button class="chp" style="height:auto;padding:6px 12px" aria-pressed="'+(XS.sec===c[0])+'" data-a="xp" data-v="sc'+c[0]+'">'+c[1]+' '+c[2]+'</button>'}).join("")+'</div>';
  if(XS.sec==="lat")return h+ltSec();if(XS.sec==="lib")return h+(typeof xlSec==="function"?xlSec():"");if(XS.sec==="ref")return h+(typeof refSec==="function"?refSec():"");if(XS.sec==="bp")return h+xBpHtml();if(XS.sec==="mem")return h+xMemHtml()+'<p class="note" style="text-align:start">'+T("القيم والحدود هنا للمستوى الثانوي وقد يختلف كتابك قليلًا في حدود ΔEN؛ اعتمد ما في كتاب الطالب عند التعارض.","Values and limits are for secondary level; your textbook may differ slightly in ΔEN limits. Follow the student book if they disagree.")+'</p>';return h+xAnHtml()}
-function xSecInit(){if(XS.sec==="an"&&LCX.kind&&$("lcv")){LCX.sc=-1;LCX.last=0;setTimeout(ltInit,0)}if(XS.sec==="lat"){LCX.sc=-1;LCX.last=0;setTimeout(ltInit,0)}}
+function xSecInit(){if(XS.sec==="an"&&$("dsc"))setTimeout(xDsGo,0);if(XS.sec==="an"&&LCX.kind&&$("lcv")){LCX.sc=-1;LCX.last=0;setTimeout(ltInit,0)}if(XS.sec==="lat"){LCX.sc=-1;LCX.last=0;setTimeout(ltInit,0)}}
 function rSec(){var el=$("xsec");if(el){el.innerHTML=xSecHtml();xSecInit()}}
 function xExpert(){setTimeout(xSecInit,0);return'<h2>🧠 '+T("دليل الخبير","Expert guide")+'</h2><p class="note" style="text-align:start;margin:0 0 8px">'+T("مرجع المعلمة: محلل شامل بأقسام المواد مع أفلام سينمائية لتكوّن الشبكات والجزيئات والفلزات، ومراجع مفصلة.","Teacher reference: a full analyser by substance type with cinematic films of lattices, molecules and metals, and detailed references.")+'</p><div id="xsec">'+xSecHtml()+'</div>'}
-function xDo(v){if(v==="an"){XS.f=($("xf")&&$("xf").value||"").trim();XS.cus=1;XS.sec="an";rSec()}
+function xDo(v){if(v==="dsp"){if(DS.t>=1){dsInit();DS.run=1}else DS.run=!DS.run;dsBtnLbl()}
+ else if(v==="an"){XS.f=($("xf")&&$("xf").value||"").trim();XS.cus=1;XS.sec="an";rSec()}
  else if(/^sc[a-z]+$/.test(v)){XS.sec=v.slice(2);rSec()}
  else if(/^lt/.test(v)){ltAct(v)}
  else if(/^l[ci]/.test(v)){xlDo(v)}
@@ -2730,7 +2818,7 @@ function dsSub(){return DSUB.filter(function(x){return x.k===DS.m})[0]}
 function dsSm(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
 function dsInit(){var s=dsSub(),r=Math.random,P=[],i,n,ty=s.ty;DS.W=[];for(i=0;i<74;i++)DS.W.push({nx:.06+r()*.88,ny:.31+r()*.65,vx:(r()-.5)*.0012,vy:(r()-.5)*.0012,a:r()*6.28,va:(r()-.5)*.02});
 var gasy=ty==="hcl"||ty==="gas"||ty==="gweak"||ty==="rx";
-if(ty==="ion"||ty==="insol"){var cols=6,rows=3;n=18;for(i=0;i<n;i++){var row=Math.floor(i/cols),col=i%cols,t=s.r21?((col+row)%3===1?0:1):(row+col)%2;P.push({i:i,col:col,row:row,t:t,wx:.14+r()*.72,wy:.4+r()*.48,vx:(r()-.5)*.0016,vy:(r()-.5)*.0016,at:((rows-1-row)*cols+Math.abs(col-2.5)*1.2+r()*2.5)/(n+3)*.6,ph:r()})}}
+if(ty==="ion"||ty==="insol"){var cols=6,rows=3;n=18;for(i=0;i<n;i++){var row=Math.floor(i/cols),col=i%cols,t=s.r21?((col+row)%3===1?0:1):s.r12?((col+row)%3===1?1:0):(row+col)%2;P.push({i:i,col:col,row:row,t:t,wx:.14+r()*.72,wy:.4+r()*.48,vx:(r()-.5)*.0016,vy:(r()-.5)*.0016,at:((rows-1-row)*cols+Math.abs(col-2.5)*1.2+r()*2.5)/(n+3)*.6,ph:r()})}}
 else{n=gasy?(ty==="rx"?8:10):(s.k==="hexane"?6:s.k==="sugar"?5:s.k==="EtOH"||s.k==="CH3COOH"?8:9);var dn=ty==="hcl"?n:ty==="rx"?n:(s.dn||(gasy?0:n));var ord=[];for(i=0;i<n;i++)ord.push(i);ord.sort(function(){return r()-.5});
 for(i=0;i<n;i++){var rk=ord.indexOf(i);P.push({i:i,col:0,row:0,wx:gasy?.1+r()*.8:.14+.72*((i*.618+.1)%1),wy:gasy?.12+r()*.7:.45+.42*((i*.382+.3)%1),vx:(r()-.5)*(gasy?.0022:.0014),vy:(r()-.5)*(gasy?.0022:.0014),ang:r()*6.28,at:i/n*.6,ph:r(),dis:rk<dn,ionz:rk<(s.ionN||0)})}}
 DS.PA=P;DS.t=0;DS.pw=0;DS.run=0}
