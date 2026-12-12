@@ -792,7 +792,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-12 22:00";
+var BLD="2026-12-12 23:00";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -3043,7 +3043,7 @@ var b=DS.v==="sim"?dsSimV():dsFrV();if(DS.q)b+=dsQV();if(DS.v==="sim")setTimeout
 /* ===== ثرمومتر الذوبان + وضع التوقّع ===== */
 function dsTemp(){var s=dsSub(),q=s&&s.ds!==0?solHeat(nz(s.f)):null;if(!q)return{d:0,c:"zero",k:0};var d=q.c==="zero"?-q.h*.03:Math.max(-9,Math.min(12,-q.h*.12));return{d:d,c:q.c,k:1}}
 function dsPred(){var s=dsSub();return DS.pr&&s&&DS.pr.k===s.k?DS.pr.v:null}
-function dsThermHtml(){var s=dsSub(),pv=dsPred(),en=isEn(),B=function(v,l){return'<button class="chp" data-a="'+(DS.tchT?'xp':'lg')+'" data-v="'+(DS.tchT?'dpr_':'dpr|')+v+'" aria-pressed="'+(pv===v)+'">'+l+'</button>'};
+function dsThermHtml(){var s=dsSub(),pv=dsPred(),en=isEn(),B=function(v,l){return'<button class="chp" data-a="'+(DS.tchT?'xp':'lg')+'" data-v="'+(DS.tchT?'dpr_':'dvr|')+v+'" aria-pressed="'+(pv===v)+'">'+l+'</button>'};
  return'<div class="card" id="dth" style="margin:8px 0;text-align:start"><div style="display:flex;gap:14px;align-items:center"><div style="position:relative;width:26px;height:110px;border:2.5px solid var(--ink,#241F44);border-radius:13px 13px 13px 13px;background:#fff;overflow:hidden;flex:none" dir="ltr"><i id="dthf" style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#8a8fa3;transition:none"></i></div><div style="flex:1"><div style="font-size:28px;font-weight:800" dir="ltr"><span id="dtht">25.0</span> °C <span id="dtha"></span></div><div id="dthl" style="font-weight:700;margin:2px 0"></div><small style="color:var(--mu)">'+T("ثرمومتر تعليمي: حجم التغيّر تقريبي يتناسب مع ΔH.","Teaching thermometer: the size of the change is approximate, proportional to ΔH.")+'</small></div></div>'
  +'<div style="margin-top:8px"><b>🔮 '+T("توقّع قبل التشغيل: الذوبان…","Predict before running: dissolving is…")+'</b><div class="chr" style="margin-top:4px">'+B("exo",T("طارد (يسخّن)","exothermic"))+B("endo",T("ماص (يبرّد)","endothermic"))+B("zero",T("لا ماص ولا طارد","neither"))+'</div><div id="dthv" class="note" style="margin-top:4px"></div></div></div>'}
 function dsThermUpd(){var f=document.getElementById("dthf");if(!f)return;var tm=dsTemp(),T0=25,t=DS.t||0,v=T0+tm.d*t,pc=Math.max(6,Math.min(100,(v-10)/30*100)),col=tm.d>.4?"#e8832a":tm.d<-.4?"#3e63dd":"#8a8fa3";
@@ -3053,7 +3053,7 @@ function dsThermUpd(){var f=document.getElementById("dthf");if(!f)return;var tm=
  l.textContent=lab;l.style.color=col;var pv=dsPred();
  if(!pv)vv.textContent="";else if(!fin)vv.textContent=isEn()?"Prediction saved. Run it!":"سُجّل توقعك. شغّل التجربة!";else vv.innerHTML=pv===tm.c?"✅ "+(isEn()?"Your prediction was right.":"توقعك صحيح."):"❌ "+(isEn()?"Not this time: look at the thermometer.":"ليس هذه المرة: انظر إلى الثرمومتر.")+" ("+(tm.c==="exo"?(isEn()?"exothermic":"طارد"):tm.c==="endo"?(isEn()?"endothermic":"ماص"):(isEn()?"neither":"لا ماص ولا طارد"))+")"}
 function dsDo(c,a){
-if(c==="dpr"){DS.pr={k:DS.m,v:a};render();return}
+if(c==="dvr"){DS.pr={k:DS.m,v:a};render();return}
 if(c==="dvm"){DS.v=a;DS.q=null;render()}
 else if(c==="dvs"){DS.m=a;DS.PA=null;dsInit();DS.q=null;render()}
 else if(c==="dvp"){if(DS.t>=1){dsInit();DS.run=1}else DS.run=!DS.run;render()}
