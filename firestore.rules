@@ -150,7 +150,13 @@ service cloud.firestore {
         && request.resource.data.disabled == false
         && request.resource.data.updatedAt == null
         && request.resource.data.createdAt is string;
-      allow update, delete: if teacher() || mine(resource.data);
+      allow delete: if teacher() || mine(resource.data);
+      allow update: if teacher() || mine(resource.data)
+        || (owner(id)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['teacherId'])
+            && resource.data.get('teacherId', '') in ['', '-']
+            && request.resource.data.teacherId is string
+            && exists(/databases/$(database)/documents/chemTeacherPub/$(request.resource.data.teacherId)));
       match /progress/{itemId} {
         // المعلم يرى ملخص طلابه (current) فقط، والمالكة ترى الكل، والطالبة ترى الاثنين لحسابها
         allow read: if owner(id) || teacher()
