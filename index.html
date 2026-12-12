@@ -792,7 +792,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-12 18:00";
+var BLD="2026-12-12 18:30";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -1219,7 +1219,7 @@ function ltCap(sc,e,nh){var ce=LI[e[3]],an=LI[e[4]],c=ltCnt(e[0]),poly=ce.p||an.
  "<b>المشهد ٢ — انتقال الإلكترونات:</b> يفقد الفلز إلكترونات التكافؤ (يحتاج طاقة تأين) فيكسبها اللافلز (يُطلق طاقة ألفة). الانتقال كامل لأن فرق الكهروسالبية كبير.",
  "<b>المشهد ٣ — الأيونان:</b> يصبح الفلز كاتيونًا موجبًا أصغر حجمًا (فقد مستوى كاملًا)، واللافلز أنيونًا سالبًا أكبر حجمًا (زاد التنافر بين إلكتروناته). يتجاذبان بقوة كهروستاتيكية.",
  "<b>المشهد ٤ — تكوّن الشبكة:</b> تتجمع أعداد هائلة من الأيونات. يجذب كل أيون <u>كل</u> الأيونات المخالفة له في الشحنة من جميع الجهات ويتنافر مع المماثلة، فتنتظم في نمط ثلاثي الأبعاد منتظم هو أقل طاقة ممكنة.",
- "<b>المشهد ٥ — الشبكة البلورية ("+tt[0]+"):</b> كل "+(c.nc>0?"كاتيون":"")+" يحيط به <b>"+tt[1]+"</b> أنيونات وكل أنيون يحيط به <b>"+tt[2]+"</b> كاتيونات (رقم التناسق "+tt[1]+":"+tt[2]+"). لذلك المركب صلب هش، مرتفع الانصهار، لا يوصل الكهرباء صلبًا ويوصلها منصهرًا أو مذابًا."];
+ "<b>المشهد ٥ — الشبكة البلورية، بنية "+tt[0]+":</b> كل "+(c.nc>0?"كاتيون":"")+" يحيط به <b>"+tt[1]+"</b> أنيونات وكل أنيون يحيط به <b>"+tt[2]+"</b> كاتيونات (رقم التناسق "+tt[1]+":"+tt[2]+"). لذلك المركب صلب هش، مرتفع الانصهار، لا يوصل الكهرباء صلبًا ويوصلها منصهرًا أو مذابًا."];
  if(poly){A[0]="<b>المشهد ١ — الأيونان:</b> "+(ce.p?"الكاتيون <b>"+ce.p+"⁺</b> مجموعة ذرات مرتبطة تساهميًا":"الكاتيون <b>"+e[3]+"</b>")+" و"+(an.p?"الأنيون <b>"+an.p+"</b> مجموعة ذرات مرتبطة تساهميًا":"الأنيون <b>"+e[4]+"</b>")+". الروابط داخل الأيون تساهمية، والرابطة بين الأيونين أيونية.";A[1]="<b>المشهد ٢ — مجموعة تسلك سلوك ذرة:</b> الأيون متعدد الذرات يتصرف ككتلة واحدة تحمل شحنة، فيرتبط بالأيون المخالف مثل أي أيون بسيط.";}
  return A[sc]}
 function ltScene(t){return t<6?0:t<13?1:t<20?2:t<32?3:4}
@@ -1246,10 +1246,10 @@ function ltDraw3D(g,w,h,e,al,zoom,expAuto){var o=ltPrep(),cy=Math.cos(LCX.yaw),s
  function pr(p){var X=p[0]*cy+p[2]*sy,Z=-p[0]*sy+p[2]*cy,Y=p[1]*cp-Z*sp,Z2=p[1]*sp+Z*cp,f=1/(1-Z2*.07);return{x:w/2+X*sc0*f,y:h/2-Y*sc0*f,z:Z2,f:f}}
  var L=[],ce=LI[e[3]],an=LI[e[4]],kf=1+ex*.9;
  o.P.forEach(function(q,i){var u=ltEase((a-q.o*.62)/.38);if(u<=0)return;var pp=[q.p[0]*kf*u+q.s[0]*(1-u),q.p[1]*kf*u+q.s[1]*(1-u),q.p[2]*kf*u+q.s[2]*(1-u)],P=pr(pp);L.push({i:i,P:P,q:q,u:u})});
- L.sort(function(A,B){return A.P.z-B.P.z});
+ L.sort(function(A,B){var fa=foc&&A.i===fi?1:0,fb=foc&&B.i===fi?1:0;return fa!==fb?fa-fb:A.P.z-B.P.z});
  if(foc){var cf=L.filter(function(x){return x.i===fi})[0];if(cf)L.forEach(function(x){if(isn[x.i]){g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=2;g.beginPath();g.moveTo(cf.P.x,cf.P.y);g.lineTo(x.P.x,x.P.y);g.stroke()}})}
  L.forEach(function(x){var q=x.q,isF=foc&&(x.i===fi),isNb=foc&&isn[x.i],R=(q.c?o.rc:o.ra)*sc0*x.P.f*(1-ex*.35)*Math.min(1,.4+x.u),col=q.c?"#4f7bff":"#ffb02e",dim=foc&&!isF&&!isNb?.16:1,I=LI[q.c?e[3]:e[4]];
-  ltSph(g,x.P.x,x.P.y,R,col,I.p?I.p:(I.z>0?"+":"−"),Math.min(1,x.u*1.4)*dim*al,isF||isNb);
+  ltSph(g,x.P.x,x.P.y,R,col,I.p?I.p:(I.z>0?"+":"−"),Math.min(1,x.u*1.4)*dim*al*(isNb?.72:1),isF||isNb);
   if(isF){g.save();g.strokeStyle="#fff";g.lineWidth=2.5;g.beginPath();g.arc(x.P.x,x.P.y,R+5,0,7);g.stroke();g.restore()}
   if(isNb){g.save();g.strokeStyle="#ffffffaa";g.lineWidth=1.6;g.setLineDash([4,3]);g.beginPath();g.arc(x.P.x,x.P.y,R+4,0,7);g.stroke();g.restore()}});
  g.save();g.direction="ltr";g.font="600 "+Math.round(h*.04)+"px sans-serif";g.textBaseline="bottom";g.textAlign="left";g.fillStyle="#4f7bff";g.fillText("● "+e[3].replace("NH4","NH₄")+ltChg(e[3]).replace("+","⁺").replace("−","⁻"),12,h*(film?.93:.97));g.fillStyle="#ffb02e";g.fillText("● "+e[4].replace("CO3","CO₃").replace("NO3","NO₃").replace("SO4","SO₄")+ltChg(e[4]).replace("2−","²⁻").replace("−","⁻"),12+w*.22,h*(film?.93:.97));g.restore()}
@@ -4484,7 +4484,7 @@ function rkDo(c,a){
  else if(c==="rkxx"){RK.q=null;render()}
  else if(c==="rkxo"){var q=RK.q.cur;if(q.done)return;q.pick=+a;q.done=1;if(q.o[q.pick].ok){RK.q.ok++;lgXp(3);snd(784,.12)}else snd(300,.12);render()}
  else if(c==="rkxn"){var Z=RK.q;Z.n++;if(Z.n>=8){Z.fin=1;if(Z.ok>=6)lgXp(5)}else Z.cur=rkQn();render()}}
-Object.assign(window.__L,{xCompare:xCompare,xBond:xBond,XDB:XDB});
+Object.assign(window.__L,{xCompare:xCompare,xBond:xBond,XDB:XDB,LCX:LCX});
 Object.assign(window.__L,{MZ:MZ,mzQn:mzQn,mzGen:mzGen,MZG:MZG,MZC:MZC,NU:NU,nuQn:nuQn,TH:THM,thQn:thQn,thMix:thMix,RK:RK,RKQ:RKQ,rkQn:rkQn,rkP:rkP,rkReset:rkReset,rkStep:rkStep,rkAct:rkAct,lbRes:lbRes,m3Hy:m3Hy,baOf:baOf,lbPairQ:lbPairQ,BA:BA,PT:PT});
 /* ===== جولة الأخطاء + شارات الإنجاز ===== */
 function errList(){return ITEMS.filter(function(x){var r=S.it[x.k];return r&&r.n>r.c&&r.b<3}).sort(function(a,b){var p=S.it[a.k],q=S.it[b.k];return(q.n-q.c)-(p.n-p.c)||p.b-q.b})}
