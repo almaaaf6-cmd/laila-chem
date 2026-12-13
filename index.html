@@ -794,7 +794,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-14 18:00";
+var BLD="2026-12-14 19:00";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -2498,7 +2498,7 @@ else if(c==="mc"){var M=LG.mt,i2=+a;if(M.bad||M.ok[M.t[i2].p]||M.sel.indexOf(i2)
 function bdFixT(t){return t.replace(/([\u0621-\u064A\d])-(?=[\u0621-\u064A])/g,"$1\u200F-\u200F").replace(/([\u0621-\u064A])-(?=\d)/g,"$1\u200F-\u200F")}
 function bdWalk(n){if(!n)return;if(n.nodeType===3){var v=n.nodeValue;if(v&&v.indexOf("-")>=0){var w=bdFixT(v);if(w!==v)n.nodeValue=w}return}if(n.nodeType!==1)return;var tg=n.tagName;if(tg==="SCRIPT"||tg==="STYLE"||tg==="TEXTAREA"||tg==="INPUT")return;var wk=document.createTreeWalker(n,4,null),x,L=[];while(x=wk.nextNode())L.push(x);L.forEach(bdWalk)}
 try{var bdO=new MutationObserver(function(ms){ms.forEach(function(m){for(var i=0;i<m.addedNodes.length;i++)bdWalk(m.addedNodes[i])})});bdO.observe(document.documentElement,{childList:true,subtree:true});bdWalk(document.body)}catch(e){}
-window.__L={ipT:{ipMk:ipMk,ipText:ipText,ipWr:ipWr,ipComp:ipComp,g:function(){return[IPC,IPA]}},ocT:{ocCond:ocCond,ocNm:ocNm,ocGen:ocGen,ocMkQ:ocMkQ,ocCan:ocCanon,OCg:function(){return OC},ocFm:ocFm,ocEsNm:ocEsNm},tlGenX:1,lgTpQs:lgTpQs,lgTpV:lgTpV,lgSpQ:lgSpQ,EQS:EQS,NMS:NMS,COMP:COMP,lgParse:lgParse,lgCardsOf:lgCardsOf,lgTrNew:lgTrNew,LG:LG,toSub:toSub,render:render,RG:RG};
+window.__L={ivT:{IVF:function(){return IVF},start:ivfStart,go:ivfGo,stop:ivfStop},ipT:{ipMk:ipMk,ipText:ipText,ipWr:ipWr,ipComp:ipComp,g:function(){return[IPC,IPA]}},ocT:{ocCond:ocCond,ocNm:ocNm,ocGen:ocGen,ocMkQ:ocMkQ,ocCan:ocCanon,OCg:function(){return OC},ocFm:ocFm,ocEsNm:ocEsNm},tlGenX:1,lgTpQs:lgTpQs,lgTpV:lgTpV,lgSpQ:lgSpQ,EQS:EQS,NMS:NMS,COMP:COMP,lgParse:lgParse,lgCardsOf:lgCardsOf,lgTrNew:lgTrNew,LG:LG,toSub:toSub,render:render,RG:RG};
 /* ---- تدريب هادئ: مستويات، بلا مؤقت، تلميح، إعادة محاولة ---- */
 function lgLV(){return[["el1","🌱",T("رموز أول 20 عنصرًا","Symbols of the first 20 elements")],["el2","🌿",T("بقية العناصر الشائعة","Other common elements")],["cat","➕",T("الأيونات الموجبة","Cations")],["an","➖",T("الأيونات السالبة والمتعددة الذرات","Anions and polyatomic ions")],["bal","⚖️",T("تعادل الشحنات خطوة بخطوة","Balancing charges step by step")],["cmp","🧪",T("أسماء المركبات وصيغها","Compound names and formulas")],["cnt","🔢",T("قراءة الصيغ الجزيئية","Reading molecular formulas")]]}
 function lgTpDeck(k){if(k==="el1")return lgCardsOf("el").filter(function(c){return elBy(c.s)[3]<=20});if(k==="el2")return lgCardsOf("el").filter(function(c){return elBy(c.s)[3]>20});if(k==="cat")return lgCardsOf("cat");if(k==="an")return lgCardsOf("an").concat(lgCardsOf("poly").filter(function(c){return c.s!=="NH₄⁺"}));return lgCardsOf("cmp")}
@@ -3913,9 +3913,168 @@ function ipRn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function ipQz(){if(!IP.q)IP.q=ipMk();var q=IP.q;return'<small>'+T("الصحيحة: ","Correct: ")+IP.sc+' / '+IP.n+'</small><p class="lzs" style="margin:4px 0 8px" dir="auto">'+esc(q.txt)+'</p>'+q.o.map(function(o,i){return'<button class="opt'+(q.done?(o.ok?" ok":q.pick===i?" no":""):"")+'" data-a="lg" data-v="iopo|'+i+'"'+(q.done?" disabled":"")+' dir="ltr" style="text-align:start'+(q.fm?'':';direction:rtl')+'">'+(q.fm?ipSub(esc(o.t),"currentColor").replace(/₀|₁|₂|₃|₄|₅|₆|₇|₈|₉/g,function(m){return m}):esc(o.t))+'</button>'}).join("")+(q.done?'<p class="fb '+(q.o[q.pick].ok?"ok":"no")+'">'+(q.o[q.pick].ok?"":esc(q.o[q.pick].x||"")+" ")+esc(q.ex)+'</p><button class="cta" data-a="lg" data-v="iopq">'+T("سؤال جديد ←","Next →")+'</button>':"")}
 function ipDo(c,a){if(c==="iopm"){IP.m=+a;render()}else if(c==="iopi"){IP.i=+a;render()}else if(c==="iopc"){IP.c=+a;render()}else if(c==="iopa"){IP.a=+a;render()}else if(c==="iopq"){IP.q=null;render()}else if(c==="iopo"){var q=IP.q;if(!q||q.done)return;q.pick=+a;q.done=1;IP.n++;if(q.o[q.pick].ok)IP.sc++;render()}}
 
+/* ===== فيلم تكوين الأيونات (صوت الجهاز) ===== */
+var IVFZ={Li:3,Na:11,K:19,Mg:12,Ca:20,Al:13,F:9,Cl:17,Br:35,O:8,S:16,N:7};
+var IVFC={Li:[2,1],Na:[2,8,1],K:[2,8,8,1],Mg:[2,8,2],Ca:[2,8,8,2],Al:[2,8,3],F:[2,7],Cl:[2,8,7],Br:[2,8,18,7],O:[2,6],S:[2,8,6],N:[2,5]};
+var IVFN={Li:["الليثيوم","lithium"],Na:["الصوديوم","sodium"],K:["البوتاسيوم","potassium"],Mg:["المغنيسيوم","magnesium"],Ca:["الكالسيوم","calcium"],Al:["الألومنيوم","aluminium"],F:["الفلور","fluorine"],Cl:["الكلور","chlorine"],Br:["البروم","bromine"],O:["الأكسجين","oxygen"],S:["الكبريت","sulfur"],N:["النيتروجين","nitrogen"]};
+var IVF={on:0,sc:0,ts:0,pl:1,sp:0,spDone:0,I:null,S:[],cv:null,raf:0,last:0,vo:null,msg:"",fin:0};
+function ivfSup(n,pos){var d={0:"⁰",1:"¹",2:"²",3:"³"};return(n>1?d[n]:"")+(pos?"⁺":"⁻")}
+function ivfAr(n,w){var a={1:["إلكترونًا واحدًا","إلكترونٌ واحد"],2:["إلكترونين","إلكترونان"],3:["ثلاثة إلكترونات","ثلاثة إلكترونات"]};return a[n][w||0]}
+function ivfEn(n){return n+(n>1?" electrons":" electron")}
+function ivfCfg(c){return isEn()?c.join(", "):c.join(" ثم ")}
+function ivfBuild(I){var M=I.M,X=I.X,m=I.m,x=I.x,Zm=IVFZ[M],Zx=IVFZ[X],cm=IVFC[M],cx=IVFC[X],en=isEn(),
+ Mn=IVFN[M][en?1:0],Xn=IVFN[X][en?1:0],ca=en?"cation":"أيون موجب (كاتيون)",
+ mi=IMT[M][en?2:1],xi=INM[X][en?2:1],fm=I.f,nmF=en?IMT[M][2]+" "+INM[X][2]:INM[X][1]+" ال"+IMT[M][1];
+ var vm=cm[cm.length-1],vx=cx[cx.length-1],duet=cm.length===2&&m===1&&M==="Li",tg=duet?T("إلكترونين (مثل الهيليوم)","2 electrons (like helium)"):T("ثمانية إلكترونات","8 electrons");
+ var S=[];
+ S.push({d:7,t:T("نبدأ بالذرات. هذه ذرة "+Mn+"، وهذه ذرة "+Xn+". في ذرة "+Mn+" يوجد "+Zm+" بروتونًا موجبًا في النواة، و"+Zm+" إلكترونًا سالبًا موزعة على مستويات الطاقة هكذا: "+ivfCfg(cm)+". وفي ذرة "+Xn+" يوجد "+Zx+" بروتونًا و"+Zx+" إلكترونًا، موزعة هكذا: "+ivfCfg(cx)+". في كل ذرة عدد البروتونات يساوي عدد الإلكترونات، لذلك الذرة متعادلة وشحنتها صفر.","We start with atoms. This is an atom of "+Mn+" and this is an atom of "+Xn+". "+Mn+" has "+Zm+" protons in the nucleus and "+Zm+" electrons in shells: "+ivfCfg(cm)+". "+Xn+" has "+Zx+" protons and "+Zx+" electrons: "+ivfCfg(cx)+". Protons equal electrons, so each atom is neutral, charge zero.")});
+ S.push({d:7,t:T("الإلكترونات في المستوى الأخير تسمى إلكترونات التكافؤ. ذرة "+Mn+" فيها "+vm+" منها، وذرة "+Xn+" فيها "+vx+". الذرات تميل إلى أن يصير مستواها الأخير ممتلئًا ب"+tg+"، وهذا يجعلها أكثر استقرارًا، وتسمى هذه قاعدة الثمانيت. ولكي تصل الذرة إلى ذلك، تفقد إلكترونات أو تكسبها.","The electrons in the outer shell are valence electrons: "+Mn+" has "+vm+", "+Xn+" has "+vx+". Atoms tend to fill the outer shell with "+tg+" for stability, the octet rule. To get there an atom loses or gains electrons.")});
+ S.push({d:8,t:T("ذرة "+Mn+" فلز، والأسهل عليها أن تفقد "+ivfAr(m)+" من مستواها الأخير. عند الفقد يبقى عدد البروتونات "+Zm+" كما هو لأن النواة لا تتغير، لكن الإلكترونات تصير "+(Zm-m)+". فتكون الشحنة: "+Zm+" ناقص "+(Zm-m)+" تساوي موجب "+m+". وهكذا تتحول الذرة إلى "+ca+" هو أيون "+Mn+" الموجب، ويصير مستواه الأخير ممتلئًا.","The metal "+Mn+" easily loses "+ivfEn(m)+" from its outer shell. Protons stay "+Zm+" because the nucleus does not change, but electrons become "+(Zm-m)+". Charge = "+Zm+" − "+(Zm-m)+" = +"+m+". The atom becomes a cation, the "+Mn+" ion, with a full outer shell.")});
+ S.push({d:8,t:T("ذرة "+Xn+" لافلز، ينقصها "+ivfAr(x,1).replace("إلكترونٌ","إلكترون")+" لتكمل ثمانية. فهي تكسب "+ivfAr(x)+" من الفلز. عدد البروتونات يبقى "+Zx+"، وتصير الإلكترونات "+(Zx+x)+". فتكون الشحنة: "+Zx+" ناقص "+(Zx+x)+" تساوي سالب "+x+". وتتحول الذرة إلى أيون سالب (أنيون) هو أيون "+xi+".","The nonmetal "+Xn+" needs "+ivfEn(x)+" to complete eight, so it gains them from the metal. Protons stay "+Zx+", electrons become "+(Zx+x)+". Charge = "+Zx+" − "+(Zx+x)+" = −"+x+". It becomes an anion, the "+xi+" ion.")});
+ var bt=I.nM+" × (+"+m+") + "+I.nX+" × (−"+x+") = 0";
+ S.push({d:9,t:T((I.nM===1&&I.nX===1?"ذرة واحدة من "+Mn+" تعطي "+ivfAr(m)+"، وذرة واحدة من "+Xn+" تأخذ "+ivfAr(x)+"، فالعددان متساويان.":(m===x?"":"لكن الفلز يعطي "+m+" والافلز يحتاج "+x+"، فلا يتساويان بذرة واحدة من كل نوع. ")+"لذلك نحتاج "+I.nM+" من ذرات "+Mn+" و"+I.nX+" من ذرات "+Xn+" حتى يتساوى عدد الإلكترونات المعطاة والمأخوذة.")+" مجموع الشحنات: "+I.nM+" في موجب "+m+"، زائد "+I.nX+" في سالب "+x+"، يساوي صفرًا. المركب كله متعادل.","One "+Mn+" atom gives "+m+" and one "+Xn+" atom takes "+x+". "+(I.nM===1&&I.nX===1?"They match.":"So we need "+I.nM+" of "+Mn+" and "+I.nX+" of "+Xn+" so given electrons equal taken electrons.")+" Total charge: "+bt+". The compound is neutral.")});
+ S.push({d:8,t:T("الأيونات المختلفة الشحنة تتجاذب بقوة كهربائية كبيرة، وهذا التجاذب هو الرابطة الأيونية. لاحظ أن الأيون الموجب أصغر من ذرته لأنه فقد مستوى كاملًا، والأيون السالب أكبر لأنه كسب إلكترونات. الصيغة الكيميائية للمركب مكتوبة أمامك، واسمه "+nmF+".","Oppositely charged ions attract each other strongly. This attraction is the ionic bond. The cation is smaller than its atom because it lost a whole shell, and the anion is bigger because it gained electrons. The formula is "+fm+", named "+nmF+".")});
+ S.push({d:6,t:T("نلخّص: أولًا، الفلز يفقد إلكترونات فيصير أيونًا موجبًا. ثانيًا، اللافلز يكسب إلكترونات فيصير أيونًا سالبًا. ثالثًا، التجاذب بين الأيونين المختلفين في الشحنة يكوّن الرابطة الأيونية. وعدد الذرات في الصيغة يجعل مجموع الشحنات صفرًا.","Summary: the metal loses electrons and becomes a cation. The nonmetal gains electrons and becomes an anion. The attraction between opposite ions is the ionic bond. The ratio in the formula makes the total charge zero.")});
+ return S}
+/* رسم */
+function ivfSlots(n,N,side){var a=[],i;for(i=0;i<N;i++)a.push(-Math.PI/2+2*Math.PI*i/N);var c=a.map(function(t,k){return{k:k,c:Math.cos(t)*side}}).sort(function(p,q){return q.c-p.c}).map(function(o){return o.k});return{ang:a,order:c}}
+function ivfAtom(g,cx,cy,u,cfg,o){/* o:{Z,sym,col,fade:{shellIdx:alpha},vis:{shellIdx:count or array of booleans},hl:shell,glow,lab} */
+ var k,j,i;g.save();g.translate(cx,cy);
+ var gr=g.createRadialGradient(0,0,0,0,0,u*(cfg.length*1.15+1.6));gr.addColorStop(0,"rgba("+o.rgb+","+(.22+.1*Math.sin(IVF.ts*2.2))*(o.glow==null?1:o.glow)+")");gr.addColorStop(1,"rgba("+o.rgb+",0)");g.fillStyle=gr;g.beginPath();g.arc(0,0,u*(cfg.length*1.15+1.6),0,7);g.fill();
+ for(k=0;k<cfg.length;k++){var r=u*(1.25+1.15*k),al=(o.ring&&o.ring[k]!=null)?o.ring[k]:1;if(al<=0)continue;
+  g.globalAlpha=.55*al;g.strokeStyle=(o.hl===k)?"#ffd166":"rgba(150,180,255,.55)";g.lineWidth=(o.hl===k)?2.2:1;g.setLineDash([5,6]);g.lineDashOffset=-IVF.ts*10*(k%2?1:-1);g.beginPath();g.arc(0,0,r,0,7);g.stroke();g.setLineDash([]);g.globalAlpha=1;
+  var el=o.el&&o.el[k]?o.el[k]:null;if(!el)continue;
+  for(j=0;j<el.length;j++){var e=el[j];if(!e||e.a<=0)continue;var ex=Math.cos(e.t)*r,ey=Math.sin(e.t)*r,pulse=1+.12*Math.sin(IVF.ts*4+j+k);
+   g.globalAlpha=e.a;g.fillStyle=e.c;g.shadowColor=e.c;g.shadowBlur=10;g.beginPath();g.arc(ex,ey,u*.3*pulse,0,7);g.fill();g.shadowBlur=0;g.fillStyle="rgba(0,0,0,.6)";g.font="700 "+(u*.42)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.direction="ltr";g.fillText("−",ex,ey+u*.02);g.globalAlpha=1}}
+ g.beginPath();g.arc(0,0,u*.9,0,7);var ng=g.createRadialGradient(-u*.25,-u*.25,0,0,0,u*.9);ng.addColorStop(0,"#ff9a9a");ng.addColorStop(1,"#c0392b");g.fillStyle=ng;g.shadowColor="#ff6b6b";g.shadowBlur=14;g.fill();g.shadowBlur=0;
+ g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.direction="ltr";g.font="800 "+(u*.5)+"px sans-serif";g.fillText(o.Z+"+",0,-u*.02);
+ g.restore()}
+function ivfTxt(g,t,x,y,sz,col,al,dir,w){g.save();g.font=(w||"700")+" "+sz+"px sans-serif";g.fillStyle=col;g.textAlign=al||"center";g.textBaseline="middle";g.direction=dir||"ltr";g.fillText(t,x,y);g.restore()}
+function ivfEase(p){p=Math.max(0,Math.min(1,p));return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
+function ivfSeg(p,a,b){return Math.max(0,Math.min(1,(p-a)/(b-a)))}
+function ivfPos(a,b,c,t){var x=(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],y=(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1];return[x,y]}
+function ivfDraw(g,W,H){var I=IVF.I,sc=IVF.sc,S=IVF.S[sc],ts=IVF.ts,p=Math.min(1,ts/S.d),M=I.M,X=I.X,m=I.m,x=I.x,cm=IVFC[M],cx=IVFC[X],Zm=IVFZ[M],Zx=IVFZ[X],en=isEn(),
+ ms=Math.max(cm.length,cx.length),u=Math.min(W*.2,H*.28)/(1.25+1.15*(ms-1)),Rout=u*(1.25+1.15*(ms-1)),cxM=W*.27,cxX=W*.73,cy=H*.4,rtl=en?"ltr":"rtl",BL="90,160,255",OR="255,159,67",NU="170,190,255",ELC="#8fd0ff",VC="#ffd166";
+ g.clearRect(0,0,W,H);var bg=g.createRadialGradient(W/2,H*.45,10,W/2,H*.45,Math.max(W,H)*.75);bg.addColorStop(0,"#0d1a33");bg.addColorStop(1,"#02060f");g.fillStyle=bg;g.fillRect(0,0,W,H);
+ var zm=1+.035*p;g.save();g.translate(W/2,H/2);g.scale(zm,zm);g.translate(-W/2,-H/2);
+ /* الفلز: الإلكترونات الخارجة */
+ var sM=ivfSlots(0,cm[cm.length-1],1),leave=sM.order.slice(0,m);
+ var occM=[];for(var q=0;q<cm[cm.length-1];q++)occM.push(q);
+ var NF=cx[cx.length-1]+x,sX=ivfSlots(0,NF,-1),arrive=sX.order.slice(0,x),occX=[];for(q=0;q<NF;q++)if(arrive.indexOf(q)<0)occX.push(q);
+ var STG=[W*.5,H*.13];
+ var metalState={ring:{},gone:{},lab:"",ion:0},nonState={ring:{},gone:{},ion:0};
+ var fly=[];
+ var hlM=-1,hlX=-1;
+ if(sc===1){hlM=cm.length-1;hlX=cx.length-1}
+ var Lm=cm.length-1,gm={};
+ /* حالة المشهد 2: الفقد */
+ var pm=sc===2?p:sc>2?1:0,px=sc===3?p:sc>3?1:0;
+ var tl=ivfEase(ivfSeg(pm,.3,.75));
+ leave.forEach(function(s,i){var a=1-ivfSeg(pm,.3+.08*i,.5+.08*i);if(sc>=2)gm[s]=sc>2?0:a});
+ var ringM={};if(sc>=2){ringM[Lm]=sc>2?0:1-ivfSeg(pm,.65,.9)}
+ var gx={};
+ /* الاكتساب */
+ var shMapX={};
+ var ringXa=sc>=3?ivfSeg(px,.1,.3):0;
+ var occXnow=occX.slice();var arrAlpha={};arrive.forEach(function(s,i){arrAlpha[s]=sc>3?1:(sc===3?ivfSeg(px,.35+.1*i,.55+.1*i):0)});
+ var cfgXnow=cx.slice();
+ if(sc>=3){cfgXnow=cx.slice();cfgXnow[cx.length-1]=NF}
+ /* بناء الإلكترونات للذرتين */
+ function build(cfg,lastSlots,lastHL,goneMap,extra){var res=[],k,j;for(k=0;k<cfg.length;k++){var arr=[];if(k===cfg.length-1&&lastSlots){lastSlots.list.forEach(function(sl){arr.push({t:lastSlots.ang[sl],a:(goneMap&&goneMap[sl]!=null)?goneMap[sl]:1,c:lastHL?VC:ELC})})}else{var n=cfg[k];for(j=0;j<n;j++)arr.push({t:-Math.PI/2+2*Math.PI*j/n+(k%2?.3:0),a:1,c:ELC})}res.push(arr)}return res}
+ var mList=occM.slice();
+ var elM=build(cm,{ang:sM.ang,list:mList},sc===1||sc===2&&pm<.3,gm,0);
+ var xList=occX.slice();arrive.forEach(function(s){if(sc>=3)xList.push(s)});
+ var elX=build(cfgXnow,{ang:sX.ang,list:xList},sc===1||(sc===3&&px<.35),(function(){var o={};arrive.forEach(function(s,i){o[s]=(sc>3||(sc===3&&ivfEase(ivfSeg(px,.3+.1*i,.8))>=1))?1:0});return o})(),0);
+ /* وصول الإلكترونات يتم رسمه كجزيئات طائرة، ثبّت المواقع بعد الوصول */
+ var neutralM=sc<2,ionM=sc>=2&&pm>=.9||sc>2,neutralX=sc<3,ionX=sc>3||(sc===3&&px>=.9);
+ if(sc<=3){
+  var mcol=ionM?BL:NU,xcol=ionX?OR:NU;
+  
+  ivfAtom(g,cxM,cy,u,cm,{Z:Zm,rgb:ionM?BL:NU,el:elM,ring:ringM,hl:hlM,glow:sc===0&&p<.5?1:1});
+  ivfAtom(g,cxX,cy,u,cfgXnow,{Z:Zx,rgb:ionX?OR:NU,el:elX,ring:{},hl:hlX});
+  /* عناوين */
+  ivfTxt(g,M,cxM,cy-u*(1.25+1.15*(cm.length-1))-u*1.05,u*1.15,ionM?"#7fb4ff":"#fff");
+  ivfTxt(g,X,cxX,cy-u*(1.25+1.15*(cx.length-1))-u*1.05,u*1.15,ionX?"#ffb36b":"#fff");
+  var yb=cy+Rout+u*1.3;
+  var ec=Zm-(sc>=2?m*ivfEase(ivfSeg(pm,.45,.85)):0);ec=Math.round(ec);
+  var chg=Zm-ec;
+  ivfTxt(g,Zm+" p⁺   "+ec+" e⁻",cxM,yb,u*.9,"#dfe8ff");
+  ivfTxt(g,(chg===0?"0":"+"+chg)+" = "+Zm+" − "+ec,cxM,yb+u*1.2,u*.95,chg?"#7fb4ff":"#9fb0d8");
+  var ex=Zx+(sc>=3?x*ivfEase(ivfSeg(px,.35,.8)):0);ex=Math.round(ex);var chx=Zx-ex;
+  ivfTxt(g,Zx+" p⁺   "+ex+" e⁻",cxX,yb,u*.9,"#dfe8ff");
+  ivfTxt(g,(chx===0?"0":"−"+(-chx))+" = "+Zx+" − "+ex,cxX,yb+u*1.2,u*.95,chx?"#ffb36b":"#9fb0d8");
+  if(ionM)ivfTxt(g,M+ivfSup(m,1),cxM,yb+u*2.6,u*1.5,"#7fb4ff","center","ltr","800");
+  if(ionX)ivfTxt(g,X+ivfSup(x,0),cxX,yb+u*2.6,u*1.5,"#ffb36b","center","ltr","800");
+  if(sc===0)ivfTxt(g,T("الذرة متعادلة","Neutral atom"),W/2,H*.08,u*1.0,"#9fb0d8","center",rtl);
+  if(sc===1){ivfTxt(g,T("إلكترونات التكافؤ","Valence electrons"),W/2,H*.08,u*1.05,VC,"center",rtl);ivfTxt(g,ivfVl(cm),cxM,yb+u*2.6,u*1.2,VC);ivfTxt(g,ivfVl(cx),cxX,yb+u*2.6,u*1.2,VC)}
+  /* إلكترونات طائرة */
+  var cl=[];
+  if(sc===2){leave.forEach(function(s,i){var t=ivfEase(ivfSeg(pm,.3+.08*i,.8)),r=u*(1.25+1.15*Lm),a0=[cxM+Math.cos(sM.ang[s])*r,cy+Math.sin(sM.ang[s])*r],b0=[STG[0]-(Math.max(m,x)-1)*u*.5+i*u,STG[1]],c0=[(a0[0]+b0[0])/2,cy-H*.3];if(t>0)cl.push({p:ivfPos(a0,b0,c0,t)})})}
+  if(sc>=3){var tot=Math.max(m,x);for(var i=0;i<tot;i++){var sPos=[STG[0]-(tot-1)*u*.5+i*u,STG[1]];
+    if(sc===3){if(i<x){var s2=arrive[i],r2=u*(1.25+1.15*(cx.length-1)),b2=[cxX+Math.cos(sX.ang[s2])*r2,cy+Math.sin(sX.ang[s2])*r2],t2=ivfEase(ivfSeg(px,.3+.1*i,.8)),a2=sPos,c2=[(a2[0]+b2[0])/2,cy-H*.3];if(t2<1)cl.push({p:ivfPos(a2,b2,c2,t2)});
+        if(i>=m){}}
+      else if(i<m){cl.push({p:sPos})}}}
+  }
+  if(sc===3&&x>m){/* الناقص يأتي من ذرات فلز أخرى */ ivfTxt(g,T("من ذرات فلز أخرى","from other metal atoms"),STG[0],H*.2,u*.8,"#9fb0d8","center",rtl)}
+  cl.forEach(function(e){g.save();g.fillStyle=ELC;g.shadowColor=ELC;g.shadowBlur=14;g.beginPath();g.arc(e.p[0],e.p[1],u*.3,0,7);g.fill();g.restore()});
+  if(sc===2&&pm>.8)ivfTxt(g,T("الفلز فقد "+m,"The metal lost "+m),STG[0],H*.2,u*.9,"#7fb4ff","center",rtl);
+  if(sc===3&&px>.8)ivfTxt(g,T("اللافلز كسب "+x,"The nonmetal gained "+x),STG[0],H*.2,u*.9,"#ffb36b","center",rtl);
+ }else if(sc===4||sc===5){ivfRow(g,W,H,I,sc,p,u)}
+ else{ivfSum(g,W,H,I,p,u)}
+ g.restore()}
+function ivfVl(cfg){return T("تكافؤ: ","valence: ")+cfg[cfg.length-1]}
+function ivfRow(g,W,H,I,sc,p,u){var rtl=isEn()?"ltr":"rtl",A=I.nM>=I.nX?"M":"X",B=A==="M"?"X":"M",nA=Math.max(I.nM,I.nX),nB=Math.min(I.nM,I.nX),i,order=[];
+ for(i=0;i<nA;i++){order.push(A);if(i<nB)order.push(B)}
+ var gap=sc===4?1.45:1.12,pm=order.map(function(k){return k==="M"?IMT[I.M][3]:INM[I.X][3]}),sum=0,mx=0;pm.forEach(function(v){sum+=2*v*gap;if(v>mx)mx=v});
+ var kk=Math.min(W*.86/sum,H*.17/mx),sz=pm.map(function(v){return v*kk}),y=H*.4,pos=[],cx=W/2-sum*kk/2;
+ order.forEach(function(k,j){var s=sz[j]*gap;pos.push([cx+s,y]);cx+=2*s});
+ var ionP=sc===4?ivfEase(ivfSeg(p,.55,.85)):1;
+ if(sc===5){for(var j2=0;j2<order.length-1;j2++){if(order[j2]!==order[j2+1]){var al=.55+.4*Math.sin(IVF.ts*5+j2);g.save();g.strokeStyle="rgba(255,255,255,"+al+")";g.lineWidth=4;g.shadowColor="#fff";g.shadowBlur=12;g.beginPath();g.moveTo(pos[j2][0],y);g.lineTo(pos[j2+1][0],y);g.stroke();g.restore()}}}
+ order.forEach(function(k,j){var isM=k==="M",col=isM?"90,160,255":"255,159,67",r=sz[j],ptx=pos[j][0],pty=y;
+  var gr=g.createRadialGradient(ptx-r*.3,pty-r*.3,r*.1,ptx,pty,r);gr.addColorStop(0,"rgba("+col+",.98)");gr.addColorStop(1,"rgba("+col+",.55)");g.fillStyle=gr;g.shadowColor="rgb("+col+")";g.shadowBlur=18;g.beginPath();g.arc(ptx,pty,r,0,7);g.fill();g.shadowBlur=0;
+  var lab=(sc===4&&ionP<.5)?(isM?I.M:I.X):(isM?I.M+ivfSup(I.m,1):I.X+ivfSup(I.x,0));ivfTxt(g,lab,ptx,pty,Math.max(13,r*.55),"#04101f","center","ltr","800")});
+ if(sc===4){var Mi=[],Xi=[];order.forEach(function(k,j){(k==="M"?Mi:Xi).push(j)});var xi=0,rem=I.x;
+  Mi.forEach(function(jm){for(var e=0;e<I.m;e++){if(rem===0){xi++;rem=I.x}var jx=Xi[xi];rem--;var tt=ivfEase(ivfSeg(p,.15+.05*e,.62+.05*e));if(tt>0&&tt<1){var a=[pos[jm][0],y-sz[jm]*.7],b=[pos[jx][0],y-sz[jx]*.7],c=[(a[0]+b[0])/2,y-H*.22-8*e],pp=ivfPos(a,b,c,tt);g.save();g.fillStyle="#8fd0ff";g.shadowColor="#8fd0ff";g.shadowBlur=12;g.beginPath();g.arc(pp[0],pp[1],Math.max(4,u*.3),0,7);g.fill();g.restore()}}});
+  if(p>.75)ivfTxt(g,I.nM+" × (+"+I.m+")  +  "+I.nX+" × (−"+I.x+")  =  0",W/2,H*.74,Math.max(16,Math.min(W*.05,u*1.4)),"#e8f0ff","center","ltr","800");
+  ivfTxt(g,T("موازنة الشحنات","Balancing charges"),W/2,H*.08,u*1.05,"#9fb0d8","center",rtl)}
+ else{var fl=ivfSeg(p,0,.08)*(1-ivfSeg(p,.08,.3));if(fl>0){g.fillStyle="rgba(255,255,255,"+.35*fl+")";g.fillRect(0,0,W,H)}
+  ivfTxt(g,T("تجاذب كهربائي = رابطة أيونية","Electrical attraction = ionic bond"),W/2,H*.08,u*1.05,"#ffd166","center",rtl);
+  var fa=ivfEase(ivfSeg(p,.3,.6)),fs=Math.max(28,Math.min(W*.12,H*.13));g.globalAlpha=fa;ivfTxt(g,I.f,W/2,H*.68,fs,"#ffffff","center","ltr","800");
+  ivfTxt(g,isEn()?IMT[I.M][2]+" "+INM[I.X][2]:INM[I.X][1]+" ال"+IMT[I.M][1],W/2,H*.68+fs*.85,Math.max(16,fs*.45),"#bcd0ff","center",rtl);g.globalAlpha=1;
+  ivfTxt(g,T("الأيون الموجب أصغر · الأيون السالب أكبر","Cation smaller · anion larger"),W/2,H*.88,Math.max(13,u*.85),"#9fb0d8","center",rtl)}}
+function ivfY0(pos){return pos[0][1]}
+function ivfSum(g,W,H,I,p,u){var rtl=isEn()?"ltr":"rtl",L=[[T("١  الفلز يفقد إلكترونات ← أيون موجب (+)","1  Metal loses electrons → cation (+)"),"#7fb4ff"],[T("٢  اللافلز يكسب إلكترونات ← أيون سالب (−)","2  Nonmetal gains electrons → anion (−)"),"#ffb36b"],[T("٣  التجاذب بين الأيونين ← رابطة أيونية","3  Attraction between ions → ionic bond"),"#ffd166"],[T("٤  مجموع الشحنات في الصيغة = صفر","4  Total charge in the formula = 0"),"#e8f0ff"]];
+ L.forEach(function(l,i){var a=ivfEase(ivfSeg(p,.12+.2*i,.28+.2*i));g.globalAlpha=a;ivfTxt(g,l[0],W/2,H*(.26+.13*i)+(1-a)*14,Math.max(15,Math.min(W*.045,u*1.4)),l[1],"center",rtl,"800")});g.globalAlpha=1;
+ ivfTxt(g,I.f,W/2,H*.82,Math.max(26,u*2.2),"#fff","center","ltr","800")}
+/* التشغيل */
+function ivfVoice(){try{var vs=speechSynthesis.getVoices(),L=isEn()?/^en(-|_)/i:/^ar(-|_)/i,f=vs.filter(function(v){return L.test(v.lang)});if(isEn()){var pr=[/premium|enhanced|natural/i,/siri/i,/ava|samantha|allison|nicky/i,/daniel|alex|aaron|google us/i];for(var i=0;i<pr.length;i++){var h=f.filter(function(v){return pr[i].test(v.name)});if(h.length)return h[0]}}return f[0]||null}catch(e){return null}}
+function ivfSpeak(){var S=IVF.S[IVF.sc];IVF.spDone=0;IVF.sp=0;try{speechSynthesis.cancel()}catch(e){}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance||IVF.mute){IVF.spDone=1;return}
+ var v=ivfVoice();if(!v){IVF.spDone=1;IVF.msg=T("لا يوجد صوت عربي في جهازك، يظهر الشرح مكتوبًا.","No voice for this language on your device; narration is shown as text.");ivfMsg();return}
+ var my=IVF.sc,u=new SpeechSynthesisUtterance(S.t);u.voice=v;u.lang=v.lang;u.rate=isEn()?.92:.88;u.onend=function(){if(IVF.sc===my)IVF.spDone=1};u.onerror=function(){if(IVF.sc===my)IVF.spDone=1};IVF.sp=1;try{speechSynthesis.speak(u)}catch(e){IVF.spDone=1}}
+function ivfMsg(){var m=document.getElementById("ivfm");if(m)m.textContent=IVF.msg||""}
+function ivfGo(i){IVF.sc=Math.max(0,Math.min(IVF.S.length-1,i));IVF.ts=0;IVF.fin=0;IVF.pl=1;ivfSub();if(IVF.pl)ivfSpeak();ivfUI()}
+function ivfSub(){var s=document.getElementById("ivfs");if(s)s.textContent=IVF.S[IVF.sc].t;var d=document.getElementById("ivfd");if(d)d.innerHTML=IVF.S.map(function(_,i){return'<i style="display:inline-block;width:'+(i===IVF.sc?22:9)+'px;height:9px;border-radius:6px;margin:0 3px;background:'+(i<=IVF.sc?"#ffd166":"#3a4a70")+';transition:.3s"></i>'}).join("")}
+function ivfUI(){var b=document.getElementById("ivfp");if(b)b.textContent=IVF.fin?"↻":(IVF.pl?"⏸":"▶")}
+function ivfFit(){var c=IVF.cv;if(!c)return;var r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);IVF.W=r.width;IVF.H=r.height;IVF.d=d}
+function ivfTick(now){if(!IVF.on)return;IVF.raf=requestAnimationFrame(ivfTick);var dt=Math.min(.1,(now-(IVF.last||now))/1000);IVF.last=now;
+ if(IVF.pl&&!IVF.fin){IVF.ts+=dt;var S=IVF.S[IVF.sc],mx=Math.max(S.d,S.t.length*.095+2.5);if(IVF.ts>=S.d&&(IVF.spDone||IVF.ts>=mx)){if(IVF.sc<IVF.S.length-1){IVF.sc++;IVF.ts=0;ivfSub();ivfSpeak()}else{IVF.fin=1;IVF.pl=0;ivfUI()}}}
+ var c=IVF.cv;if(!c)return;if(Math.abs(c.clientWidth-IVF.W)>1||Math.abs(c.clientHeight-IVF.H)>1)ivfFit();var g=c.getContext("2d");g.setTransform(IVF.d,0,0,IVF.d,0,0);try{ivfDraw(g,IVF.W,IVF.H)}catch(e){IVF.err=e}}
+function ivfStop(){IVF.on=0;cancelAnimationFrame(IVF.raf);try{speechSynthesis.cancel()}catch(e){}var o=document.getElementById("ivf");if(o)o.remove();window.removeEventListener("resize",ivfFit)}
+function ivfStart(){ivfStop();var I=icInfo(IO.c);IVF.I=I;IVF.S=ivfBuild(I);IVF.sc=0;IVF.ts=0;IVF.pl=1;IVF.fin=0;IVF.mute=0;IVF.msg="";IVF.on=1;IVF.last=0;
+ try{speechSynthesis.getVoices();var w=new SpeechSynthesisUtterance(" ");w.volume=0;speechSynthesis.speak(w)}catch(e){}
+ var o=document.createElement("div");o.id="ivf";o.setAttribute("dir",isEn()?"ltr":"rtl");o.style.cssText="position:fixed;inset:0;z-index:99999;background:#02060f;display:flex;flex-direction:column;color:#e8f0ff;font-family:inherit";
+ var bt="background:#16264a;color:#e8f0ff;border:1px solid #3a4a70;border-radius:12px;min-width:46px;height:44px;font-size:20px;cursor:pointer;padding:0 10px";
+ o.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px"><b style="font-size:16px">'+esc(T("🎬 فيلم: كيف يتكوّن ","🎬 Film: how "))+'<span dir="ltr">'+I.f+'</span>'+esc(T(""," forms"))+'</b><button id="ivfx" style="'+bt+'" aria-label="close">✕</button></div><canvas id="ivfc" style="flex:1;width:100%;min-height:0;display:block"></canvas><div id="ivfm" style="text-align:center;font-size:12px;color:#ffb36b;min-height:14px"></div><div id="ivfs" style="padding:8px 14px;height:24vh;box-sizing:border-box;text-align:center;font-size:16px;line-height:1.7;max-height:26vh;overflow:auto;background:rgba(0,0,0,.35)"></div><div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:8px"><button id="ivfpv" style="'+bt+'" aria-label="prev">⏮</button><button id="ivfp" style="'+bt+';min-width:64px">⏸</button><button id="ivfn" style="'+bt+'" aria-label="next">⏭</button><button id="ivfmu" style="'+bt+'" aria-label="sound">🔊</button></div><div id="ivfd" style="text-align:center;padding:0 0 10px"></div>';
+ document.body.appendChild(o);IVF.cv=document.getElementById("ivfc");ivfFit();window.addEventListener("resize",ivfFit);
+ document.getElementById("ivfx").onclick=ivfStop;
+ document.getElementById("ivfp").onclick=function(){if(IVF.fin){ivfGo(0);return}IVF.pl=!IVF.pl;if(IVF.pl)ivfSpeak();else{try{speechSynthesis.cancel()}catch(e){}}ivfUI()};
+ document.getElementById("ivfpv").onclick=function(){ivfGo(IVF.sc-1)};document.getElementById("ivfn").onclick=function(){ivfGo(IVF.sc+1)};
+ document.getElementById("ivfmu").onclick=function(){IVF.mute=!IVF.mute;this.textContent=IVF.mute?"🔇":"🔊";if(IVF.mute){try{speechSynthesis.cancel()}catch(e){}IVF.spDone=1}else ivfSpeak()};
+ ivfSub();ivfUI();ivfSpeak();ivfMsg();IVF.raf=requestAnimationFrame(ivfTick)}
 function ioV(){var I=icInfo(IO.c),h='<section class="card"><div class="chr" style="justify-content:center">'+[[T("انتقال الإلكترونات","Electron transfer")],[T("البلورة 3D","3D crystal")],[T("الخصائص","Properties")],[T("أيونات متعددة الذرات","Polyatomic ions")]].map(function(t,i){return'<button class="chp" data-a="lg" data-v="iot|'+i+'" aria-pressed="'+(IO.tab===i)+'">'+(["⚡","🧊","🔨","🧩"][i])+' '+esc(t[0])+'</button>'}).join("")+'</div>';
 if(IO.tab===3){return h+'</section>'+ipV()}
-if(IO.tab===0){h+='<div class="chr">'+ICL.map(function(p,i){return'<button class="chp" data-a="lg" data-v="iom|'+i+'" aria-pressed="'+(i===IO.c)+'" dir="ltr">'+icInfo(i).f+'</button>'}).join("")+'</div><p style="text-align:center;margin:4px 0"><b>'+esc(T(INM[I.X][1]+" ال"+IMT[I.M][1],IMT[I.M][2]+" "+INM[I.X][2]))+'</b> · <span dir="ltr">'+I.f+'</span></p>';
+if(IO.tab===0){h+='<div class="row" style="justify-content:center;margin:2px 0 6px"><button class="cta" style="width:auto" data-a="lg" data-v="iof|go">'+T("🎬 شاهد الفيلم: تكوين الأيونات خطوة خطوة","🎬 Watch the film: how ions form, step by step")+'</button></div><div class="chr">'+ICL.map(function(p,i){return'<button class="chp" data-a="lg" data-v="iom|'+i+'" aria-pressed="'+(i===IO.c)+'" dir="ltr">'+icInfo(i).f+'</button>'}).join("")+'</div><p style="text-align:center;margin:4px 0"><b>'+esc(T(INM[I.X][1]+" ال"+IMT[I.M][1],IMT[I.M][2]+" "+INM[I.X][2]))+'</b> · <span dir="ltr">'+I.f+'</span></p>';
  h+='<div class="chr" style="justify-content:center">'+[T("الذرات","Atoms"),T("الانتقال","Transfer"),T("الأيونات","Ions"),T("الصيغة","Formula")].map(function(t,i){return'<button class="chp" data-a="lg" data-v="ios|'+i+'" aria-pressed="'+(IO.st===i)+'">'+(i+1)+' · '+esc(t)+'</button>'}).join("")+'</div>'+icDraw(I,IO.st)+'<p style="margin:8px 0;font-size:15px">'+icTxt(I,IO.st)+'</p><div class="row" style="justify-content:space-between"><button class="mini" data-a="lg" data-v="ios|'+Math.max(0,IO.st-1)+'"'+(IO.st===0?" disabled":"")+'>'+T("→ السابق","← Back")+'</button><button class="mini" data-a="lg" data-v="ios|'+Math.min(3,IO.st+1)+'"'+(IO.st===3?" disabled":"")+'>'+T("التالي ←","Next →")+'</button></div>'}
 else if(IO.tab===1){var L=ILAT[IO.lat];h+='<div class="chr" style="justify-content:center">'+Object.keys(ILAT).map(function(k){return'<button class="chp" data-a="lg" data-v="iol|'+k+'" aria-pressed="'+(k===IO.lat)+'" dir="ltr">'+k+'</button>'}).join("")+'</div><canvas id="ioc" class="m3c" style="height:300px" aria-label="'+esc(T("بلورة أيونية ثلاثية الأبعاد","3D ionic crystal"))+'"></canvas><div class="row" style="gap:6px;justify-content:center;margin:6px 0"><button class="mini" data-a="lg" data-v="iob|auto">'+(IO.auto?"⏸ ":"▶ ")+T("دوران","Rotate")+'</button><button class="mini" data-a="lg" data-v="iob|bond">'+(IO.bond?"✔ ":"")+T("خطوط الجذب","Attraction lines")+'</button><button class="mini" data-a="lg" data-v="iob|coord">'+(IO.coord?"✔ ":"")+T("عدد التناسق","Coordination")+'</button>'+(IO.lat==="NaCl"?'<button class="mini" data-a="lg" data-v="iob|layer">'+(IO.layer===1?"✔ ":"")+T("طبقة واحدة","One layer")+'</button><button class="mini" data-a="lg" data-v="iob|layer3">'+(IO.layer===3?"✔ ":"")+T("ثلاث طبقات","Three layers")+'</button>':"")+'</div><label style="display:flex;gap:8px;align-items:center;font-size:14px">'+T("تباعد الأيونات","Spread the ions")+'<input id="ioex" type="range" min="1" max="2" step="0.05" value="'+IO.xp+'" style="flex:1"></label><p style="margin:8px 0;font-size:15px"><b>'+esc(T(L.ar,L.en))+'</b>: '+esc(T(L.ex[0],L.ex[1]))+(IO.layer===3?" <b>"+T("في الطبقات الثلاث ينجذب كل أيون إلى جيرانه من الأعلى والأسفل (الخطوط البرتقالية) ومن الجوانب (الخطوط الرمادية)، فتتماسك الشبكة في الاتجاهات الثلاثة.","Across the three layers each ion is pulled by neighbours above and below (orange lines) and beside it (grey lines), so the lattice holds together in all three directions.")+"</b>":"")+(IO.coord?" <b>"+T("عدد التناسق = ","Coordination number = ")+L.cn+"</b> "+T("(ظهر الأيون المركزي بإطار أصفر وجيرانه مرقّمة؛ بقية الأيونات باهتة).","(the central ion has a yellow ring and its neighbours are numbered; the rest are faded).")+(IO.lat==="NaCl"?" "+T("الجيران الستة: أمام وخلف ويمين ويسار وأعلى وأسفل.","The six neighbours: front, back, left, right, above and below."):""):"")+'</p><p class="note" style="font-size:13px">'+T("البلورة الحقيقية تضم عددًا هائلًا من الأيونات يمتد في الاتجاهات الثلاثة؛ المعروض جزء صغير منها. أحجام الأيونات متناسبة تقريبًا مع أنصاف أقطارها.","A real crystal contains an enormous number of ions repeating in all three directions; this is a small piece. Ion sizes are roughly proportional to their radii.")+'</p>'}
 else{h+=ioBrit()+'<div class="row" style="gap:8px;justify-content:center"><button class="cta" style="width:auto" data-a="lg" data-v="ioh">'+T("🔨 اضرب بالمطرقة","🔨 Hit with the hammer")+'</button><button class="ghost" data-a="lg" data-v="ior">'+T("↩ أعد","↩ Reset")+'</button></div><div style="margin:8px 0;font-size:15px"><p>'+T("<b>هشّة:</b> إزاحة طبقة واحدة تقابل شحنات متماثلة فتتنافر وتنكسر البلورة بدل أن تنزلق.","<b>Brittle:</b> shifting one layer puts like charges face to face, so they repel and the crystal breaks instead of sliding.")+'</p><p>'+T("<b>درجة انصهار مرتفعة:</b> الجذب الكهروستاتيكي بين الأيونات قوي؛ وكلما زادت الشحنة وصغر حجم الأيونات ازداد الجذب (مثلًا NaCl ينصهر عند ≈ 801°C بينما MgO عند ≈ 2850°C).","<b>High melting point:</b> the electrostatic attraction is strong; larger charges and smaller ions make it stronger (e.g. NaCl melts at ≈ 801 °C but MgO at ≈ 2850 °C).")+'</p><p>'+T("<b>التوصيل الكهربائي:</b> الصلب لا يوصل لأن الأيونات مثبّتة، أما المنصهر أو المحلول المائي فيوصل لأن الأيونات تتحرك.","<b>Conductivity:</b> solid does not conduct (ions are fixed); molten or dissolved does (ions can move).")+'</p></div>'}
@@ -3932,7 +4091,7 @@ q.o=shuf(q.o);q.done=0;q.pick=null;return q}
 function ioQV(){var Z=IO.q;if(Z.fin)return'<section class="card"><h3>🏁 '+Z.ok+' / 8</h3><button class="cta" data-a="lg" data-v="ioq">'+T("مرة أخرى","Again")+'</button><button class="ghost" style="margin-top:8px" data-a="lg" data-v="iox">'+T("إغلاق","Close")+'</button></section>';
 var q=Z.cur;return'<section class="card"><small>'+(Z.n+1)+' / 8</small><p class="lzs" style="margin:2px 0 8px">'+esc(q.txt)+'</p>'+q.o.map(function(o,i){return'<button class="opt'+(q.done?(o.ok?" ok":q.pick===i?" no":""):"")+'" data-a="lg" data-v="ioo|'+i+'"'+(q.done?" disabled":"")+' dir="auto">'+esc(o.t)+'</button>'}).join("")+(q.done?'<p class="fb '+(q.o[q.pick].ok?"ok":"no")+'">'+esc(q.ex)+'</p><button class="cta" data-a="lg" data-v="ion">'+(Z.n+1>=8?T("النتيجة","Result"):T("التالي ←","Next →"))+'</button>':"")+'</section>'}
 function ioDo(c,a){
-if(c.indexOf("iop")===0)return ipDo(c,a);
+if(c.indexOf("iop")===0)return ipDo(c,a);if(c==="iof"){ivfStart();return}
 if(c==="iot"){IO.tab=+a;render()}
 else if(c==="iom"){IO.c=+a;IO.st=0;render()}
 else if(c==="ios"){IO.st=+a;render()}
