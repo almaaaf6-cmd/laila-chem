@@ -111,6 +111,21 @@ service cloud.firestore {
       allow read: if true;
       allow create, update, delete: if teacher();
     }
+    // لوحة المتصدّرين: كل طالب يكتب سطره فقط (اسم مختصر ونقاط)، ويقرؤها أي حساب مسجَّل غير مجهول
+    match /chemBoard/{id} {
+      allow read: if signedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      allow create, update: if chemActive(id)
+        && request.resource.data.keys().hasOnly(['n', 'g', 'c', 't', 'x', 'l', 's', 'at'])
+        && request.resource.data.keys().hasAll(['n', 'g', 'c', 'x', 'l', 's', 'at'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 40
+        && request.resource.data.g in ['1', '2', '3']
+        && request.resource.data.c is string && request.resource.data.c.size() <= 35
+        && request.resource.data.x is int && request.resource.data.x >= 0
+        && request.resource.data.l is int
+        && request.resource.data.s is int;
+      allow delete: if owner(id) || teacher();
+    }
     // طلب معلم جديد: يكتبه صاحب الحساب وتوافق عليه المالكة
     match /chemTeacherReq/{id} {
       allow create: if owner(id)
