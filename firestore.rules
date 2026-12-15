@@ -215,6 +215,21 @@ service cloud.firestore {
       }
     }
 
+    // ===== سجل الدخول وآخر ظهور: كل مستخدم يكتب سطره، وتقرؤه المالكة وحدها =====
+    match /chemSeen/{id} {
+      allow read: if teacher();
+      allow create, update: if owner(id)
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.keys().hasOnly(['r', 'n', 'g', 'c', 'f', 'l'])
+        && request.resource.data.keys().hasAll(['r', 'n', 'c', 'f', 'l'])
+        && request.resource.data.r in ['s', 't']
+        && request.resource.data.n is string && request.resource.data.n.size() <= 60
+        && request.resource.data.c is int && request.resource.data.c >= 0 && request.resource.data.c < 1000000
+        && request.resource.data.f is int
+        && request.resource.data.l is int;
+      allow delete: if teacher();
+    }
+
     // ===== الدعم: رسائل الطالب/المعلم والرد عليها من المالكة =====
     match /chemSupport/{uid} {
       allow get: if owner(uid) || teacher();
