@@ -654,14 +654,15 @@ function pool(c,h,l){return ITEMS.filter(function(x){return x.c===c&&(h==null||x
 function spool(s){return ITEMS.filter(function(x){return x.sk===s})}
 function isDue(x){var r=S.it[x.k];return !!r&&r.due<=day()}
 function isMast(x){var r=S.it[x.k];return !!r&&r.b>=2}
-function stat(L){var m=0,d=0,f=0;L.forEach(function(x){var r=S.it[x.k];if(r){if(r.b>=2)m++;if(r.due<=day())d++;if(r.fl)f++}});return{n:L.length,m:m,d:d,f:f}}
+function stat(L){var m=0,d=0,f=0,u=0,h=0;L.forEach(function(x){var r=S.it[x.k];if(r){if(r.b>=2){m++;if(r.va>1){if(r.v>=2)u++;else h++}}if(r.due<=day())d++;if(r.fl)f++}});return{n:L.length,m:m,d:d,f:f,u:u,h:h}}
 function order(L){var td=day(),du=[],nw=[],rs=[];
 L.forEach(function(x){var r=S.it[x.k];if(!r)nw.push(x);else if(r.due<=td)du.push(x);else rs.push(x)});
 du=shuf(du).sort(function(a,b){var p=S.it[a.k].due,q=S.it[b.k].due;return p<q?-1:p>q?1:0});
 rs=shuf(rs).sort(function(a,b){return S.it[a.k].b-S.it[b.k].b});
 return du.concat(shuf(nw),rs)}
-function sched(it,ok,x){var r=S.it[it.k]||{b:0,due:day(),n:0,c:0,x:{},fl:0};r.n++;
-if(ok){r.c++;r.b=Math.min(5,r.b+1);r.fl=0;r.due=addD(IV[r.b])}
+function sched(it,ok,x,m){var r0=S.it[it.k],r=r0||{b:0,due:day(),n:0,c:0,x:{},fl:0};r.n++;
+if(m&&m.sg){if(r.v===undefined){r.v=0;r.sg=[];if(r0)r.lg=1}r.va=m.va}
+if(ok){r.c++;var nb=Math.min(5,r.b+1);if(m&&m.sg){if(r.sg.indexOf(m.sg)<0&&r.sg.length<8){r.sg.push(m.sg);r.v++}if(m.va>1&&!r.lg&&r.v<2&&nb>=2)nb=1}r.b=nb;r.fl=0;r.due=addD(IV[r.b])}
 else{if(r.b>=2)r.fl=1;r.b=Math.max(0,r.b-2);if(x)r.x[x]=(r.x[x]||0)+1;r.due=day()}
 S.it[it.k]=r}
 function allDue(){return ITEMS.filter(isDue).sort(function(a,b){var p=S.it[a.k].due,q=S.it[b.k].due;return p<q?-1:p>q?1:0})}
@@ -1569,14 +1570,15 @@ function plDo(v){var q=v.split("|"),k=plFlags();if(q[0]==="deep"){k.deep=1;save(
 /* ===== بطاقة نسبة التقدم للطالب ===== */
 function pgPct(L){var t=stat(L);return t.n?Math.round(t.m/t.n*100):0}
 function pgLbl(v){return v>=85?T("متقن 🏆","Mastered 🏆"):v>=65?T("مستوى جيد جدًا 🌟","Very good 🌟"):v>=35?T("في تقدّم 📈","Progressing 📈"):T("في البداية 🌱","Getting started 🌱")}
-function pgCard(){try{var all=pgPct(ITEMS),h='<section class="card"><h3>📈 '+T("نسبة تقدّمي","My progress")+'</h3><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:32px">'+all+'%</b><span>'+pgLbl(all)+'</span></div><div class="bar" style="margin:6px 0 10px"><i style="width:'+all+'%"></i></div>';var tn=0,tc_=0;Object.keys(S.it).forEach(function(k){tn+=S.it[k].n||0;tc_+=S.it[k].c||0});h+='<div class="row" style="justify-content:space-around;text-align:center;margin:4px 0 12px"><div><b style="font-size:20px">'+tn+'</b><br><small>'+T("إجابة مسجلة","answers")+'</small></div><div><b style="font-size:20px">'+tc_+'</b><br><small>'+T("إجابة صحيحة","correct")+'</small></div><div><b style="font-size:20px">'+(tn?Math.round(tc_/tn*100)+"%":"—")+'</b><br><small>'+T("دقة الإجابات","accuracy")+'</small></div></div>';
+function pgUn(){var t=stat(ITEMS);if(!(t.u+t.h))return"";return'<div style="font-size:13px;margin:0 0 10px;line-height:1.8"><span class="chip">🧠 '+T("إتقان بفهم: ","Understood: ")+t.u+'</span> <span class="chip">📝 '+T("إتقان بحفظ: ","Memorized: ")+t.h+'</span><br><small style="color:var(--mu)">'+T("«بفهم» أي أجبتَ صحيحًا عن صياغتين مختلفتين. «بحفظ» أي صياغة واحدة حتى الآن؛ أجب عن صياغة أخرى لتتحول إلى فهم.","\"Understood\" = right on two different wordings. \"Memorized\" = one wording so far; answer another wording to turn it into understanding.")+"</small></div>"}
+function pgCard(){try{var all=pgPct(ITEMS),h='<section class="card"><h3>📈 '+T("نسبة تقدّمي","My progress")+'</h3><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:32px">'+all+'%</b><span>'+pgLbl(all)+'</span></div><div class="bar" style="margin:6px 0 10px"><i style="width:'+all+'%"></i></div>'+pgUn();var tn=0,tc_=0;Object.keys(S.it).forEach(function(k){tn+=S.it[k].n||0;tc_+=S.it[k].c||0});h+='<div class="row" style="justify-content:space-around;text-align:center;margin:4px 0 12px"><div><b style="font-size:20px">'+tn+'</b><br><small>'+T("إجابة مسجلة","answers")+'</small></div><div><b style="font-size:20px">'+tc_+'</b><br><small>'+T("إجابة صحيحة","correct")+'</small></div><div><b style="font-size:20px">'+(tn?Math.round(tc_/tn*100)+"%":"—")+'</b><br><small>'+T("دقة الإجابات","accuracy")+'</small></div></div>';
 C.forEach(function(c,i){var v=pgPct(pool(i)),st_=stat(pool(i));h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px"><span>'+esc(cn(i))+'</span><b>'+(st_.n&&!pool(i).some(function(x){return S.it[x.k]})?T("لم تُختبر","Not tested"):(v>=85?"🟢 ":v<35?"🔴 ":"🟡 ")+v+'%')+'</b></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 function ac(L){var n=0,c=0;L.forEach(function(x){var r=S.it[x.k];if(r){n+=r.n;c+=r.c}});return{n:n,c:c}}
 h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills")+'</h4>';
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-18 05:00";
+var BLD="2026-12-18 06:00";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
@@ -3019,13 +3021,15 @@ var st=o.st(p),y=o.y(p),m=(en&&q.e&&q.e.m?q.e.m:q.m)||"";
 return{ty:"q",bank:1,s:en?st[1]:st[0],y:en?y[1]:y[0],m:m,opts:shuf([a].concat(ws)).map(function(x){return{x:x,ok:x===a}}),corr:a}}
 window.__T={NMO:NMO,F:F,FAMID:FAMID,mkFam:mkFam,numsOf:numsOf,pnum:pnum,D:D};
 /* ===== end families ===== */
-function mk(it){var r=S.it[it.k],n=r?r.n:0;
+function sgOf(m){var t=String((m.ty||"")+"|"+(m.vi==null?"":m.vi)+"|"+(m.corr==null?"":m.corr)),h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return(h>>>0).toString(36)}
+function mk(it){var r=S.it[it.k],m,t=0;do{m=mk0(it,t);if(!m||!m.corr)break;m.sg=sgOf(m);t++}while(r&&r.sg&&r.sg.indexOf(m.sg)>=0&&t<6);if(m&&m.sg){m.va=(it.t==="q"&&!FAMID[it.d.i]&&!(it.d.p&&it.d.p.length))?1:2}return m}
+function mk0(it,sh){var r=S.it[it.k],n=(r?r.n:0)+(sh||0);
 if(it.t==="g")return mkG(it,n);
 if(it.t==="q"&&FAMID[it.d.i]){var fq=mkFam(it,n);if(fq)return fq}
 if(it.t==="q"){var q=it.d,V=[{s:q.s,o:q.o,a:q.a,y:q.y}].concat(q.p||[]),v=V[n%V.length],ord=[0,1,2,3];if(!q.f)ord=shuf(ord);
-var E=isEn()&&q.e?q.e:null;if(E)return{ty:"q",bank:0,s:E.s,y:E.y,m:E.m||"",opts:ord.map(function(j){return{x:E.o[j],ok:j===q.a}}),corr:E.o[q.a]};
+var E=isEn()&&q.e?q.e:null;if(E)return{ty:"q",vi:n%V.length,bank:0,s:E.s,y:E.y,m:E.m||"",opts:ord.map(function(j){return{x:E.o[j],ok:j===q.a}}),corr:E.o[q.a]};
 var EQ=(v===V[0]&&q.e&&q.e.o&&q.e.o.length===4)?{s:q.e.s,o:ord.map(function(j){return q.e.o[j]})}:null;
-return{ty:"q",bank:1,s:v.s,y:v.y,m:q.m,eq:EQ,opts:ord.map(function(j){return{x:v.o[j],ok:j===v.a}}),corr:v.o[v.a]}}
+return{ty:"q",vi:n%V.length,bank:1,s:v.s,y:v.y,m:q.m,eq:EQ,opts:ord.map(function(j){return{x:v.o[j],ok:j===v.a}}),corr:v.o[v.a]}}
 var t=it.d,en=isEn(),ty=(en?["e2a","a2e","ls"]:["a2e","e2a","ls"])[n%3];if(ty==="ls"&&!window.speechSynthesis)ty=en?"e2a":"a2e";
 var same=ITEMS.filter(function(x){return x.t==="t"&&x.c===it.c&&x.h===it.h&&x.k!==it.k}),cf=Object.keys((r&&r.x)||{}).map(function(e){return BY["t:"+e]}).filter(function(x){return x&&x.k!==it.k&&x.h===it.h}),
 ds=cf.concat(shuf(same.filter(function(x){return cf.indexOf(x)<0})));
@@ -3118,7 +3122,7 @@ if(bet===undefined&&P.i>0&&Math.random()<.35){P.pj=j;bs.forEach(function(b,x){b.
 bs.forEach(function(b,x){b.disabled=true;if(m.opts[x].ok)b.classList.add("ok");else if(x===j)b.classList.add("no")});
 dq();S.q.a++;var base=it.t==="t"?10:15,fb,mu,sp=spBtn(m),bkd=m.ty==="q"&&m.bank&&isEn()?' dir="rtl"':'';
 var pair=m.ty==="q"?"":'<span class="ar">'+esc(m.t.ar)+'</span> = <span class="en">'+esc(m.t.en)+'</span>';
-if(ok){P.c++;P.k++;P.best=Math.max(P.best,P.k);mu=P.k>=6?3:P.k>=3?2:1;var g=base*mu;P.xp+=g;S.xp+=g;if(P.k>=3)S.q.c=1;snd(660,.12);setTimeout(function(){snd(880,.15)},110);vib(20);var lucky=bet===0;sched(it,!lucky);if(lucky)P.wrong.push(it.k);var bn=betFx(bet,true);
+if(ok){P.c++;P.k++;P.best=Math.max(P.best,P.k);mu=P.k>=6?3:P.k>=3?2:1;var g=base*mu;P.xp+=g;S.xp+=g;if(P.k>=3)S.q.c=1;snd(660,.12);setTimeout(function(){snd(880,.15)},110);vib(20);var lucky=bet===0;sched(it,!lucky,0,m);if(lucky)P.wrong.push(it.k);var bn=betFx(bet,true);
 fb='<div class="fb ok"><b>'+T("صحيح! +"+g+" نقطة"+(mu>1?" (×"+mu+")":""),"Correct! +"+g+" XP"+(mu>1?" (×"+mu+")":""))+'</b><br>'+(m.ty==="q"?'<span'+bkd+'>'+bd(m.y)+'</span>':pair)+sp+bn+'</div>'}
 else{P.k=0;var bn=betFx(bet,false);P.wrong.push(it.k);snd(220,.25);vib(60);sched(it,false,m.ty==="q"?"":o.en);
 fb='<div class="fb no"><b>'+T("الإجابة الصحيحة:","Correct answer:")+'</b> '+(m.ty==="q"?'<span'+bkd+'>'+bd(m.corr)+'<br>'+bd(m.y)+(m.m?'<small>'+T("خطأ شائع في هذا السؤال: ","Common mistake: ")+esc(m.m)+'</small>':'')+'</span>':pair)+sp+'<small>'+T("سيعود هذا العنصر في مراجعة اليوم.","This item will come back in today's review.")+'</small>'+bn+'</div>'}
@@ -3137,7 +3141,7 @@ h+='<p class="note" style="margin:6px 0">'+(P.wrong.length?T("عاد "+P.wrong.l
 h+='<div id="rw"></div>'+(S.q.r>=3?'<p class="note">'+T("أنجزت "+S.q.r+" جولات اليوم. استراحة قصيرة تثبّت المعلومات، ثم عُد متى شئت.","You have finished "+S.q.r+" rounds today. A short break helps memory; come back whenever you like.")+'</p>':'')+'<div class="row"><button class="cta" style="width:auto" data-a="again">'+T("جولة أخرى","Another round")+'</button><button class="mini" style="padding:13px 20px;font-size:16px" data-a="quit">'+T("الرئيسية","Home")+'</button></div></div>';
 $("play").innerHTML=h;if(st>=2)conf();snd(523,.12);setTimeout(function(){snd(784,.2)},130)}
 function finishExam(){if(!P||!P.ex||P.done)return;P.done=1;clearInterval(TM);dq();var sc=0,ans_=0,bad=[],per={},pc={};
-P.items.forEach(function(it,i){var m=P.ms[i],s=P.sel[i],ok=m&&s!=null&&m.opts[s].ok;if(m&&s!=null){ans_++;sched(it,!!ok)}
+P.items.forEach(function(it,i){var m=P.ms[i],s=P.sel[i],ok=m&&s!=null&&m.opts[s].ok;if(m&&s!=null){ans_++;sched(it,!!ok,0,m)}
 var key=it.t==="q"?cn(it.c):T("مهارات","Skills");per[key]=per[key]||[0,0];per[key][1]++;var pk=it.t==="q"?it.c:"s";pc[pk]=pc[pk]||[0,0];pc[pk][1]++;if(ok){sc++;per[key][0]++;pc[pk][0]++}else bad.push({it:it,m:m,s:s})});
 var acc=sc/P.n,st=acc>=.9?3:acc>=.7?2:acc>=.4?1:0,g=st*5,xg=sc*10+5;S.xp+=xg;S.gems+=g;S.q.a+=ans_;S.q.r++;if(st>=2)S.q.s=1;touch();
 S.ex=(S.ex||[]).concat([{d:day(),s:sc,n:P.n,p:pc,w:bad.filter(function(b){return b.it.t==="q"&&b.s!=null}).slice(0,5).map(function(b){return b.it.k.slice(2)})}]).slice(-20);save();
