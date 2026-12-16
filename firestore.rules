@@ -225,7 +225,8 @@ service cloud.firestore {
       allow read: if teacher();
       allow create, update: if owner(id)
         && request.auth.token.firebase.sign_in_provider != 'anonymous'
-        && request.resource.data.keys().hasOnly(['r', 'n', 'g', 'c', 'f', 'l'])
+        && request.resource.data.keys().hasOnly(['r', 'n', 'g', 'c', 'f', 'l', 'cn'])
+        && (!('cn' in request.resource.data) || (request.resource.data.cn is string && request.resource.data.cn.size() <= 3))
         && request.resource.data.keys().hasAll(['r', 'n', 'c', 'f', 'l'])
         && request.resource.data.r in ['s', 't']
         && request.resource.data.n is string && request.resource.data.n.size() <= 60
