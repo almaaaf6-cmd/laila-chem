@@ -1364,8 +1364,11 @@ function ladDo(v){if(v==="go"){LD.a=[];LD.sc=[];LD.on=1;render();return}
 var m=/^a(\d)$/.exec(v);if(!m||!LD.on)return;var n=LD.a.length,q=LAD[Math.floor(n/2)][2][n%2];LD.a.push(+m[1]);LD.sc.push(+m[1]===q[3]?1:0);
 if(LD.a.length===14){var r=[];for(var i=0;i<7;i++)r.push(LD.sc[2*i]+LD.sc[2*i+1]);var first=!S.ld;S.ld={d:day(),r:r,f:(S.ld&&S.ld.f)||r};if(first)S.xp+=20;LD.on=0;save()}render()}
 /* ===== خطتي: مسار يومي يوجّه الطالب بين الأقسام ===== */
+var LADFD={2:["3,2,0","chg"],3:["3,0,2","ion"],4:["3,0,2","cov"],5:["3,0,2","enr"]};
 function plFlags(){if(!S.pl||S.pl.d!==day())S.pl={d:day(),k:{}};return S.pl.k}
 function plSteps(){var Q=S.q,ci=S.course,rc=recCh(ci),ad=allDue(),el=errList(),wk=weak(),k=plFlags(),st=[];
+var lf=S.ld&&S.ld.r?ladRes(S.ld.r):-1;
+if(lf>=0){var lm=LADFD[lf]||["-","-"];st.push({i:"🪜",t:T("ابدأ من الدرجة ","Start at rung ")+(lf+1)+": "+T(LAD[lf][0],LAD[lf][1]),d:lm[0]!=="-"?T("افتح شرح الأساس بعمق ثم أكمل","Open the deep foundation, then continue"):T("راجع الدرس ثم أعد سلّم الفهم","Review the lesson, then retake the Ladder"),a:"pl",v:"lad|"+lm[0]+"|"+lm[1],ok:!!k.lad})}
 if(!S.ld)st.push({i:"🪜",t:T("اختبر نفسك في سلّم الفهم","Take the Understanding Ladder"),d:T("14 سؤالًا قصيرًا تكشف من أين تبدأ","14 short questions show where to start"),a:"pl",v:"tab|lad",ok:0});
 if(ad.length||Q.v)st.push({i:"🔁",t:T("مراجعة اليوم","Today's review"),d:ad.length?T(ad.length+" عنصرًا مستحقًا","Items due: "+ad.length):T("أنجزتَها ✓","Done"),a:"rev",v:"",ok:!ad.length&&Q.v>0||!ad.length});
 st.push({i:"📖",t:T("اقرأ درس: ","Read the lesson: ")+chT(ci,rc),d:T("افهم الفكرة قبل التدريب","Understand the idea before practice"),a:"pl",v:"lsn|ls",ok:!!k.lsn});
@@ -1380,7 +1383,7 @@ var h='<h2>🎯 '+T("خطتي اليوم","My plan today")+'</h2>'+segs()+'<sect
 st.forEach(function(x,i){h+='<div class="q"><div class="t">'+(x.ok?'✅':(x===nx?'👉':'⬜'))+' '+x.i+' '+esc(x.t)+'<small>'+esc(x.d)+'</small></div><button class="mini" '+plAttr(x)+'>'+(x.ok?T("مرة أخرى","Again"):T("ابدأ","Start"))+'</button></div>'});
 return h+'</section>'}
 function plAttr(x){return x.raw?'data-a="'+x.a+'"':'data-a="'+x.a+'" data-v="'+x.v+'"'}
-function plDo(v){var q=v.split("|"),k=plFlags();if(q[0]==="lsn")k.lsn=1;if(q[0]==="lab")k.lab=1;save();tab=q[1];render();window.scrollTo(0,0)}
+function plDo(v){var q=v.split("|"),k=plFlags();if(q[0]==="lad"){k.lad=1;save();if(q[1]!=="-"&&FND[q[1]]){render();fdoDo("open|"+q[1]+"|"+q[2]);return}tab="ls";render();window.scrollTo(0,0);return}if(q[0]==="lsn")k.lsn=1;if(q[0]==="lab")k.lab=1;save();tab=q[1];render();window.scrollTo(0,0)}
 /* ===== بطاقة نسبة التقدم للطالب ===== */
 function pgPct(L){var t=stat(L);return t.n?Math.round(t.m/t.n*100):0}
 function pgLbl(v){return v>=85?T("متقن 🏆","Mastered 🏆"):v>=65?T("مستوى جيد جدًا 🌟","Very good 🌟"):v>=35?T("في تقدّم 📈","Progressing 📈"):T("في البداية 🌱","Getting started 🌱")}
@@ -1391,7 +1394,7 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-18 00:00";
+var BLD="2026-12-18 01:00";
 (function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="([0-9: -]+)"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
