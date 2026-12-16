@@ -230,6 +230,25 @@ service cloud.firestore {
       allow delete: if teacher();
     }
 
+    // ===== جلسات الاستخدام وأثر المنصة: لقطة تقدم لكل جلسة، تكتبها المستخدم وتقرؤها المالكة وحدها =====
+    match /chemSess/{id} {
+      allow read: if teacher();
+      allow create, update: if signedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.u == request.auth.uid
+        && id.matches(request.auth.uid + '_.*')
+        && request.resource.data.keys().hasOnly(['u', 'r', 'n', 'g', 's', 'l', 'm', 'b', 'e', 'v'])
+        && request.resource.data.keys().hasAll(['u', 'r', 's', 'l', 'm', 'b', 'e', 'v'])
+        && request.resource.data.r in ['s', 't']
+        && request.resource.data.s is int
+        && request.resource.data.l is int
+        && request.resource.data.m is int && request.resource.data.m >= 0 && request.resource.data.m < 100000
+        && request.resource.data.b is list && request.resource.data.b.size() == 5
+        && request.resource.data.e is list && request.resource.data.e.size() == 5
+        && request.resource.data.v is list && request.resource.data.v.size() == 4;
+      allow delete: if teacher();
+    }
+
     // ===== الدعم: رسائل الطالب/المعلم والرد عليها من المالكة =====
     match /chemSupport/{uid} {
       allow get: if owner(uid) || teacher();
