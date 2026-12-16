@@ -249,6 +249,13 @@ service cloud.firestore {
       allow delete: if teacher();
     }
 
+    // ===== إعلان المسابقة (شريط أسفل شاشة الطلاب): المالكة تكتب والمسجَّلون يقرؤون =====
+    match /chemAnn/{id} {
+      allow read: if signedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      allow write: if teacher();
+    }
+
     // ===== الدعم: رسائل الطالب/المعلم والرد عليها من المالكة =====
     match /chemSupport/{uid} {
       allow get: if owner(uid) || teacher();
