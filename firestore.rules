@@ -168,10 +168,15 @@ service cloud.firestore {
       allow delete: if teacher() || mine(resource.data);
       allow update: if teacher() || mine(resource.data)
         || (owner(id)
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['teacherId'])
-            && resource.data.get('teacherId', '') in ['', '-']
-            && request.resource.data.teacherId is string
-            && exists(/databases/$(database)/documents/chemTeacherPub/$(request.resource.data.teacherId)));
+            && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['teacherId'])
+                && resource.data.get('teacherId', '') in ['', '-']
+                && request.resource.data.teacherId is string
+                && exists(/databases/$(database)/documents/chemTeacherPub/$(request.resource.data.teacherId)))
+              || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['country', 'contactEmail'])
+                && request.resource.data.get('country', '') is string
+                && request.resource.data.get('country', '').size() <= 3
+                && request.resource.data.get('contactEmail', '') is string
+                && request.resource.data.get('contactEmail', '').size() <= 80)));
       match /progress/{itemId} {
         // المعلم يرى ملخص طلابه (current) فقط، والمالكة ترى الكل، والطالبة ترى الاثنين لحسابها
         allow read: if owner(id) || teacher()
