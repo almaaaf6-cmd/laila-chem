@@ -3052,8 +3052,8 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-21 19:00";
-(function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="2026-12-21 19:00"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
+var BLD="2026-12-21 20:00";
+(function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="2026-12-21 20:00"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
 window.addEventListener("storage",function(e){if(e.key===K2||e.key===null)tabSync()});
@@ -7164,7 +7164,7 @@ function ecQn(hd){var r=function(n){return Math.floor(Math.random()*n)},ks=Objec
 function ecQV(){var Z=EC.q;if(Z.fin)return'<section class="card"><h3>🏁 '+Z.ok+' / 8</h3><button class="cta" data-a="lg" data-v="ecxq|'+(Z.hard?1:0)+'">'+T("مرة أخرى","Again")+'</button><button class="ghost" style="margin-top:8px" data-a="lg" data-v="ecxx">'+T("إغلاق","Close")+'</button></section>';
  var q=Z.cur;return'<section class="card"><small>'+(Z.n+1)+' / 8</small><p class="lzs" style="margin:2px 0 8px">'+esc(q.txt)+'</p>'+q.o.map(function(o,i){return'<button class="opt'+(q.done?(o.ok?" ok":q.pick===i?" no":""):"")+'" data-a="lg" data-v="ecxo|'+i+'"'+(q.done?" disabled":"")+' dir="auto">'+esc(o.t)+'</button>'}).join("")+(q.done?'<p class="fb '+(q.o[q.pick].ok?"ok":"no")+'">'+esc(q.ex)+'</p><button class="cta" data-a="lg" data-v="ecxn">'+(Z.n+1>=8?T("النتيجة","Result"):T("التالي ←","Next →"))+'</button>':"")+'</section>'}
 /* ===== تحدّي المهندس الكيميائي: شخّص عطل الخلية الجلفانية ===== */
-var EN={c:null,qs:null,n:0,ok:0,fin:0,fx:0,pick:null};
+var ENG={c:null,qs:null,n:0,ok:0,fin:0,fx:0,pick:null};
 var ENL={Mg:"#e8f3f7",Al:"#e8f3f7",Zn:"#e8f3f7",Fe:"#d9edd2",Cu:"#69aeea",Ag:"#ecf3f8"};
 function enL(s){return"\u2066"+s+"\u2069"}
 function enV(v){return(v<0?"−":"")+Math.abs(v).toFixed(2)+" V"}
@@ -7235,11 +7235,11 @@ function enQs(c){var r=function(n){return Math.floor(Math.random()*n)},out=[],nA
 function enSel(){var ks=Object.keys(ECM),h='<section class="card" style="padding:8px">';
  ["L","R"].forEach(function(sd){h+='<div class="chr" style="justify-content:center;align-items:center"><small>'+(sd==="L"?T("القطب الأيسر","Left electrode"):T("القطب الأيمن","Right electrode"))+'</small>'+ks.map(function(k){return'<button class="chp" data-a="lg" data-v="ecxs|'+sd+'|'+k+'" aria-pressed="'+(EC[sd]===k)+'" dir="ltr">'+k+'</button>'}).join("")+'</div>'});
  return h+'</section>'}
-function enView(){var Z=EN;
+function enView(){var Z=ENG;
  if(EC.L===EC.R)return enSel()+'<section class="card"><p class="note">'+T("اختر فلزّين مختلفين للقطبين لتبدأ الخلية بالعمل.","Choose two different metals for the electrodes.")+'</p></section>';
  if(Z.c&&Z.key!==EC.L+EC.R)Z.c=null;
  return enSel()+enView2()}
-function enView2(){var Z=EN,c=Z.c;
+function enView2(){var Z=ENG,c=Z.c;
  if(!c)return'<section class="card" style="text-align:start;border:2px solid #f59e0b"><h3 style="margin:0 0 6px">🛠️ '+T("تحدّي المهندس الكيميائي","The Chemical Engineer Challenge")+'</h3><p style="margin:0 0 8px">'+T("وصلتك خلية جلفانية معطّلة والفولتميتر يقرأ صفرًا. أنت المهندس: سمِّ الأجزاء، واشرح وظائفها، وحدّد العطل، ثم أصلح الخلية وشاهد الجهد الحقيقي.","A broken galvanic cell reached you and the voltmeter reads zero. You are the engineer: name the parts, explain what they do, find the fault, then repair the cell and see the real voltage.")+'</p><div class="note" style="text-align:start;line-height:1.9">🔢 '+T("أجزاء مرقمة من 1 إلى 6","Parts numbered 1 to 6")+'<br>🔎 '+T("عطل أو عطلان مخفيّان في كل حالة","One or two hidden faults each time")+'<br>⚗️ '+T("خلية مختلفة في كل مرة من فلزات المختبر","A different cell each time, from the lab metals")+'</div><button class="cta" style="margin-top:10px" data-a="lg" data-v="ecxEs">▶ '+T("ابدأ التحدّي","Start the challenge")+'</button></section>';
  var n=Z.qs.length,h='<section class="card" style="padding:10px">'+enSvg(c,Z.fx)+'</section>';
  if(Z.fin){var fl=c.f.map(function(f){return f==="br"?T("القنطرة الملحية (6): إحدى ساقيها خارج المحلول","Salt bridge (6): one leg out of the solution"):T("سلك التوصيل ("+(c.wl==="L"?4:5)+"): غير موصول بالفولتميتر","Wire ("+(c.wl==="L"?4:5)+"): not connected to the voltmeter")}).map(function(x){return"• "+esc(x)}).join("<br>");
@@ -7247,12 +7247,12 @@ function enView2(){var Z=EN,c=Z.c;
  var q=Z.qs[Z.n];h+='<section class="card" style="text-align:start"><small>'+(Z.n+1)+' / '+n+'</small><p class="lzs" style="margin:2px 0 8px">'+esc(q.t)+'</p>'+q.o.map(function(o,i){return'<button class="opt'+(Z.pick!=null?(o.ok?" ok":Z.pick===i?" no":""):"")+'" data-a="lg" data-v="ecxEo|'+i+'"'+(Z.pick!=null?" disabled":"")+'>'+esc(o.t)+'</button>'}).join("");
  if(Z.pick!=null){var good=q.o[Z.pick].ok;h+='<p class="fb '+(good?"ok":"no")+'">'+(good?"✔ ":"✖ ")+esc(q.ex)+'</p><button class="cta" data-a="lg" data-v="ecxEn">'+(Z.n+1>=n?T("النتيجة","Result"):T("التالي ←","Next →"))+'</button>'}
  return h+'</section>'}
-function enDo(c,a){var Z=EN;
+function enDo(c,a){var Z=ENG;
  if(c==="ecxEs"){Z.c=enNew();Z.key=EC.L+EC.R;Z.qs=enQs(Z.c);Z.n=0;Z.ok=0;Z.fin=0;Z.fx=0;Z.pick=null;render()}
  else if(c==="ecxEo"){if(Z.pick!=null)return;Z.pick=+a;if(Z.qs[Z.n].o[Z.pick].ok){Z.ok++;lgXp(2);snd(784,.12)}else snd(300,.12);render()}
  else if(c==="ecxEn"){Z.n++;Z.pick=null;if(Z.n>=Z.qs.length){Z.fin=1;if(Z.ok>=Z.qs.length-2)lgXp(8)}render()}
  else if(c==="ecxEf"){Z.fx=1;render()}
- else if(c==="ecxEx"){EN.c=null;render()}}
+ else if(c==="ecxEx"){ENG.c=null;render()}}
 function ecDo(c,a,p){
  if(c.charAt(3)==="E")return enDo(c,a);
  if(c==="ecxt"){EC.tab=+a;EC.p=0;EC.run=1;EC.ps=[];EC.bub=[];render()}
