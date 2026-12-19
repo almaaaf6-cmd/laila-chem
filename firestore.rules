@@ -323,6 +323,50 @@ service cloud.firestore {
       }
     }
 
+    // ===== اختبارات المعلمة: اختبار بوقت محدد، وتسليم واحد لكل طالبة =====
+    // الاختبار: يكتبه المعلم صاحبه (tc = رقم حسابه) ويقرؤه أي حساب مسجَّل
+    match /chemExams/{id} {
+      allow read: if signedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      allow create: if chemTeacher()
+        && request.resource.data.tc == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ti', 'g', 'tc', 'op', 'cl', 'mins', 'n', 'src', 'at'])
+        && request.resource.data.keys().hasAll(['ti', 'g', 'tc', 'op', 'cl', 'mins', 'n', 'src'])
+        && request.resource.data.ti is string && request.resource.data.ti.size() <= 60
+        && request.resource.data.g in ['', '1', '2', '3']
+        && request.resource.data.src in ['b', 's', 'bs']
+        && request.resource.data.op is number && request.resource.data.cl is number
+        && request.resource.data.cl > request.resource.data.op
+        && request.resource.data.mins is number && request.resource.data.mins >= 3 && request.resource.data.mins <= 120
+        && request.resource.data.n is number && request.resource.data.n >= 3 && request.resource.data.n <= 40;
+      allow update: if false;
+      allow delete: if teacher() || (chemTeacher() && resource.data.tc == request.auth.uid);
+    }
+    // نتيجة الطالبة: تُنشأ مرة واحدة فقط (لا تعديل) داخل نافذة الوقت، وتقرؤها صاحبتها والمعلم
+    match /chemExamRes/{id} {
+      allow get: if teacher() || (signedIn() && id.matches('.*_' + request.auth.uid));
+      allow list: if teacher() || (chemTeacher() && resource.data.get('tc', '') == request.auth.uid);
+      allow create: if signedIn()
+        && chemActive(request.auth.uid)
+        && request.resource.data.u == request.auth.uid
+        && id == request.resource.data.x + '_' + request.auth.uid
+        && request.resource.data.keys().hasOnly(['x', 'u', 'n', 'g', 's', 'q', 'm', 'lv', 'at', 'tc'])
+        && request.resource.data.keys().hasAll(['x', 'u', 'n', 's', 'q', 'm', 'lv', 'at', 'tc'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 60
+        && request.resource.data.s is int && request.resource.data.q is int
+        && request.resource.data.s >= 0 && request.resource.data.s <= request.resource.data.q
+        && request.resource.data.q >= 1 && request.resource.data.q <= 40
+        && request.resource.data.m is int && request.resource.data.m >= 0
+        && request.resource.data.lv is int && request.resource.data.lv >= 0
+        && exists(/databases/$(database)/documents/chemExams/$(request.resource.data.x))
+        && request.resource.data.tc == get(/databases/$(database)/documents/chemExams/$(request.resource.data.x)).data.tc
+        && request.time.toMillis() >= get(/databases/$(database)/documents/chemExams/$(request.resource.data.x)).data.op
+        && request.time.toMillis() <= get(/databases/$(database)/documents/chemExams/$(request.resource.data.x)).data.cl
+             + get(/databases/$(database)/documents/chemExams/$(request.resource.data.x)).data.mins * 60000 + 180000;
+      allow update: if false;
+      allow delete: if teacher() || (chemTeacher() && resource.data.get('tc', '') == request.auth.uid);
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
