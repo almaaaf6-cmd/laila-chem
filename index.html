@@ -3068,8 +3068,8 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-22 05:00";
-(function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="2026-12-22 05:00"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
+var BLD="2026-12-22 06:00";
+(function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="2026-12-22 06:00"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
 window.addEventListener("storage",function(e){if(e.key===K2||e.key===null)tabSync()});
@@ -8709,8 +8709,13 @@ async function rgGo(){rgRead();var up=RG.mode==="up",v=RG.v,pw=$("rgp")?$("rgp")
  RG.busy=1;RG.msg="";render();
  try{await fbLoad();if(!FB.ok){rgMsg(T("الخدمة غير متاحة الآن. افتح رابط المنصة الرسمي وتأكد من الإنترنت.","Service unavailable. Open the official link and check your internet."));return}
   var au=FB.m.au,fs=FB.m.fs,em=isE?v.n.trim().toLowerCase():rgMail(v.n);if(FB.auth.currentUser)await au.signOut(FB.auth);
-  if(up){var cr=await au.createUserWithEmailAndPassword(FB.auth,em,pw),u=cr.user;
-   await fs.setDoc(fs.doc(FB.db,"chemStudents",u.uid),{name:v.n,username:v.n,loginEmail:em,grade:v.g,className:"",disabled:false,createdAt:new Date().toISOString(),updatedAt:null,registrationType:"self",teacherId:(v.t&&v.t!=="-")?v.t:ADM});
+  if(up){var cr;try{cr=await au.createUserWithEmailAndPassword(FB.auth,em,pw)}catch(e1){
+    if(String((e1&&e1.code)||"").indexOf("email-already")<0)throw e1;
+    var cr3=null;try{cr3=await au.signInWithEmailAndPassword(FB.auth,em,pw)}catch(e2){throw e1}
+    var d3=await fs.getDoc(fs.doc(FB.db,"chemStudents",cr3.user.uid));if(d3.exists()){try{await au.signOut(FB.auth)}catch(e3){}throw e1}
+    cr=cr3}
+   var u=cr.user;
+   try{await fs.setDoc(fs.doc(FB.db,"chemStudents",u.uid),{name:v.n,username:v.n,loginEmail:em,grade:v.g,className:"",disabled:false,createdAt:new Date().toISOString(),updatedAt:null,registrationType:"self",teacherId:(v.t&&v.t!=="-")?v.t:ADM})}catch(e4){try{await u.delete()}catch(e5){}throw e4}
    var emOk=1;try{await fs.setDoc(fs.doc(FB.db,"chemStudents",u.uid),{contactEmail:v.e},{merge:true})}catch(eM){emOk=0}try{await fs.setDoc(fs.doc(FB.db,"chemStudents",u.uid),{country:v.cn||"SA"},{merge:true});try{localStorage.setItem("_cn_"+u.uid,v.cn||"SA")}catch(eL){}}catch(eC){}rgReset();S.ac={u:u.uid,n:v.n,g:v.g,c:v.c,t:(v.t&&v.t!=="-")?v.t:ADM};S.name=v.n;save();await rgPush();rgMsg(T("تم إنشاء حسابك! تقدمك يُحفظ تلقائيًا.","Account created! Your progress is saved automatically.")+(emOk?"":T(" تعذّر حفظ بريدك، أخبر معلمك.",", but your email could not be saved. Tell your teacher.")))}
   else{var cr2=await au.signInWithEmailAndPassword(FB.auth,em,pw),u2=cr2.user,d=await fs.getDoc(fs.doc(FB.db,"chemStudents",u2.uid));
    if(!d.exists()){await au.signOut(FB.auth);rgMsg(T("لم أجد حسابًا بهذا الاسم. اضغط «حساب جديد».","No account with this name. Tap New account."));return}
