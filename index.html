@@ -3068,8 +3068,8 @@ h+='<h4 style="margin:12px 0 4px">'+T("إتقاني للمهارات","My skills
 SKL.forEach(function(k){var L=spool(k[0]),v=pgPct(L),a=ac(L);h+='<div style="margin:6px 0"><div class="row" style="justify-content:space-between;font-size:13px;align-items:center"><span>'+k[2]+' '+esc(k[1])+'</span><span class="chip" style="font-size:12px;'+(!a.n?'':v>=80&&a.n>=3?'color:var(--ok,#22c55e)':v<50?'color:var(--no,#ef4444)':'')+'">'+(a.n?v+'% · '+a.n:T("لم تُختبر","Not tried"))+'</span></div><div class="bar"><i style="width:'+v+'%"></i></div></div>'});
 var f=S.ld?ladRes(S.ld.r):-2;h+='<p style="font-size:13px;color:var(--mu);margin:8px 0 0">'+(f===-2?T("جرّب «سلّم الفهم» لتعرف من أين تبدأ.","Try the Understanding Ladder to see where to start."):f<0?T("🪜 أتقنتَ كل درجات سلّم الفهم.","🪜 You passed every ladder rung."):T("🪜 ابدأ من: ","🪜 Start at: ")+T(LAD[f][0],LAD[f][1]))+'</p><p style="font-size:12px;color:var(--mu);margin:4px 0 0">'+T("النتائج من تدريباتك وليست درجات مدرسية رسمية. النسبة = ما أتقنتَه من مجموع الأسئلة والمصطلحات.","Results come from your practice, not official school grades. Percent = items mastered out of all items.")+'</p></section>';return h}catch(e){errBar(e);return""}}
 /* ===== التحقق من أحدث نسخة: يمنع بقاء تبويب بنسخة قديمة ===== */
-var BLD="2026-12-22 13:00";
-(function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="2026-12-22 13:00"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
+var BLD="2026-12-22 14:00";
+(function(){try{if(location.protocol==="file:")return;var n=+(sessionStorage.getItem("lcRel")||0);if(n>=2)return;fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BLD="2026-12-22 14:00"/);if(m&&m[1]>BLD){sessionStorage.setItem("lcRel",String(n+1));location.replace(location.pathname+"?v="+encodeURIComponent(m[1]))}}).catch(function(){})}catch(e){}})();
 /* ===== مزامنة التبويبات: لا يعيد تبويب قديم مفتوح بياناتٍ مُسحت ===== */
 function tabSync(){try{var raw=localStorage.getItem(K2)||"";if(raw===LASTRAW)return;var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}var f=fresh(),n=(o&&o.v===2)?o:f;var ln=S.lang,sn=S.snd,rl=S.role;for(var k in S)delete S[k];for(var k2 in f)S[k2]=f[k2];if(o&&o.v===2)for(var k3 in o)S[k3]=o[k3];if(!o){S.lang=ln;S.snd=sn;S.role=rl}LASTRAW=raw;render()}catch(e){}}
 window.addEventListener("storage",function(e){if(e.key===K2||e.key===null)tabSync()});
@@ -4877,23 +4877,124 @@ g5:{n:"التحريك",pre:["p_diss"],
 final:[["أردت إذابة سكر في كوب ماء بأسرع وقت ممكن. أي الخيارات أنسب؟",["سكر مطحون مع ماء ساخن وتحريك","صحيح. الثلاثة تسرّع الذوبان."],["مكعبات سكر مع ماء بارد دون تحريك","هذا أبطأ الخيارات: سطح أقل، وحرارة أقل، ودون تجديد للمذيب."],["مكعبات سكر مع ماء ساخن دون تحريك","الحرارة تساعد، لكن المكعبات وغياب التحريك يبطئان الذوبان."],"g4"],
  ["أي المشروبين يحتفظ بغاز "+tuF("CO₂")+" أكثر؟",["مشروب غازي بارد في علبة مغلقة","صحيح. الضغط العالي والحرارة المنخفضة يزيدان ذائبية الغاز."],["مشروب غازي ساخن في علبة مفتوحة","الحرارة العالية والضغط المنخفض كلاهما يقلل ذائبية الغاز."],["لا فرق بينهما","للحرارة والضغط أثر كبير في ذائبية الغاز."],"g3"],
  ["أي العوامل التالية يغيّر كمية المذاب الصلب التي تذوب عند التشبع، لا السرعة فقط؟",["درجة الحرارة","صحيح. تغيّر حد الذائبية نفسه."],["مساحة السطح","تغيّر السرعة فقط."],["التحريك","يغيّر السرعة فقط."],"g2"]]}};
+/* ===== رسوم متحركة للمعلم الخاص (ثنائية وثلاثية الأبعاد بلا مكتبات) ===== */
+var TUA={id:0,pause:0,raf:0,rm:0};
+function tuRM(){try{return!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}}
+function tuCvH(key,w,h,par,ctl){return'<div class="tufw" style="margin:8px 0"><canvas data-tuf="'+key+'" data-tup="'+(par||"")+'" width="'+(w*2)+'" height="'+(h*2)+'" style="width:100%;max-width:'+Math.min(w+80,470)+'px;aspect-ratio:'+w+'/'+h+';display:block;margin:0 auto;border-radius:14px;background:#0f0e24;border:1px solid #3a3566" role="img" aria-label="رسم متحرك"></canvas>'+(ctl||"")+'<div class="chr" style="justify-content:center;margin-top:6px"><button class="mini" data-tu-p="1">⏯ '+T("إيقاف / تشغيل الحركة","Pause / play")+'</button></div></div>'}
+function tuVb(a){return'<div class="chr" style="justify-content:center;margin-top:6px">'+a.map(function(x){return'<button class="chp" data-tu-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
+function tuSl(){return'<div style="max-width:430px;margin:8px auto 0;text-align:center"><label style="font-size:15px;display:block;margin-bottom:2px">'+T("قوة جذب الماء للأيونات","Water attraction to the ions")+'</label><div style="display:flex;gap:8px;align-items:center;direction:ltr"><span style="font-size:13px">'+T("ضعيف","Weak")+'</span><input type="range" min="0" max="100" value="25" style="flex:1" aria-label="قوة جذب الماء"><span style="font-size:13px">'+T("قوي","Strong")+'</span></div><label style="font-size:15px;display:block;margin:8px 0 2px">'+T("قوة جذب الأيونات لبعضها (تزداد بزيادة الشحنة وصغر الحجم)","Attraction between the ions (grows with charge and small size)")+'</label><div style="display:flex;gap:8px;align-items:center;direction:ltr"><span style="font-size:13px">'+T("ضعيف","Weak")+'</span><input type="range" min="20" max="90" value="50" style="flex:1" aria-label="قوة جذب الأيونات لبعضها"><span style="font-size:13px">'+T("قوي","Strong")+'</span></div></div>'}
+function tuRn(a,b){return a+Math.random()*(b-a)}
+function tuSph(c,x,y,r,l,d,al){c.globalAlpha=al==null?1:al;var g=c.createRadialGradient(x-r*.35,y-r*.35,r*.08,x,y,r);g.addColorStop(0,l);g.addColorStop(1,d);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.2832);c.fill();c.globalAlpha=1}
+function tuPj(p,ay,ax,cx,cy,sc,fov){var c=Math.cos(ay),s=Math.sin(ay),x1=p[0]*c+p[2]*s,z1=-p[0]*s+p[2]*c,c2=Math.cos(ax),s2=Math.sin(ax),y1=p[1]*c2-z1*s2,z2=p[1]*s2+z1*c2,k=fov/(fov+z2);return{x:cx+x1*k*sc,y:cy+y1*k*sc,z:z2,k:k}}
+function tuNm(v){var l=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]}
+function tuCr(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function tuTx(c,t,x,y,sz,col,al,ff,wt){c.direction=/[\u0600-\u06FF]/.test(t)?"rtl":"ltr";c.font=(wt||"600")+" "+sz+"px "+ff;c.textAlign=al||"center";c.fillStyle=col;c.fillText(t,x,y)}
+var TUSIM={};
+/* حالات المادة */
+TUSIM.part={init:function(W,H){var pw=(W-24)/3,P=[];function box(i){return{x:6+i*(pw+6),y:6,w:pw,h:H-40}}
+ var s={pw:pw,bx:[box(0),box(1),box(2)],g:[],l:[],s:[],t:0};
+ for(var i=0;i<7;i++){var a=tuRn(0,6.28);s.g.push({x:tuRn(14,pw-14),y:tuRn(14,H-60),vx:Math.cos(a)*2,vy:Math.sin(a)*2})}
+ for(var j=0;j<15;j++){var b=tuRn(0,6.28);s.l.push({x:tuRn(14,pw-14),y:tuRn((H-40)*.4,H-52),vx:Math.cos(b)*.9,vy:Math.sin(b)*.9})}
+ for(var k=0;k<4;k++)for(var m=0;m<4;m++)s.s.push({x:pw*.2+k*pw*.2,y:30+m*((H-100)/3.2),ph:tuRn(0,6.28)});
+ return s},
+ step:function(s,sl,W,H){s.t+=1;var pw=s.pw,hh=H-40;
+  s.g.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<6||p.x>pw-6)p.vx*=-1;if(p.y<6||p.y>hh-6)p.vy*=-1});
+  s.l.forEach(function(p){p.vx+=tuRn(-.12,.12);p.vy+=tuRn(-.12,.12);var v=Math.sqrt(p.vx*p.vx+p.vy*p.vy)||1;p.vx=p.vx/v*.95;p.vy=p.vy/v*.95;p.x+=p.vx;p.y+=p.vy;if(p.x<6||p.x>pw-6)p.vx*=-1;if(p.y<hh*.38||p.y>hh-6)p.vy*=-1;p.x=Math.max(6,Math.min(pw-6,p.x));p.y=Math.max(hh*.38,Math.min(hh-6,p.y))})},
+ draw:function(c,s,W,H,ff){c.clearRect(0,0,W,H);var names=["غاز: حركة حرة وسريعة","سائل: انزلاق متقارب","صلب: اهتزاز في المكان"];
+  s.bx.forEach(function(b,i){c.strokeStyle="#5b5690";c.lineWidth=1.5;c.strokeRect(b.x,b.y,b.w,b.h);tuTx(c,names[i],b.x+b.w/2,H-14,11,"#d9d6f3","center",ff)});
+  s.g.forEach(function(p){tuSph(c,s.bx[0].x+p.x,s.bx[0].y+p.y,5,"#c7bcff","#6a58c9")});
+  s.l.forEach(function(p){tuSph(c,s.bx[1].x+p.x,s.bx[1].y+p.y,5,"#c7bcff","#6a58c9")});
+  s.s.forEach(function(p){tuSph(c,s.bx[2].x+p.x+Math.sin(s.t*.35+p.ph)*2,s.bx[2].y+p.y+Math.cos(s.t*.3+p.ph)*2,5,"#c7bcff","#6a58c9")})}};
+/* الحرارة وسرعة الجسيمات */
+TUSIM.temp={init:function(W,H){var pw=(W-18)/2,s={pw:pw,a:[],b:[]};function mk(n,sp){var A=[];for(var i=0;i<n;i++){var a=tuRn(0,6.28);A.push({x:tuRn(12,pw-12),y:tuRn(12,H-52),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,tx:0,ty:0})}return A}s.a=mk(9,.55);s.b=mk(9,2.4);return s},
+ step:function(s,sl,W,H){var hh=H-40,pw=s.pw;[s.a,s.b].forEach(function(A){A.forEach(function(p){p.tx=p.x;p.ty=p.y;p.x+=p.vx;p.y+=p.vy;if(p.x<6||p.x>pw-6)p.vx*=-1;if(p.y<6||p.y>hh-6)p.vy*=-1})})},
+ draw:function(c,s,W,H,ff){c.clearRect(0,0,W,H);var hh=H-40,pw=s.pw,ox=[6,pw+12];[[s.a,"#6aa8e8","ماء بارد: حركة أبطأ"],[s.b,"#f0b040","ماء ساخن: حركة أسرع"]].forEach(function(z,i){c.strokeStyle="#5b5690";c.lineWidth=1.5;c.strokeRect(ox[i],6,pw,hh);z[0].forEach(function(p){c.strokeStyle=z[1];c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.moveTo(ox[i]+p.tx-(p.x-p.tx)*3,6+p.ty-(p.y-p.ty)*3);c.lineTo(ox[i]+p.x,6+p.y);c.stroke();c.globalAlpha=1;tuSph(c,ox[i]+p.x,6+p.y,5,"#d9d3ff","#6a58c9")});tuTx(c,z[2],ox[i]+pw/2,H-14,12,z[1],"center",ff,"700")})}};
+/* جزيء ثلاثي الأبعاد: الماء وثاني أكسيد الكربون مع الكهروسالبية */
+TUSIM.dip={init:function(W,H,par){return{t:0,v:par==="c"?"c":"w",ay:.5}},
+ step:function(s){s.ay+=.012},
+ draw:function(c,s,W,H,ff){c.clearRect(0,0,W,H);var cx=W/2,cy=H/2-8,sc=1.35,fov=320,ay=s.ay,ax=.28,A,B,lab;
+  var w=s.v==="w";
+  if(w){A=[{n:"O",p:[0,-4,0],r:20,l:"#ffd27a",d:"#c98a14"},{n:"H",p:[-30,22,0],r:12,l:"#ffffff",d:"#8fb5dd"},{n:"H",p:[30,22,0],r:12,l:"#ffffff",d:"#8fb5dd"}];B=[[0,1],[0,2]]}
+  else{A=[{n:"C",p:[0,0,0],r:13,l:"#c9c9d6",d:"#6b6b80"},{n:"O",p:[-46,0,0],r:17,l:"#ffd27a",d:"#c98a14"},{n:"O",p:[46,0,0],r:17,l:"#ffd27a",d:"#c98a14"}];B=[[0,1],[0,2]]}
+  var P=A.map(function(a){return tuPj(a.p,ay,ax,cx,cy,sc,fov)}),items=[];
+  /* سحابة الإلكترونات تميل نحو الذرة الأعلى كهروسالبية */
+  B.forEach(function(b){var o=w?0:b[1],ia=w?b[1]:0,ob=w?0:b[1];var hi=w?0:b[1],lo=w?b[1]:0;var q=A[hi].p,r=A[lo].p,m=[r[0]+(q[0]-r[0])*.68,r[1]+(q[1]-r[1])*.68,r[2]+(q[2]-r[2])*.68],pm=tuPj(m,ay,ax,cx,cy,sc,fov);items.push({z:pm.z+1,f:function(){var g=c.createRadialGradient(pm.x,pm.y,2,pm.x,pm.y,22*pm.k*sc);g.addColorStop(0,"rgba(90,160,255,.55)");g.addColorStop(1,"rgba(90,160,255,0)");c.fillStyle=g;c.beginPath();c.arc(pm.x,pm.y,22*pm.k*sc,0,6.2832);c.fill()}})});
+  B.forEach(function(b){var p1=P[b[0]],p2=P[b[1]];items.push({z:(p1.z+p2.z)/2,f:function(){c.strokeStyle="#9d93e8";c.lineWidth=5*p1.k;c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.stroke()}})});
+  A.forEach(function(a,i){var p=P[i];items.push({z:p.z,f:function(){tuSph(c,p.x,p.y,a.r*p.k*sc,a.l,a.d);tuTx(c,a.n,p.x,p.y+4,12*p.k*sc,"#1a1a2e","center",ff,"800")}})});
+  items.sort(function(a,b){return b.z-a.z}).forEach(function(it){it.f()});
+  /* علامات الشحنة الجزئية */
+  if(w){var po=P[0];tuTx(c,"δ−",po.x,po.y-30,17,"#ffd27a","center",ff,"800");tuTx(c,"δ+",P[1].x-6,P[1].y+30,16,"#8fc3ff","center",ff,"800");tuTx(c,"δ+",P[2].x+6,P[2].y+30,16,"#8fc3ff","center",ff,"800")}
+  else{tuTx(c,"δ−",P[1].x,P[1].y-26,16,"#ffd27a","center",ff,"800");tuTx(c,"δ−",P[2].x,P[2].y-26,16,"#ffd27a","center",ff,"800");tuTx(c,"δ+",P[0].x,P[0].y-24,16,"#8fc3ff","center",ff,"800")}
+  /* أسهم القطبية */
+  function arrow(p1,p2,col,wd){c.strokeStyle=col;c.fillStyle=col;c.lineWidth=wd;c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.stroke();var a=Math.atan2(p2.y-p1.y,p2.x-p1.x);c.beginPath();c.moveTo(p2.x,p2.y);c.lineTo(p2.x-9*Math.cos(a-.45),p2.y-9*Math.sin(a-.45));c.lineTo(p2.x-9*Math.cos(a+.45),p2.y-9*Math.sin(a+.45));c.closePath();c.fill()}
+  if(w){arrow(tuPj([56,26,0],ay,ax,cx,cy,sc,fov),tuPj([56,-20,0],ay,ax,cx,cy,sc,fov),"#b9a8ff",4)}
+  else{arrow(tuPj([-6,-16,0],ay,ax,cx,cy,sc,fov),tuPj([-36,-16,0],ay,ax,cx,cy,sc,fov),"#b9a8ff",3);arrow(tuPj([6,-16,0],ay,ax,cx,cy,sc,fov),tuPj([36,-16,0],ay,ax,cx,cy,sc,fov),"#b9a8ff",3)}
+  tuTx(c,w?"الكهروسالبية: O ≈ 3.5  و  H ≈ 2.2":"الكهروسالبية: O ≈ 3.5  و  C ≈ 2.5",W/2,H-34,12.5,"#e6e3ff","center",ff);
+  tuTx(c,w?"الإلكترونات تميل نحو O والشكل منحنٍ ← جزيء قطبي":"سحبان متساويان في اتجاهين متعاكسين ← المحصلة صفر ← غير قطبي",W/2,H-14,12.5,w?"#ffd27a":"#9fe0b8","center",ff,"700")}};
+/* بلورة أيونية ثلاثية الأبعاد وجزيئات الماء */
+TUSIM.ion={init:function(W,H,par){var s={ay:.4,ax:.32,auto:par!=="slider",ions:[],ws:[],f:0,fr:0,sv:.85,cv:.5,pro:0};s.ex=[84,58,58];tuIonBuild(s);return s},
+ reset:function(s){tuIonBuild(s)},
+ step:function(s,sl,W,H,cv){s.ay+=.0045;if(!s.auto){s.sv=sl;s.cv=cv}var S=s.sv,Cc=s.cv,E=s.ex,i,j,w,n;
+  s.ws.forEach(function(w){if(w.cap){var io=w.cap,d=w.dir,tg=[io.p[0]+d[0]*17,io.p[1]+d[1]*17,io.p[2]+d[2]*17];for(var k=0;k<3;k++)w.p[k]+=(tg[k]-w.p[k])*.22;var u=tuNm([w.p[0]-io.p[0],w.p[1]-io.p[1],w.p[2]-io.p[2]]);w.u=io.q>0?u:[-u[0],-u[1],-u[2]];return}
+   for(var k=0;k<3;k++){w.v[k]+=tuRn(-.06,.06);w.p[k]+=w.v[k];if(Math.abs(w.p[k])>E[k]){w.v[k]*=-1;w.p[k]=Math.sign(w.p[k])*E[k]}}
+   if(S>Cc){var pl=Math.sqrt(w.p[0]*w.p[0]+w.p[1]*w.p[1]+w.p[2]*w.p[2])||1,ga=.045*(S-Cc);w.v[0]-=w.p[0]/pl*ga;w.v[1]-=w.p[1]/pl*ga;w.v[2]-=w.p[2]/pl*ga}var sp=Math.sqrt(w.v[0]*w.v[0]+w.v[1]*w.v[1]+w.v[2]*w.v[2])||1,tg=1.25;w.v=[w.v[0]/sp*tg,w.v[1]/sp*tg,w.v[2]/sp*tg];w.u=tuNm([w.u[0]+tuRn(-.08,.08),w.u[1]+tuRn(-.08,.08),w.u[2]+tuRn(-.08,.08)])});
+  s.ions.forEach(function(io){if(io.att)return;for(var k=0;k<3;k++){io.v[k]+=tuRn(-.04,.04);io.v[k]*=.985;io.p[k]+=io.v[k];if(Math.abs(io.p[k])>E[k]-6){io.v[k]*=-1;io.p[k]=Math.sign(io.p[k])*(E[k]-6)}}
+   s.ions.forEach(function(o){if(!o.att)return;var dx=io.p[0]-o.p[0],dy=io.p[1]-o.p[1],dz=io.p[2]-o.p[2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d<17&&d>.01){io.v[0]+=dx/d*.12;io.v[1]+=dy/d*.12;io.v[2]+=dz/d*.12}})});
+  /* تصادم الماء مع البلورة */
+  s.ws.forEach(function(w){if(w.cap)return;s.ions.forEach(function(o){if(!o.att||w.cap)return;var dx=w.p[0]-o.p[0],dy=w.p[1]-o.p[1],dz=w.p[2]-o.p[2],d=Math.sqrt(dx*dx+dy*dy+dz*dz),rr=o.r+6;if(d<rr&&d>.01){var nx=dx/d,ny=dy/d,nz=dz/d,dv=w.v[0]*nx+w.v[1]*ny+w.v[2]*nz;if(dv<0){w.v[0]-=2*dv*nx;w.v[1]-=2*dv*ny;w.v[2]-=2*dv*nz}w.p=[o.p[0]+nx*rr,o.p[1]+ny*rr,o.p[2]+nz*rr];
+     var pr=Math.max(0,Math.min(1,(S-Cc)/.4))*(.12+.6*(6-o.nb)/6);if(Math.random()<pr){o.att=false;o.nb=0;o.v=[nx*.5,ny*.5,nz*.5];o.cap=[];o.sh=[w];w.cap=o;w.dir=[nx,ny,nz];s.f++;o.nbr.forEach(function(q){q.nb=Math.max(0,q.nb-1)})}}})});
+  /* الماء الحر يحيط بالأيونات المنفصلة */
+  if(S>=Cc)s.ws.forEach(function(w){if(w.cap)return;s.ions.forEach(function(o){if(o.att||w.cap||o.sh.length>=3)return;var dx=w.p[0]-o.p[0],dy=w.p[1]-o.p[1],dz=w.p[2]-o.p[2];if(dx*dx+dy*dy+dz*dz<26*26&&Math.random()<.35){var D=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]][o.sh.length];w.cap=o;w.dir=tuNm(D);o.sh.push(w)}})});
+  if(s.auto&&s.f>=46){s.fr++;if(s.fr>150)tuIonBuild(s)}},
+ draw:function(c,s,W,H,ff){c.clearRect(0,0,W,H);var cx=W/2,cy=H/2+4,sc=1.32,fov=330,ay=s.ay,ax=s.ax,items=[];
+  function al(p){return Math.max(.5,Math.min(1,.55+(p.k-.8)*1.4))}
+  s.ions.forEach(function(o){var p=tuPj(o.p,ay,ax,cx,cy,sc,fov),r=o.r*p.k*sc;items.push({z:p.z,f:function(){if(o.q>0)tuSph(c,p.x,p.y,r,"#ffd68a","#c9861a",al(p));else tuSph(c,p.x,p.y,r,"#cdbcff","#6c52c9",al(p));if(r>7){tuTx(c,o.q>0?"+":"−",p.x,p.y+r*.35,r*1.1,"#1a1a2e","center",ff,"800")}}})});
+  s.ws.forEach(function(w){var u=w.u,rf=Math.abs(u[1])>.9?[1,0,0]:[0,1,0],pp=tuNm(tuCr(u,rf)),O=w.p,H1=[O[0]+u[0]*4.2+pp[0]*5.2,O[1]+u[1]*4.2+pp[1]*5.2,O[2]+u[2]*4.2+pp[2]*5.2],H2=[O[0]+u[0]*4.2-pp[0]*5.2,O[1]+u[1]*4.2-pp[1]*5.2,O[2]+u[2]*4.2-pp[2]*5.2],pO=tuPj(O,ay,ax,cx,cy,sc,fov),p1=tuPj(H1,ay,ax,cx,cy,sc,fov),p2=tuPj(H2,ay,ax,cx,cy,sc,fov);
+   items.push({z:pO.z,f:function(){c.strokeStyle="rgba(200,215,255,.7)";c.lineWidth=1.6;c.beginPath();c.moveTo(pO.x,pO.y);c.lineTo(p1.x,p1.y);c.moveTo(pO.x,pO.y);c.lineTo(p2.x,p2.y);c.stroke();tuSph(c,pO.x,pO.y,5.6*pO.k*sc,"#8fd0ff","#2f77c4",al(pO))}});
+   items.push({z:p1.z,f:function(){tuSph(c,p1.x,p1.y,3.1*p1.k*sc,"#ffffff","#a9c3e6",al(p1))}});items.push({z:p2.z,f:function(){tuSph(c,p2.x,p2.y,3.1*p2.k*sc,"#ffffff","#a9c3e6",al(p2))}})});
+  items.sort(function(a,b){return b.z-a.z}).forEach(function(it){it.f()});
+  /* مؤشرات القوة */
+  var S=s.sv,bx=10,bw=110;tuTx(c,"الأيونات المنفصلة: "+s.f+" / 64",W-8,16,12,"#e6e3ff","right",ff,"700");
+  tuTx(c,"جذب الماء",bx+bw,16,11,"#cfe6ff","right",ff);c.fillStyle="#2a2660";c.fillRect(bx,20,bw,7);c.fillStyle="#5aa8ff";c.fillRect(bx,20,bw*S,7);
+  tuTx(c,"جذب الأيونات لبعضها",bx+bw,42,11,"#ffe2a8","right",ff);c.fillStyle="#2a2660";c.fillRect(bx,46,bw,7);c.fillStyle="#f0b040";c.fillRect(bx,46,bw*s.cv,7);
+  var ok=S>=s.cv+.02;tuTx(c,ok?"جذب الماء ≥ جذب البلورة ← تذوب":"جذب الماء أضعف ← تبقى البلورة كما هي",W/2,H-10,13,ok?"#9fe0b8":"#ffb3b3","center",ff,"800");
+  tuTx(c,"Na⁺ ذهبي  ·  Cl⁻ بنفسجي  ·  جزيء الماء: أزرق وأبيض",W/2,H-28,10.5,"#bdb8e6","center",ff)}};
+function tuIonBuild(s){var a=21,idx={},I=[],i,j,k;for(i=0;i<4;i++)for(j=0;j<4;j++)for(k=0;k<4;k++){var q=((i+j+k)%2===0)?1:-1,o={p:[(i-1.5)*a,(j-1.5)*a,(k-1.5)*a],q:q,r:q>0?6.5:9,att:true,nb:0,nbr:[],v:[0,0,0],sh:[],cap:null};idx[i+","+j+","+k]=o;I.push(o)}
+ for(i=0;i<4;i++)for(j=0;j<4;j++)for(k=0;k<4;k++){var o2=idx[i+","+j+","+k];[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(function(d){var n=idx[(i+d[0])+","+(j+d[1])+","+(k+d[2])];if(n){o2.nb++;o2.nbr.push(n)}})}
+ s.ions=I;s.ws=[];for(i=0;i<50;i++){var a1=[tuRn(-80,80),tuRn(-55,55),tuRn(-55,55)];if(Math.abs(a1[0])<46&&Math.abs(a1[1])<46&&Math.abs(a1[2])<46)a1[0]=a1[0]<0?-60:60;var vv=tuNm([tuRn(-1,1),tuRn(-1,1),tuRn(-1,1)]);s.ws.push({p:a1,v:vv,u:tuNm([tuRn(-1,1),tuRn(-1,1),tuRn(-1,1)]),cap:null,dir:null})}s.f=0;s.fr=0}
+/* الشبيه يذيب الشبيه: محاكاة جسيمات */
+TUSIM.like={init:function(W,H,par){var s={v:par==="o"?"o":"s",W:W,H:H-26,ps:[]};TUSIM.like.reset(s);return s},
+ reset:function(s){var P=[],i,x0=s.W,y0=s.H;for(i=0;i<64;i++)P.push({t:0,x:tuRn(10,x0-10),y:tuRn(10,y0-10),vx:tuRn(-1,1),vy:tuRn(-1,1),a:tuRn(0,6.28)});for(i=0;i<18;i++)P.push({t:1,x:tuRn(10,x0-10),y:tuRn(10,y0-10),vx:tuRn(-1,1),vy:tuRn(-1,1),a:tuRn(0,6.28)});s.ps=P;s.st=0},
+ step:function(s){var P=s.ps,n=P.length,i,j,pol=s.v==="s";s.st++;
+  var A=function(a,b){if(a.t===0&&b.t===0)return .09;if(a.t!==b.t)return pol?.085:-.02;return pol?.08:.16};
+  for(i=0;i<n;i++){var a=P[i],fx=0,fy=0;for(j=0;j<n;j++){if(i===j)continue;var b=P[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2>1600||d2<.01)continue;var d=Math.sqrt(d2),d0=10.5;if(d<d0){var r=(d0-d)*.22;fx-=dx/d*r;fy-=dy/d*r}else{var f=A(a,b)*(1-(d-d0)/(40-d0));fx+=dx/d*f;fy+=dy/d*f}}
+   a.vx=(a.vx+fx+tuRn(-.07,.07))*.93;a.vy=(a.vy+fy+tuRn(-.07,.07))*.93;a.a+=tuRn(-.15,.15)}
+  P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<6){p.x=6;p.vx*=-1}if(p.x>s.W-6){p.x=s.W-6;p.vx*=-1}if(p.y<6){p.y=6;p.vy*=-1}if(p.y>s.H-6){p.y=s.H-6;p.vy*=-1}})},
+ mix:function(s){var P=s.ps,sol=P.filter(function(p){return p.t===1}),tot=0,same=0;sol.forEach(function(a){P.forEach(function(b){if(a===b)return;var dx=a.x-b.x,dy=a.y-b.y;if(dx*dx+dy*dy<26*26){tot++;if(b.t===1)same++}})});return tot?same/tot:0},
+ draw:function(c,s,W,H,ff){c.clearRect(0,0,W,H);var pol=s.v==="s";c.strokeStyle="#5b5690";c.lineWidth=1.5;c.strokeRect(2,2,s.W-4,s.H-4);
+  function pt(p){var r=p.t===0?5.2:6;if(p.t===1&&!pol){tuSph(c,p.x,p.y,r,"#d8d8e2","#7b7b90")}else{var l=p.t===0?"#9fd0ff":"#ffd27a",d=p.t===0?"#3b82c4":"#c9861a";tuSph(c,p.x,p.y,r,l,d);c.fillStyle="rgba(10,10,40,.45)";c.beginPath();c.arc(p.x,p.y,r,p.a,p.a+3.1416);c.closePath();c.fill()}}
+  s.ps.forEach(pt);
+  tuTx(c,pol?"السكر القطبي يمتزج مع الماء ويتوزع بينه":"الزيت غير القطبي يتجمع وينفصل عن الماء",W/2,H-8,13,pol?"#9fe0b8":"#ffd27a","center",ff,"800");
+  tuTx(c,"النصف الأغمق = الطرف السالب جزئيًا (جسيم قطبي)",W-8,14,10.5,"#bdb8e6","right",ff);
+  c.textAlign="left"}};
+function tuAnim(){var cv=document.querySelector("canvas[data-tuf]");TUA.id++;var id=TUA.id;cancelAnimationFrame(TUA.raf);if(!cv)return;
+ var key=cv.getAttribute("data-tuf"),par=cv.getAttribute("data-tup")||"",W=cv.width/2,H=cv.height/2,c=cv.getContext("2d"),sim=TUSIM[key];if(!c||!sim)return;
+ c.setTransform(2,0,0,2,0,0);var ff=getComputedStyle(document.body).fontFamily||"sans-serif",st=sim.init(W,H,par);
+ if(!TUA.rm){TUA.rm=1;TUA.pause=tuRM()?1:0}
+ var box=cv.parentNode,pb=box.querySelector("[data-tu-p]"),sl=box.querySelector("input[type=range]");
+ var sls=box.querySelectorAll("input[type=range]");if(pb)pb.onclick=function(){TUA.pause=!TUA.pause};
+ box.querySelectorAll("[data-tu-v]").forEach(function(b){b.onclick=function(){st.v=b.getAttribute("data-tu-v");if(sim.reset)sim.reset(st)}});
+ function loop(){if(id!==TUA.id||!cv.isConnected)return;if(!TUA.pause)sim.step(st,sls[0]?sls[0].value/100:0,W,H,sls[1]?sls[1].value/100:.5);sim.draw(c,st,W,H,ff);TUA.raf=requestAnimationFrame(loop)}
+ loop()}
 var TUFIG={
-part:function(){var d=function(x,y){return'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#7a6bd1"/>'},a=function(x,y,dx,dy){return'<line x1="'+x+'" y1="'+y+'" x2="'+(x+dx)+'" y2="'+(y+dy)+'" stroke="#e0a030" stroke-width="1.6"/>'};
- var g=d(25,30)+a(25,30,14,-8)+d(70,55)+a(70,55,-12,12)+d(45,90)+a(45,90,12,6)+d(90,25)+a(90,25,-6,14)+d(85,95)+a(85,95,12,-10)+d(30,60)+a(30,60,-8,-12);
- var l="";[[130,40],[148,46],[166,38],[184,52],[136,62],[156,70],[176,64],[196,72],[142,88],[164,94],[186,90]].forEach(function(p){l+=d(p[0],p[1])});
- l+=a(130,40,7,5)+a(176,64,-7,6)+a(164,94,6,-6);
- var s="";for(var i=0;i<4;i++)for(var j=0;j<4;j++)s+=d(240+i*20,35+j*20);
- return'<svg viewBox="0 0 330 125" style="width:100%;max-width:430px;display:block;margin:8px auto" role="img" aria-label="غاز وسائل وصلب"><rect x="5" y="5" width="100" height="95" rx="8" fill="none" stroke="#9aa4b2"/><rect x="115" y="5" width="100" height="95" rx="8" fill="none" stroke="#9aa4b2"/><rect x="225" y="5" width="100" height="95" rx="8" fill="none" stroke="#9aa4b2"/>'+g+l+s+'<text x="55" y="118" text-anchor="middle" font-size="12" fill="currentColor">غاز: حركة حرة</text><text x="165" y="118" text-anchor="middle" font-size="12" fill="currentColor">سائل: انزلاق</text><text x="275" y="118" text-anchor="middle" font-size="12" fill="currentColor">صلب: اهتزاز</text></svg>'},
-dip:function(){return'<svg viewBox="0 0 330 140" style="width:100%;max-width:430px;display:block;margin:8px auto" role="img" aria-label="جزيء الماء قطبي"><circle cx="165" cy="45" r="26" fill="#e0a030"/><text x="165" y="51" text-anchor="middle" font-size="18" font-weight="700" fill="#222">O</text><circle cx="105" cy="105" r="17" fill="#9ec5ea"/><text x="105" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#222">H</text><circle cx="225" cy="105" r="17" fill="#9ec5ea"/><text x="225" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#222">H</text><line x1="150" y1="68" x2="115" y2="92" stroke="#7a6bd1" stroke-width="3"/><line x1="180" y1="68" x2="215" y2="92" stroke="#7a6bd1" stroke-width="3"/><text x="165" y="14" text-anchor="middle" font-size="15" font-weight="700" fill="#7a6bd1">δ−</text><text x="80" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#3b82c4">δ+</text><text x="250" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#3b82c4">δ+</text><text x="300" y="60" text-anchor="middle" font-size="12" fill="currentColor">الإلكترونات</text><text x="300" y="75" text-anchor="middle" font-size="12" fill="currentColor">تميل نحو O</text></svg>'},
-diss:function(){var sq=function(x,y){return'<rect x="'+x+'" y="'+y+'" width="14" height="14" rx="2" fill="#7a6bd1"/>'},w=function(x,y){return'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#9ec5ea"/>'};
- var c="";for(var i=0;i<4;i++)for(var j=0;j<4;j++)c+=sq(25+i*16,35+j*16);
- var ww=[[15,25],[40,20],[70,25],[95,38],[98,70],[95,100],[70,108],[40,108],[15,98],[12,60]].map(function(p){return w(p[0],p[1])}).join("");
- var r="";[[205,40],[250,70],[290,38],[225,100],[275,102],[240,38]].forEach(function(p){r+=sq(p[0],p[1])+w(p[0]-10,p[1]-6)+w(p[0]+22,p[1]+4)+w(p[0]+4,p[1]+22)});
- return'<svg viewBox="0 0 330 130" style="width:100%;max-width:430px;display:block;margin:8px auto" role="img" aria-label="ذوبان بلورة"><rect x="3" y="3" width="110" height="115" rx="8" fill="none" stroke="#9aa4b2"/>'+c+ww+'<path d="M122 60 L168 60 M160 53 L168 60 L160 67" stroke="#e0a030" stroke-width="3" fill="none"/><rect x="178" y="3" width="148" height="115" rx="8" fill="none" stroke="#9aa4b2"/>'+r+'<text x="58" y="127" text-anchor="middle" font-size="11" fill="currentColor">بلورة + ماء</text><text x="252" y="127" text-anchor="middle" font-size="11" fill="currentColor">جسيمات محاطة بالماء</text></svg>'},
-temp:function(){var d=function(x,y){return'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#7a6bd1"/>'},a=function(x,y,dx,dy,c){return'<line x1="'+x+'" y1="'+y+'" x2="'+(x+dx)+'" y2="'+(y+dy)+'" stroke="'+c+'" stroke-width="2"/>'};
- var cold=d(30,30)+a(30,30,8,-4,"#3b82c4")+d(75,60)+a(75,60,-8,5,"#3b82c4")+d(45,85)+a(45,85,7,4,"#3b82c4")+d(100,25)+a(100,25,-5,7,"#3b82c4");
- var hot=d(145,30)+a(145,30,38,-18,"#e0a030")+d(190,60)+a(190,60,-34,22,"#e0a030")+d(160,85)+a(160,85,34,14,"#e0a030")+d(205,25)+a(205,25,-20,36,"#e0a030");
- return'<svg viewBox="0 0 330 125" style="width:100%;max-width:430px;display:block;margin:8px auto" role="img" aria-label="سرعة الجسيمات بين البارد والساخن"><rect x="5" y="5" width="110" height="95" rx="8" fill="none" stroke="#9aa4b2"/><rect x="125" y="5" width="110" height="95" rx="8" fill="none" stroke="#9aa4b2"/>'+cold+hot+'<text x="60" y="118" text-anchor="middle" font-size="12" fill="currentColor">ماء بارد: حركة أبطأ</text><text x="180" y="118" text-anchor="middle" font-size="12" fill="currentColor">ماء ساخن: حركة أسرع</text></svg>'}};
+part:function(){return tuCvH("part",360,190)},
+temp:function(){return tuCvH("temp",360,170)},
+dip:function(){return tuCvH("dip",360,230,"w",tuVb([["w","H₂O "+T("ماء","water")],["c","CO₂"]]))},
+dipc:function(){return tuCvH("dip",360,230,"c",tuVb([["w","H₂O "+T("ماء","water")],["c","CO₂"]]))},
+diss:function(){return tuCvH("ion",360,250,"auto")},
+ion:function(){return tuCvH("ion",360,250,"slider",tuSl())},
+like:function(){return tuCvH("like",360,250,"s",tuVb([["s","🍬 "+T("سكر (قطبي)","Sugar (polar)")],["o","🛢️ "+T("زيت (غير قطبي)","Oil (nonpolar)")]]))},
+liko:function(){return tuCvH("like",360,250,"o",tuVb([["s","🍬 "+T("سكر (قطبي)","Sugar (polar)")],["o","🛢️ "+T("زيت (غير قطبي)","Oil (nonpolar)")]]))}};
 var TUX={
 p_part:[
 ["سؤال للبداية","قبل أن أشرح، تخيّل معي: قطرة حبر وُضعت برفق في كوب ماء ساكن تمامًا، ولن يحرّك أحد الكوب. بعد ساعة ماذا سترى؟\n\nسترى اللون وقد انتشر في الكوب كله. من الذي نشره؟ لم يفعل أحد شيئًا! هذا اللغز هو بداية فهمنا لكل شيء في هذا الدرس.","",["ما أقرب تفسير لانتشار الحبر؟",["جسيمات الماء تتحرك وتدفع جسيمات الحبر","نعم، هذا ما سنتعمّق فيه الآن."],["الحبر ينتشر وحده بإرادته","للحبر لا إرادة؛ لا بد من شيء يحرّك جسيماته، وسنكتشفه الآن."]]],
@@ -4916,14 +5017,14 @@ p_en:[
 ["الخلاصة","الكهروسالبية قدرة الذرة على جذب إلكترونات الرابطة. الفرق بينها يجعل الإلكترونات تنحاز نحو إحدى الذرتين، وهذا يقودنا إلى فكرة القطبية.","",null]],
 p_polar:[
 ["من الكهروسالبية إلى القطبية","تعلّمنا أن الإلكترونات تنحاز نحو الذرة الأعلى كهروسالبية. في الماء "+tuF("H₂O")+" الأكسجين أعلى كهروسالبية من الهيدروجين، فتنحاز الإلكترونات في الرابطتين نحو الأكسجين.","",null],
-["الشكل مهم","الماء منحنٍ وليس خطًا مستقيمًا (الزاوية بين الرابطتين نحو 104.5°). فيجتمع الأكسجين في جانب والهيدروجينان في جانب آخر.\n\nلذلك تتجمع شحنة سالبة جزئية (δ−) عند الأكسجين وشحنة موجبة جزئية (δ+) عند الهيدروجينين. فيصير للجزيء طرفان: طرف سالب وطرف موجب. هذا الجزيء <b>قطبي</b>.","dip",null],
-["عندما تُلغي الأشكال بعضها","في ثاني أكسيد الكربون "+tuF("O=C=O")+" كل رابطة قطبية؛ الأكسجين يسحب الإلكترونات. لكن الجزيء خطي: سحب الأكسجين الأيمن يساوي سحب الأيسر في الاتجاه المعاكس، فيلغي أحدهما الآخر، كشدّ حبل بين فريقين متساويين.\n\nالنتيجة: جزيء <b>غير قطبي</b> رغم أن كل رابطة فيه قطبية.","",["أي الجزيئين قطبي؟",["الماء "+tuF("H₂O"),"صحيح؛ لأنه منحنٍ فلا تلغي سحوبه بعضها."],["ثاني أكسيد الكربون "+tuF("CO₂"),"شكله الخطي المتماثل يلغي أثر السحب، فهو غير قطبي."]]],
+["الشكل مهم","الماء منحنٍ وليس خطًا مستقيمًا (الزاوية بين الرابطتين نحو 104.5°). فيجتمع الأكسجين في جانب والهيدروجينان في جانب آخر.\n\nلذلك تتجمع شحنة سالبة جزئية (δ−) عند الأكسجين وشحنة موجبة جزئية (δ+) عند الهيدروجينين. فيصير للجزيء طرفان: طرف سالب وطرف موجب. هذا الجزيء <b>قطبي</b>.\n\nانظر إلى الرسم: السحابة الزرقاء هي الإلكترونات، وهي تميل نحو الأكسجين لأن كهروسالبيته (≈ 3.5) أعلى من الهيدروجين (≈ 2.2). والسهم يشير إلى الطرف السالب.","dip",null],
+["عندما تُلغي الأشكال بعضها","في ثاني أكسيد الكربون "+tuF("O=C=O")+" كل رابطة قطبية؛ الأكسجين يسحب الإلكترونات. لكن الجزيء خطي: سحب الأكسجين الأيمن يساوي سحب الأيسر في الاتجاه المعاكس، فيلغي أحدهما الآخر، كشدّ حبل بين فريقين متساويين.\n\nالنتيجة: جزيء <b>غير قطبي</b> رغم أن كل رابطة فيه قطبية. بدّل بين H₂O وCO₂ تحت الرسم وقارن.","dipc",["أي الجزيئين قطبي؟",["الماء "+tuF("H₂O"),"صحيح؛ لأنه منحنٍ فلا تلغي سحوبه بعضها."],["ثاني أكسيد الكربون "+tuF("CO₂"),"شكله الخطي المتماثل يلغي أثر السحب، فهو غير قطبي."]]],
 ["كيف أحكم على أي جزيء؟","اتبع هذه الخطوات:\n1) هل في الجزيء رابطة قطبية؟ إن لم توجد (مثل "+tuF("O₂")+") فهو غير قطبي.\n2) ارسم شكل الجزيء.\n3) هل تلغي سحوب الإلكترونات بعضها بالتماثل (مثل "+tuF("CO₂")+" و"+tuF("CCl₄")+")؟ إن ألغت بعضها فهو غير قطبي، وإلا فهو قطبي.","",null],
 ["لماذا يهمنا هذا في الذوبان؟","القطبية تحدد من يجذب من: الجزيئات القطبية تتجاذب مع بعضها بقوة، ولا تتجاذب مع غير القطبية بالقدر نفسه. وهذا سيفسّر لنا قريبًا لماذا يذوب السكر في الماء ولا يذوب الزيت.","",null]],
 p_diss:[
 ["ماذا حدث للسكر؟","أضفت ملعقة سكر إلى شاي وحرّكت، فاختفت البلورات. هل اختفى السكر؟ تذوّق الشاي: الحلاوة موجودة في كل رشفة. إذن السكر ما زال هناك، لكننا لم نعد نراه.","",["ماذا حدث لجسيمات السكر؟",["انفصلت وانتشرت بين جزيئات الماء","هذا هو الذوبان."],["اختفت تمامًا","لو اختفت لما بقيت الحلاوة؛ المادة لا تفنى."]]],
-["ماذا يحدث في الداخل؟","البلورة جسيمات (جزيئات السكر) متجاورة بينها تجاذب. عندما تلامس جزيئات الماء المتحركة سطح البلورة، فإنها تجذب جزيئات السكر، فتنتزعها من البلورة جزيئًا بعد جزيء. ثم تحيط جزيئات الماء بكل جزيء سكر منفصل وتحمله بعيدًا.","diss",null],
-["شرط مهم","لكي تنفصل جزيئات السكر عن البلورة يجب أن يكون جذب الماء لها قويًا بما يكفي ليقارب جذب جزيئات السكر لبعضها. فإذا كان جذب الماء أضعف كثيرًا بقيت البلورة كما هي.\n\nهذه الفكرة مفتاح فهم كل عوامل الذوبان.","",null],
+["ماذا يحدث في الداخل؟","خذ بلورة ملح الطعام مثالًا: هي أيونات "+tuF("Na⁺")+" (ذهبية) وأيونات "+tuF("Cl⁻")+" (بنفسجية) متجاورة، يجذب بعضها بعضًا بقوة كهربائية.\n\nجزيء الماء قطبي: طرف الأكسجين سالب جزئيًا (δ−) فينجذب نحو الأيون الموجب، وطرف الهيدروجين موجب جزئيًا (δ+) فينجذب نحو الأيون السالب.\n\nشاهد الرسم المتحرك: جزيئات الماء تتحرك وتصطدم بالبلورة، وعندما ينجذب بعضها بقوة إلى أيون على السطح تنتزعه من البلورة، ثم تحيط به وتحمله بعيدًا. هذا هو الذوبان.","diss",null],
+["شرط مهم","لكي تنفصل الجسيمات عن البلورة يجب أن يكون جذب الماء لها قويًا بما يكفي ليقارب جذب الجسيمات لبعضها (أو يغلبه). فإذا كان جذب الماء أضعف كثيرًا بقيت البلورة كما هي.\n\nجرّب بنفسك: حرّك المنزلق أسفل الرسم نحو «قوي» وراقب ما يحدث، ثم أعده نحو «ضعيف». وجرّب أيضًا المنزلق الثاني: كلما قوي جذب الأيونات لبعضها (شحنات أكبر وحجم أصغر) احتجت جذبًا أقوى من الماء.\n\nهذه الفكرة مفتاح فهم كل عوامل الذوبان.","ion",null],
 ["هل تتغير الكتلة؟","ضع 10 جم ملح في 100 جم ماء، فتكون كتلة المحلول 110 جم. لم يضع شيء.\n\nوالذوبان تغيّر فيزيائي؛ لو تبخّر الماء رجع الملح. لم تتكوّن مادة جديدة.","",["كتلة المحلول بعد إذابة 10 جم ملح في 100 جم ماء تساوي:",["110 جم","صحيح: الكتلة محفوظة."],["100 جم لأن الملح اختفى","الملح لم يختفِ؛ كتلته تُضاف."]]],
 ["مصطلحات","المادة التي تذوب تسمّى <b>المذاب</b> (السكر). المادة التي تذيبه، وتكون عادة الأكثر، تسمّى <b>المذيب</b> (الماء). والناتج المتجانس يسمّى <b>المحلول</b>.","",null]],
 p_ke:[
@@ -4933,10 +5034,10 @@ p_ke:[
 g1:[
 ["السؤال الذي يحيّر","لماذا يذوب السكر في الماء بسهولة، والزيت لا يذوب فيه أبدًا؟","",["ما أقرب تفسير؟",["السبب في طبيعة الجسيمات وكيف تتجاذب","هذا ما سنفصّله الآن."],["السبب أن الزيت أخف فقط","الخفة تحدد من يعلو، لا من يذوب."]]],
 ["ثلاثة تجاذبات","عند الذوبان يوجد ثلاثة أنواع من التجاذب: بين جسيمات المذاب أنفسها، وبين جسيمات المذيب أنفسها، وبين جسيمات المذاب والمذيب.\n\nيذوب المذاب عندما يكون التجاذب الجديد (مذاب–مذيب) قريبًا مما يفقده من القوى القديمة أو أكبر منه.","",null],
-["السكر والماء","جزيئات السكر قطبية (فيها مجموعات OH) والماء قطبي. بين جزيئات الماء وجزيئات السكر تجاذب قوي (روابط هيدروجينية)، قريب من تجاذب كل منهما لجزيئاته. لذلك يختلطان بسهولة.","diss",null],
-["الزيت والماء","الزيت غير قطبي. جزيئات الماء تتجاذب بقوة مع بعضها، ولا تجد في الزيت ما يجذبها بالقدر نفسه. فإذا دخل جزيء زيت بين جزيئات الماء فقد الماء جزءًا من تجاذبه دون تعويض، فتفضّل جزيئات الماء البقاء معًا وتدفع الزيت بعيدًا. لذلك ينفصلان في طبقتين.","",null],
-["القاعدة","<b>الشبيه يذيب الشبيه</b>: المواد القطبية تذوب في المذيبات القطبية، وغير القطبية في غير القطبية.\n\nاليود "+tuF("I₂")+" غير قطبي: يذوب قليلًا في الماء، ويذوب جيدًا في رباعي كلوريد الكربون "+tuF("CCl₄")+" أو الهكسان.","",["أي المذيبين أنسب لإذابة شمع غير قطبي؟",["مذيب غير قطبي كالهكسان","الشبيه يذيب الشبيه."],["الماء","الماء قطبي، والشمع غير قطبي."]]],
-["تنبيه","القاعدة تقريبية؛ هناك مواد قطبية جدًا لا تذوب لأن تجاذب جسيماتها الداخلي كبير جدًا، مثل كبريتات الباريوم "+tuF("BaSO₄")+". لكنها دليل ممتاز للبداية.","",null]],
+["السكر والماء","جزيئات السكر قطبية (فيها مجموعات OH) والماء قطبي. بين جزيئات الماء وجزيئات السكر تجاذب قوي (روابط هيدروجينية)، قريب من تجاذب كل منهما لجزيئاته. لذلك يختلطان بسهولة. راقب الرسم: جسيمات السكر (الذهبية) تبقى موزعة بين جزيئات الماء.","like",null],
+["الزيت والماء","الزيت غير قطبي. جزيئات الماء تتجاذب بقوة مع بعضها، ولا تجد في الزيت ما يجذبها بالقدر نفسه. فإذا دخل جزيء زيت بين جزيئات الماء فقد الماء جزءًا من تجاذبه دون تعويض، فتفضّل جزيئات الماء البقاء معًا وتدفع الزيت بعيدًا. لذلك ينفصلان في طبقتين. راقب الرسم: جسيمات الزيت (الرمادية) تتجمع وتبتعد عن الماء.","liko",null],
+["القاعدة","<b>الشبيه يذيب الشبيه</b>: المواد القطبية تذوب في المذيبات القطبية، وغير القطبية في غير القطبية.\n\nاليود "+tuF("I₂")+" غير قطبي: يذوب قليلًا في الماء، ويذوب جيدًا في رباعي كلوريد الكربون "+tuF("CCl₄")+" أو الهكسان.\n\nبدّل بين السكر والزيت في الرسم وراقب الفرق.","like",["أي المذيبين أنسب لإذابة شمع غير قطبي؟",["مذيب غير قطبي كالهكسان","الشبيه يذيب الشبيه."],["الماء","الماء قطبي، والشمع غير قطبي."]]],
+["تنبيه","القاعدة تقريبية. هناك مركبات أيونية لا تذوب في الماء مع أن الماء قطبي، مثل كبريتات الباريوم "+tuF("BaSO₄")+".\n\nالسبب أن قوة التجاذب بين أيوناتها في البلورة كبيرة جدًا: شحنتا أيوناتها كبيرتان ("+tuF("Ba²⁺")+" و"+tuF("SO₄²⁻")+")، والتجاذب الكهربائي يزداد بزيادة الشحنة وبصغر الحجم. فلا يكفي جذب الماء لانتزاعها.\n\nإذن: هل يذوب المركب؟ يتحدد بالمقارنة بين جذب الماء للأيونات وجذب الأيونات لبعضها. لكن القاعدة تبقى دليلًا ممتازًا للبداية.","",null]],
 g2:[
 ["سؤال من المطبخ","السكر في الشاي الساخن يختفي بسرعة، وفي الماء البارد يحتاج وقتًا طويلًا. لماذا؟","",["لماذا يذوب أسرع في الساخن؟",["جسيمات الماء الساخن أسرع فتفكك السكر أسرع","هذا ما سنوضحه الآن."],["لأن الساخن فيه ماء أكثر","كمية الماء واحدة؛ الذي يتغير هو السرعة."]]],
 ["أثر الحرارة على الصلب","جسيمات الماء الأسرع تصطدم بسطح البلورة أكثر وأقوى فتنتزع جسيمات المذاب أسرع، فيزداد معدل الذوبان.\n\nوفي معظم المواد الصلبة تزداد الكمية التي تذوب (الذائبية) بارتفاع الحرارة؛ فتستطيع إذابة سكر أكثر في الشاي الساخن منه في البارد.","temp",null],
@@ -5009,7 +5110,7 @@ function tuBanner(){var a=$("app");if(!a||!TU.ret||tab==="tut")return;a.insertAd
 function tuChip(){var L=TU.L;return'<div class="chr" style="justify-content:center;margin:0 0 10px">'+L.goals.map(function(g,i){var r=TU.res[g],cur=(g===TU.L.goals[TU.gi]&&TU.ph!=="final"&&TU.ph!=="ffb"&&TU.ph!=="done");return'<span class="chp" style="'+(cur?"border:2px solid var(--ind);":"")+'cursor:default">'+(r==="ok"?"✅ ":r==="help"||r==="rv"?"🔄 ":cur?"👉 ":"")+tuNd(g).n+'</span>'}).join("")+'</div>'}
 function tuBub(t,x){return'<div style="display:flex;gap:10px;align-items:flex-start;margin:0 0 10px"><div style="font-size:36px;line-height:1">🧑‍🏫</div><div class="card" style="flex:1;margin:0;text-align:start;line-height:1.95;font-size:17px;white-space:pre-line">'+t+(x||"")+'</div></div>'}
 function tuGoBtns(nd,only){if(!nd.go||!nd.go.length)return"";return'<div class="chr" style="margin:8px 0">'+nd.go.map(function(g){return'<button class="ghost" data-a="tu" data-v="go2|'+g[0]+'|'+g[1]+'">'+(g[0]==="lab"?"🔬 ":"🎯 ")+g[2]+'</button>'}).join("")+'</div>'}
-function tuV(){TU.ret=0;var h='<h2>🧑‍🏫 '+T("معلمي الخاص","My private tutor")+'</h2>';
+function tuV(){TU.ret=0;if(TU.ph==="teach")setTimeout(tuAnim,0);var h='<h2>🧑‍🏫 '+T("معلمي الخاص","My private tutor")+'</h2>';
  if(!tuOn())return h+'<section class="card"><p class="note">'+T("هذا القسم قيد التجهيز.","This section is being prepared.")+'</p></section>';
  if(!TU.on){var u=tuS(),L=TUL.solv;
   return h+'<section class="card" style="text-align:start"><p class="note" style="margin:0 0 8px">'+T("نموذج تجريبي يظهر لحسابك وحده.","A pilot that only your account can see.")+'</p><p style="line-height:1.9;margin:0 0 10px">'+T("معلم يبدأ معك من مستواك ويتعمّق حتى تفهم من الأساس، ويحوّلك إلى الأقسام التي تحتاجها.","A tutor that starts from your level and goes as deep as needed, then sends you to the sections you need.")+'</p><button class="cta" style="width:100%;text-align:start" data-a="tu" data-v="go|solv">📘 '+L.t+(u.done.solv?" ✅":"")+'</button></section>'}
